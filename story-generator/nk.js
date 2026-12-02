@@ -60,13 +60,13 @@
     const base = { on: true, mode: 'spelers', top: i === 0 ? 'aanvang' : 'gevolgd', time: i === 0 ? '10:00' : '16:00', topText: '', a1: '', a2: '', b1: '', b2: '', title: '', cat: 'HE', round: 'KWARTFINALE' };
     return base;
   }
-  function defaults() {
+  function defaults(slot) {
     const cards = [0, 1, 2, 3].map(newCard);
     Object.assign(cards[0], { cat: 'HD', a1: 'Tallon Griekspoor', a2: 'Botic v/d Zandschulp', b1: 'Tom Enthoven', b2: 'Tom v/d Weerdhof', title: 'Halve finale #1' });
     Object.assign(cards[1], { a1: 'Botic v/d Zandschulp', b1: 'Tom v/d Weerdhof', title: 'Halve finale #2' });
     Object.assign(cards[2], { top: 'nietvoor', a1: 'Tallon Griekspoor', b1: 'Tom Enthoven', title: 'Halve finale #2' });
     Object.assign(cards[3], { cat: 'G-TENNIS', round: 'FINALE', a1: 'Johan Braber', b1: 'Herman v/d Brink', title: 'Halve finale #2' });
-    return { v: 1, title: 'PROGRAMMA', court: 'centrecourt', courtText: '', event: 'NK TENNIS 2026', bg: 'transparent', deco: true, tvLogo: true, cards };
+    return { v: 1, title: 'PROGRAMMA', court: (SLOT_DEFS[(slot || 1) - 1] || SLOT_DEFS[0])[0], courtText: '', event: 'NK TENNIS 2026', bg: 'transparent', deco: true, tvLogo: true, cards };
   }
 
   // the matches that are switched on, in order: they fill the card positions from the top
@@ -131,7 +131,9 @@
   }
 
   // ---------- State ----------
-  const SLOTS = 12;
+  // two storage places per court (e.g. the first and the second programme of a court); a new one starts on its own court
+  const SLOT_DEFS = [['centrecourt', 1], ['centrecourt', 2], ['court1', 1], ['court1', 2], ['rolstoelarena', 1], ['rolstoelarena', 2]];
+  const SLOTS = SLOT_DEFS.length;
   const cur = { slot: 1, data: null, loaded: false };
   let renderTimer = 0, saveTimer = 0, lastSaved = '';
   const $ = (id) => document.getElementById(id);
@@ -175,7 +177,7 @@
     const k = keyOf(); let data = null;
     try { const r = await fetch('/api/item?key=' + enc(k), { cache: 'no-store' }); if (r.ok) { const j = await r.json(); if (j && j.data) data = j.data; } } catch (e) { /* offline: start fresh */ }
     if (k !== keyOf()) return;
-    const base = defaults();
+    const base = defaults(cur.slot);
     cur.data = Object.assign(base, data || {});
     cur.data.cards = base.cards.map((b, i) => Object.assign(b, ((data && data.cards) || [])[i] || {}));   // a saved item may have fewer fields
     if (data && data.count != null) { cur.data.cards.forEach((c, i) => { if (!(data.cards && data.cards[i] && data.cards[i].on != null)) c.on = i < data.count; }); delete cur.data.count; }
@@ -188,13 +190,14 @@
   // visible at once, with a live preview next to it), so there is no scrolling through a long form.
   const sel = (opts, v, attrs) => `<select ${attrs}>${opts.map(([k, l]) => `<option value="${esc(k)}"${k === v ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
   function slotLabel(n) {
+    const [court, k] = SLOT_DEFS[n - 1] || SLOT_DEFS[0];
     let l = ''; try { l = (JSON.parse(localStorage.getItem('nk-slot-labels') || '{}'))[n] || ''; } catch (e) { /* ignore */ }
-    return `Slot ${n}${l ? ' · ' + l : ''}`;
+    return `${COURTS[court][3]} · ${k}${l ? ' — ' + l : ''}`;
   }
   function saveSlotLabel() {
     const d = cur.data; if (!d) return;
     const court = d.court === 'eigen' ? d.courtText : (COURTS[d.court] ? COURTS[d.court][3] : '');
-    try { const m = JSON.parse(localStorage.getItem('nk-slot-labels') || '{}'); m[cur.slot] = [court, (active(d)[0] || {}).cat].filter(Boolean).join(' · '); localStorage.setItem('nk-slot-labels', JSON.stringify(m)); } catch (e) { /* ignore */ }
+    try { const m = JSON.parse(localStorage.getItem('nk-slot-labels') || '{}'); m[cur.slot] = [(active(d)[0] || {}).cat, SLOT_DEFS[cur.slot - 1] && d.court !== SLOT_DEFS[cur.slot - 1][0] ? court : ''].filter(Boolean).join(' · '); localStorage.setItem('nk-slot-labels', JSON.stringify(m)); } catch (e) { /* ignore */ }
     const opt = document.querySelector(`#nkSlot option[value="${cur.slot}"]`); if (opt) opt.textContent = slotLabel(cur.slot);
   }
   const COURT_OPTS = () => [...Object.entries(COURTS).map(([k, v]) => [k, v[3]]), ['eigen', 'Andere baan…'], ['geen', 'Geen baan']];
@@ -209,7 +212,7 @@
     const d = cur.data;
     const courtOpts = COURT_OPTS();
     box.innerHTML = `<div class="panel-step"><div class="panel-step-title"><span class="step-num">1</span> Programma</div>
-      <div class="field"><label for="nkSlot">Opslagplek</label>${sel(Array.from({ length: SLOTS }, (_, i) => [String(i + 1), slotLabel(i + 1)]), String(cur.slot), 'id="nkSlot"')}</div>
+      <div class="field"><label for="nkSlot">Opslagplek (twee per baan)</label>${sel(Array.from({ length: SLOTS }, (_, i) => [String(i + 1), slotLabel(i + 1)]), String(cur.slot), 'id="nkSlot"')}</div>
       <div class="field"><label for="nkCourt">Baan</label>${sel(courtOpts, d.court, 'id="nkCourt"')}
         ${d.court === 'eigen' ? `<input type="text" id="nkCourtText" value="${esc(d.courtText)}" placeholder="bv. Court 2" style="margin-top:6px">` : ''}</div>
       <div class="field"><label for="nkTitle">Titel links</label><input type="text" id="nkTitle" value="${esc(d.title)}"></div>
@@ -333,7 +336,7 @@
   function fileName() {
     const d = cur.data, court = d.court === 'eigen' ? slug(d.courtText) : d.court === 'geen' ? '' : (COURTS[d.court] ? slug(COURTS[d.court][3]) : '');
     const kind = active(d).length && active(d).every(c => c.mode === 'titel') ? 'playoffs' : 'programma';
-    return ['KNLTB_NK-tennis', kind, court, 'slot' + cur.slot].filter(Boolean).join('_');
+    return ['KNLTB_NK-tennis', kind, court, 'deel' + ((SLOT_DEFS[cur.slot - 1] || [0, cur.slot])[1])].filter(Boolean).join('_');
   }
   async function exportImage() {
     flushSave();
