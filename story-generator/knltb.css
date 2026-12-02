@@ -1,0 +1,70 @@
+/* KNLTB NK Tennis 2026: the landing page and the editor (nk.js). Accent: the KNLTB orange of the programme cards. */
+#homeMenu.theme-knltb { --accent: #ff5000; --on-accent: #fff; --c-font: "Niveau Grotesk", "Arial Black", sans-serif; }
+#homeMenu:not(.theme-knltb) .home-knltb { display: none; }
+#homeMenu.theme-knltb .home-shl, #homeMenu.theme-knltb .home-hnl, #homeMenu.theme-knltb .home-lvl, #homeMenu.theme-knltb .home-byt,
+#homeMenu.theme-knltb .home-dash, #homeMenu.theme-knltb .home-th, #homeMenu.theme-knltb .home-ticker { display: none; }
+#homeMenu.theme-knltb::before { display: none; }
+#homeMenu.theme-knltb .menu-card:hover:not(:disabled) { background: var(--accent); color: #fff; border-color: var(--accent); }
+#homeMenu.theme-knltb .menu-card:hover:not(:disabled) .menu-title, #homeMenu.theme-knltb .menu-card:hover:not(:disabled) .menu-desc,
+#homeMenu.theme-knltb .menu-card:hover:not(:disabled) .menu-tags i { color: #fff; }
+.client-card.cc-knltb .cc-logo img { max-height: 54px; width: auto; }
+
+/* the editor */
+body.nk-open .app { display: none; }
+body:not(.nk-open) #nkApp { display: none; }
+body.nk-open #nkApp { display: flex; }
+#nkApp, #nkApp[data-kind] { --accent: #ff5000; --on-accent: #fff; }
+#nkApp .step-num, #nkApp .mode-tab.active, #nkApp .btn-primary { color: #fff; }
+#nkApp #nkCanvas { display: block; width: min(62vw, 960px); height: auto; max-height: 88vh; object-fit: contain;
+  background: #1d1f4a repeating-conic-gradient(#2a2d63 0% 25%, #1d1f4a 0% 50%) 50% / 24px 24px;   /* dark chequerboard: the artwork has white parts */ box-shadow: 0 0 0 1px rgba(255,255,255,.1); }
+#nkApp .nk-card summary { cursor: pointer; }
+#nkApp .nk-sum { display: block; margin-top: 2px; font-size: 12px; font-weight: 400; color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#nkApp .nk-in { width: 100%; }
+#nkApp select.nk-in { min-width: 0; }
+@media (max-width: 860px) { #nkApp #nkCanvas { width: calc(100vw - 32px); max-height: none; } }
+
+/* the summary of the matches in the side panel */
+#nkApp .nk-open { width: 100%; }
+#nkApp .nk-sumlist { margin-top: 10px; }
+#nkApp .nk-sumrow { display: flex; gap: 10px; align-items: flex-start; padding: 7px 0; border-bottom: 1px solid var(--line); }
+#nkApp .nk-sumrow b { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 12px; line-height: 22px; text-align: center; }
+#nkApp .nk-sumrow span { min-width: 0; }
+#nkApp .nk-sumrow em { display: block; font-style: normal; font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#nkApp .nk-sumrow small { display: block; font-size: 11px; color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* the large pop-up form */
+.nk-modal { --panel: #0b0736; --panel-2: #120d4a; --line: rgba(255,255,255,.16); --text: #fff; --text-dim: #9da2d4; --accent: #ff5000; --on-accent: #fff;
+  position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 200; background: rgba(4,1,26,.78); display: flex; align-items: center; justify-content: center; padding: 24px; font-family: "Open Sans", Arial, sans-serif; color: #fff; }
+.nk-modal[hidden] { display: none; }
+.nk-dialog { width: min(1480px, 100%); max-height: min(100%, 940px); display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 30px 90px rgba(0,0,0,.6); overflow: hidden; }
+.nk-dhead { display: flex; align-items: center; gap: 16px; padding: 14px 20px; border-bottom: 1px solid var(--line); }
+.nk-dhead strong { font-size: 18px; flex: 1; white-space: nowrap; }
+.nk-dhead .btn { width: auto; flex: none; padding: 10px 28px; }
+.nk-dsave { font-size: 12px; color: var(--text-dim); }
+.nk-dbody { display: grid; grid-template-columns: minmax(0, 1fr) 520px; min-height: 0; flex: 1; }
+.nk-dform { padding: 18px 20px; overflow-y: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-content: start; }
+.nk-dform[data-n="1"] { grid-template-columns: minmax(0, 1fr); }
+.nk-dside { padding: 18px 20px; border-left: 1px solid var(--line); overflow-y: auto; display: flex; flex-direction: column; gap: 12px; background: var(--panel-2); }
+.nk-dside canvas { width: 100%; height: auto; border-radius: 8px; background: #1d1f4a repeating-conic-gradient(#2a2d63 0% 25%, #1d1f4a 0% 50%) 50% / 24px 24px; box-shadow: 0 0 0 1px rgba(255,255,255,.1); }
+.nk-mcard { background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 9px; }
+.nk-mcard header { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.nk-mcard header b { font-size: 15px; color: #ff7a3d; }
+.nk-row label, .nk-dside label { display: block; font-size: 11px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; color: var(--text-dim); margin-bottom: 4px; }
+.nk-two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.nk-row > .nk-in + .nk-in, .nk-row > .nk-two + .nk-in { margin-top: 8px; }
+.nk-modal input[type="text"], .nk-modal select { width: 100%; box-sizing: border-box; min-width: 0; background: #060228; color: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px; font: inherit; font-size: 14px; }
+.nk-modal input:disabled { opacity: .35; }
+.nk-modal input:focus, .nk-modal select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px rgba(255,80,0,.3); }
+.nk-modal .mode-tabs { display: flex; background: rgba(0,0,0,.28); border-radius: 6px; padding: 2px; }
+.nk-modal .mode-tab { flex: 1; background: transparent; border: 0; color: var(--text-dim); font: 700 11px/1 "Open Sans", Arial, sans-serif; letter-spacing: .4px; text-transform: uppercase; padding: 8px 10px; border-radius: 5px; cursor: pointer; white-space: nowrap; }
+.nk-modal .mode-tab.active { background: var(--accent); color: #fff; }
+.nk-modal .btn { border-radius: 8px; padding: 9px 16px; font: 700 13px "Open Sans", Arial, sans-serif; cursor: pointer; border: 1px solid var(--line); background: transparent; color: #fff; }
+.nk-modal .btn-primary { background: var(--accent); border-color: var(--accent); }
+.nk-modal .btn-link { border: 0; padding: 4px 0; color: #ff9a6b; text-align: left; }
+.nk-modal .hint { font-size: 12px; color: var(--text-dim); margin: 0; line-height: 1.5; }
+@media (max-width: 1100px) {
+  .nk-dbody { grid-template-columns: minmax(0, 1fr); overflow-y: auto; }
+  .nk-dform { overflow: visible; }
+  .nk-dside { border-left: 0; border-top: 1px solid var(--line); order: -1; }
+}
+@media (max-width: 760px) { .nk-dform { grid-template-columns: minmax(0, 1fr); } .nk-modal { padding: 8px; } }

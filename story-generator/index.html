@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="bytomorrow.css">
 <link rel="stylesheet" href="socials.css">
 <link rel="stylesheet" href="dashboard-ui.css">
+<link rel="stylesheet" href="knltb.css">
 </head>
 <body class="menu-open">
 
@@ -40,6 +41,7 @@
           <button class="home-comp-tab" data-home-comp="women" type="button" style="--dot:#e353fc"><i class="sb-dot"></i><span class="sb-tx">SHLW</span></button>
           <button class="home-comp-tab" data-home-comp="hnl" type="button" style="--dot:#ff7429"><i class="sb-dot"></i><span class="sb-tx">HandbalNL</span></button>
           <button class="home-comp-tab" data-home-comp="lvl" type="button" style="--dot:#EE3124"><i class="sb-dot"></i><span class="sb-tx"><span class="l-long">Lotto Volley League</span><span class="l-short">LVL</span></span></button>
+          <button class="home-comp-tab" data-home-comp="knltb" type="button" style="--dot:#ff5000"><i class="sb-dot"></i><span class="sb-tx">KNLTB</span></button>
           <button class="home-comp-tab" data-home-comp="byt" type="button" style="--dot:#3D5AFE"><i class="sb-dot"></i><span class="sb-tx">Socials</span></button>
         </nav>
         <div class="sb-label">Narrowcasting</div>
@@ -111,6 +113,15 @@
             <span class="cc-pill">Eigen kanalen</span>
             <span class="cc-name">ByTomorrow Socials</span>
             <span class="cc-desc">Social templates in de ByTomorrow-huisstijl: wedstrijd, quote en meer.</span>
+            <span class="cc-go">Open landingspagina <i>→</i></span>
+          </span>
+        </button>
+        <button class="client-card cc-knltb" data-home-comp="knltb" type="button">
+          <span class="cc-logo"><img src="assets/knltb/logo_tv.png" alt=""></span>
+          <span class="cc-body">
+            <span class="cc-pill">Tennis · NK 2026</span>
+            <span class="cc-name">KNLTB NK Tennis</span>
+            <span class="cc-desc">Programmagraphics voor het NK Tennis 2026 op KNLTB TV, per baan in te vullen.</span>
             <span class="cc-go">Open landingspagina <i>→</i></span>
           </span>
         </button>
@@ -334,6 +345,17 @@
           <span class="menu-title">Watch live</span>
           <span class="menu-desc">De wedstrijden van een speeldag onder elkaar: logo's met de datum ertussen</span>
           <span class="menu-tags"><i>JPG</i><i>PNG</i></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="home-knltb">
+      <h2 class="home-group">NK Tennis 2026 · KNLTB TV</h2>
+      <div class="home-cards">
+        <button class="menu-card" data-go-nk="programma" type="button">
+          <span class="menu-title">Programma</span>
+          <span class="menu-desc">Het programma van een baan: één tot vier wedstrijden, met spelers of als titel (playoffs), voor Centrecourt, Court 1 of de Rolstoel Arena</span>
+          <span class="menu-tags"><i>PNG transparant</i><i>JPG scherm</i></span>
         </button>
       </div>
     </div>
@@ -742,6 +764,18 @@
   <main class="preview-wrap"><div class="canvas-holder"><canvas id="thCanvas" width="1920" height="1080"></canvas></div></main>
 </div>
 
+<!-- ===================== KNLTB NK TENNIS EDITOR ===================== -->
+<div class="hnl-app nk-app" id="nkApp" data-kind="nk">
+  <aside class="panel">
+    <div class="editor-topbar">
+      <button class="btn" id="nkBack" type="button">← Menu</button>
+      <div class="editor-asset"><strong id="nkTitle2"></strong><span>KNLTB</span><span class="save-indicator" id="nkSave" data-state="idle"></span></div>
+    </div>
+    <div id="nkControls"></div>
+  </aside>
+  <main class="preview-wrap"><div class="canvas-holder"><canvas id="nkCanvas" width="1920" height="1080"></canvas></div></main>
+</div>
+
 <!-- ===================== BYTOMORROW SOCIALS EDITOR ===================== -->
 <div class="hnl-app th-app byt-app" id="bytApp" data-kind="byt">
   <aside class="panel">
@@ -775,6 +809,7 @@
 <script src="script.js"></script>
 <script src="settings-ui.js"></script>
 <script src="hnl.js"></script>
+<script src="nk.js"></script>
 <script src="thumbs_scene.js"></script>
 <script src="thumbs.js"></script>
 <script src="socials/templates.js"></script>

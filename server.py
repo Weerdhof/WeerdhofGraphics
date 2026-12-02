@@ -2005,7 +2005,7 @@ def get_weather():
 
 # Pretty links into the single-page app: /shl, /shl/schedule, /shlw/results, /handbalnl/next-men, /lvl/thumbnails-men,
 # /socials/wedstrijd, /settings. They all serve index.html; the page reads the path and opens that view.
-SPA_ROOTS = {"shl", "shlw", "handbalnl", "lvl", "socials", "settings"}
+SPA_ROOTS = {"shl", "shlw", "handbalnl", "lvl", "socials", "knltb", "settings"}
 SPA_ASSET_DIRS = {"api", "assets", "fonts", "socials", "exports", "data"}
 
 

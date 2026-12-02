@@ -5714,13 +5714,15 @@
     men:   { name: 'Super Handball League', short: 'SHL', title: 'Super Handball League', logo: 'assets/footer-logo.png', pill: 'SHL · Heren', sub: 'Story, post, animatie en thumbnails voor de Coinmerce Super Handball League (SHL).' },
     women: { name: 'Super Handball League Women', short: 'SHLW', title: 'Super Handball League Women', logo: 'assets/women/footer-logo-women.png', pill: 'SHLW · Vrouwen', sub: 'Story, post, animatie en thumbnails voor de Super Handball League Women (SHLW).' },
     hnl:   { name: 'HandbalNL', title: 'HandbalNL', logo: 'assets/hnl/logo-next-light.png', pill: 'HandbalNL.TV', sub: 'Aankondigingen en thumbnails voor HandbalNL en de Next Handball League.' },
+    knltb: { name: 'KNLTB NK Tennis', short: 'KNLTB', title: 'KNLTB NK Tennis 2026', logo: 'assets/knltb/logo_tv.png', pill: 'Tennis · NK 2026', sub: 'Graphics voor het NK Tennis 2026 op KNLTB TV. Vul het programma per baan in en exporteer het als overlay of scherm.' },
     byt:   { name: 'Socials', title: 'ByTomorrow Socials', pill: 'Socials', sub: 'Social templates in de ByTomorrow-huisstijl. Vul de velden in, kies een pijler, voeg een foto toe en exporteer.' },
     lvl:   { name: 'Lotto Volley League', title: 'Lotto Volley League', logo: 'assets/lvl/logo.svg', pill: 'Volleybal', sub: 'Wedstrijdthumbnails voor heren en dames, uit het programma.' },
   };
   // ---------- Links: /shl, /shl/schedule, /shlw/results, /handbalnl/next-men, /lvl/thumbnails-men, /socials/wedstrijd, /settings ----------
   // The server serves index.html for these paths (server.py, spa_rewrite); the page reads the path and opens that view.
-  const COMP_PATH = { men: 'shl', women: 'shlw', hnl: 'handbalnl', lvl: 'lvl', byt: 'socials' };
-  const ROUTE_COMP = { shl: 'men', shlw: 'women', handbalnl: 'hnl', lvl: 'lvl', socials: 'byt' };
+  const COMP_PATH = { men: 'shl', women: 'shlw', hnl: 'handbalnl', lvl: 'lvl', byt: 'socials', knltb: 'knltb' };
+  const ROUTE_COMP = { shl: 'men', shlw: 'women', handbalnl: 'hnl', lvl: 'lvl', socials: 'byt', knltb: 'knltb' };
+  const NK_PATH = { programma: '/knltb/programma' };
   const SHL_ASSETS = ['results', 'schedule', 'match', 'prediction', 'headtohead', 'nowlive', 'matchresult', 'topscorer', 'playerweek', 'playermonth', 'ranking', 'movers', 'announcement'];
   const ASSET_ALIAS = { matchschedule: 'schedule', programma: 'schedule', matchresults: 'results', uitslagen: 'results', h2h: 'headtohead', 'head-to-head': 'headtohead', 'now-live': 'nowlive',
     topscore: 'topscorer', 'top-scorer': 'topscorer', 'player-of-the-week': 'playerweek', spelervandeweek: 'playerweek', 'player-of-the-month-post': 'playermonth', spelervandemaand: 'playermonth', 'player-month': 'playermonth', potm: 'playermonth', stand: 'ranking', standings: 'ranking', 'stand-movers': 'movers', 'match-result': 'matchresult' };
@@ -5751,6 +5753,8 @@
     } else if (comp === 'lvl') {
       const t = { 'thumbnails-men': 'lvlm', 'thumbnails-women': 'lvlw', mailheader: 'lvlmail', 'watch-live': 'lvlwatch' }[sub];
       if (t) return { kind: 'th', comp, id: t };
+    } else if (comp === 'knltb') {
+      if (sub === 'programma') return { kind: 'nk', comp, id: 'programma' };
     } else if (comp === 'byt') {
       if (window.BYT_ASSETS && window.BYT_ASSETS[sub]) return { kind: 'byt', comp, id: sub };
     }
@@ -5769,7 +5773,7 @@
 
   function syncMenuComp() {
     homeTarget = menuComp;
-    ['men', 'women', 'hnl', 'lvl', 'byt', 'dash'].forEach(k => homeMenu.classList.toggle('theme-' + k, menuComp === k));
+    ['men', 'women', 'hnl', 'lvl', 'byt', 'knltb', 'dash'].forEach(k => homeMenu.classList.toggle('theme-' + k, menuComp === k));
     const cl = CLIENTS[menuComp] || CLIENTS.dash;
     const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
     setTxt('heroTitle', cl.title); setTxt('heroSub', cl.sub); setTxt('heroPill', cl.pill); setTxt('heroCrumbName', cl.name);
@@ -5781,7 +5785,7 @@
     document.title = menuComp === 'dash' ? 'ByTomorrow Graphics' : `${cl.name} · ByTomorrow Graphics`;
     const tk = document.getElementById('homeTicker');
     const tkSrc = `ticker.html?comp=${menuComp}&size=64&bg=transparent&label=0&speed=50`;
-    if (menuComp !== 'hnl' && menuComp !== 'lvl' && menuComp !== 'byt' && menuComp !== 'dash' && tk && tk.getAttribute('src') !== tkSrc) {
+    if (menuComp !== 'hnl' && menuComp !== 'lvl' && menuComp !== 'byt' && menuComp !== 'knltb' && menuComp !== 'dash' && tk && tk.getAttribute('src') !== tkSrc) {
       lastTickerReady = new Promise(res => { tickerWaiter = { comp: menuComp, res }; setTimeout(res, 4500); });
       tk.setAttribute('src', tkSrc);
     }
@@ -5790,21 +5794,22 @@
   // The editors' back button names the page it returns to
   function syncBackLabels() {
     const label = '← ' + (lastHome === 'dash' ? 'Home' : ((CLIENTS[lastHome] || CLIENTS.dash).short || (CLIENTS[lastHome] || CLIENTS.dash).name));
-    ['backToMenuBtn', 'hnlBack', 'thBack', 'setBack', 'bytBack'].forEach(id => { const b = document.getElementById(id); if (b) b.textContent = label; });
+    ['backToMenuBtn', 'hnlBack', 'nkBack', 'thBack', 'setBack', 'bytBack'].forEach(id => { const b = document.getElementById(id); if (b) b.textContent = label; });
   }
 
   function showMenuNow() {
     resetResultsAnim();
     resetSmAnim();
-    const fromHnl = document.body.classList.contains('hnl-open'), fromTh = document.body.classList.contains('th-open'), fromByt = document.body.classList.contains('byt-open');
+    const fromNk = document.body.classList.contains('nk-open'), fromHnl = document.body.classList.contains('hnl-open'), fromTh = document.body.classList.contains('th-open'), fromByt = document.body.classList.contains('byt-open');
     if (document.body.classList.contains('set-open') && window.SETUI) window.SETUI.close();
     if (fromHnl && window.HNL) window.HNL.close();
+    if (fromNk && window.NK) window.NK.close();
     if (fromTh && window.TH) window.TH.close();
     if (fromByt && window.BYT) window.BYT.close();
-    menuComp = lastHome || (fromHnl ? 'hnl' : fromByt ? 'byt' : fromTh ? 'dash' : compKey);
+    menuComp = lastHome || (fromHnl ? 'hnl' : fromNk ? 'knltb' : fromByt ? 'byt' : fromTh ? 'dash' : compKey);
     syncMenuComp();
     routeUrl(landingPath(menuComp), false);
-    document.body.classList.remove('hnl-open', 'th-open', 'set-open', 'byt-open');
+    document.body.classList.remove('hnl-open', 'th-open', 'set-open', 'byt-open', 'nk-open');
     document.body.classList.add('menu-open');
     window.scrollTo(0, 0);
     homeMenu.scrollTop = 0;
@@ -5926,7 +5931,7 @@
     const minHold = new Promise(r => setTimeout(r, 350));
     holdThenLift(Promise.all([lastTickerReady, document.fonts && document.fonts.ready, minHold]), false, () => { navBusy = false; navPhase = ''; });
   }
-  const accentFor = (c) => (c === 'lvl' ? '#EE3124' : c === 'women' ? '#e34fff' : c === 'hnl' ? '#ff7429' : c === 'men' ? '#caff1c' : '#3D5AFE');
+  const accentFor = (c) => (c === 'lvl' ? '#EE3124' : c === 'knltb' ? '#ff5000' : c === 'women' ? '#e34fff' : c === 'hnl' ? '#ff7429' : c === 'men' ? '#caff1c' : '#3D5AFE');
 
   function showMenu() {
     if (document.body.classList.contains('menu-open')) { showMenuNow(); return; }
@@ -5972,6 +5977,16 @@
     window.scrollTo(0, 0);
     routeUrl(HNL_PATH[kind] || landingPath('hnl'), true);
     popIn(document.getElementById('hnlApp'));
+  }
+  // KNLTB NK Tennis editor (nk.js)
+  function openNkNow(kind) {
+    syncBackLabels();
+    document.body.classList.remove('menu-open');
+    document.body.classList.add('nk-open');
+    window.NK.open(kind);
+    window.scrollTo(0, 0);
+    routeUrl(NK_PATH[kind] || landingPath('knltb'), true);
+    popIn(document.getElementById('nkApp'));
   }
   function openAsset(comp, assetMode, fromMenu, fmt) {
     if (fromMenu && document.body.classList.contains('menu-open')) navSweep('forward', () => openAssetNow(comp, assetMode, fromMenu, fmt), accentFor(comp));
@@ -6019,7 +6034,7 @@
       if (next === homeTarget) { if (menuComp === next) homeMenu.scrollTo({ top: 0, behavior: 'smooth' }); return; }   // compare with where we are heading, not with the not-yet-swapped state
       homeTarget = next;
       // men -> women sweeps left to right in purple, women -> men back in SHL green
-      const order = { dash: 0, men: 1, women: 2, hnl: 3, lvl: 4, byt: 5 };
+      const order = { dash: 0, men: 1, women: 2, hnl: 3, lvl: 4, knltb: 5, byt: 6 };
       navSweep(order[next] > order[menuComp] ? 'forward' : 'back', () => {
         menuComp = next; syncMenuComp(); routeUrl(landingPath(next), false); loadOverview(false); homeMenu.scrollTop = 0; popIn(homeMenu);
         return lastTickerReady;
@@ -6028,6 +6043,9 @@
   });
   homeMenu.querySelectorAll('.menu-card[data-go-mode]').forEach(card => {
     card.addEventListener('click', () => { lastHome = menuComp; openAsset(menuComp, card.dataset.goMode, true); });
+  });
+  homeMenu.querySelectorAll('.menu-card[data-go-nk]').forEach(card => {
+    card.addEventListener('click', () => { lastHome = menuComp; navSweep('forward', () => openNkNow(card.dataset.goNk), accentFor('knltb')); });
   });
   homeMenu.querySelectorAll('.menu-card[data-go-hnl]').forEach(card => {
     card.addEventListener('click', () => { lastHome = menuComp; navSweep('forward', () => openHnlNow(card.dataset.goHnl), accentFor('hnl')); });
@@ -6056,6 +6074,9 @@
   document.getElementById('bytBack').addEventListener('click', () => {
     if (history.state && history.state.editor) history.back(); else showMenu();
   });
+  document.getElementById('nkBack').addEventListener('click', () => {
+    if (history.state && history.state.editor) history.back(); else showMenu();
+  });
   document.getElementById('hnlBack').addEventListener('click', () => {
     if (history.state && history.state.editor) history.back(); else showMenu();
   });
@@ -6081,6 +6102,7 @@
         if (r.kind === 'asset') openAssetNow(r.comp, r.id, false);
         else if (r.kind === 'th') openThNow(r.id);
         else if (r.kind === 'hnl') openHnlNow(r.id);
+        else if (r.kind === 'nk') openNkNow(r.id);
         else if (r.kind === 'byt') openBytNow(r.id);
         else if (r.kind === 'settings') openSetNow();
       }
@@ -6095,7 +6117,7 @@
   document.addEventListener('click', (e) => {
     if (!e.target.closest || !e.target.closest('.mode-tab[data-mode], .competition-tab')) return;
     setTimeout(() => {
-      if (/(menu|hnl|th|set|byt)-open/.test(document.body.className)) return;
+      if (/(menu|hnl|th|set|byt|nk)-open/.test(document.body.className)) return;
       routeUrl(assetPath(compKey, tabKey()), false);
     }, 0);
   });
@@ -6185,7 +6207,7 @@
 
   function loadOverview(force) {
     const key = menuComp;
-    if (key === 'hnl' || key === 'lvl' || key === 'byt' || key === 'dash') return;   // no site data for these tabs
+    if (key === 'hnl' || key === 'lvl' || key === 'byt' || key === 'knltb' || key === 'dash') return;   // no site data for these tabs
     const e = overviewData[key];
     if (e && !e.error && !force && Date.now() - e.at < 60000) { renderOverview(); return; }
     if (!e) renderOverview();
@@ -6252,6 +6274,7 @@
     if (!key) return { title: 'Onbekend onderdeel (oud)', sub: '' };
     const [c, m, ...rest] = key.split(':'); const id = rest.join(':');
     if (c === 'th') return { title: `Thumbnails · ${(window.TH && window.TH.NAMES[m]) || m}`, sub: /^s\d+$/.test(id) ? `Opslagplek ${id.slice(1)}` : id };
+    if (c === 'nk') return { title: `KNLTB · ${(window.NK && window.NK.NAMES[m]) || m}`, sub: /^s\d+$/.test(id) ? `Opslagplek ${id.slice(1)}` : id };
     if (c === 'hnl') return { title: `HandbalNL · ${(window.HNL && window.HNL.NAMES[m]) || m}`, sub: /^s\d+$/.test(id) ? `Opslagplek ${id.slice(1)}` : id };
     let what = ASSET_NAMES[m] || m;
     let sub = id;
