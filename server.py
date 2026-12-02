@@ -2575,7 +2575,7 @@ class Handler(SimpleHTTPRequestHandler):
         try:
             if sub == "me" and self.command == "GET":
                 u = self._auth_user()
-                return self._send_json_cookie(200, {"enabled": auth.enabled(), "user": auth.public_user(u) if u else None})
+                return self._send_json_cookie(200, {"enabled": auth.enabled(), "user": auth.public_user(u) if u else None, **({} if auth.enabled() else {"reason": auth.why_off()})})
             if sub == "invite" and self.command == "GET":
                 u = auth.invite_info(q.get("token", ""))
                 if not u:

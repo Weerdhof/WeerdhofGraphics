@@ -84,6 +84,8 @@ def init(data_dir):
         except (OSError, ValueError):
             _state[key] = {}
     email, password = (os.environ.get("ADMIN_EMAIL") or "").strip().lower(), os.environ.get("ADMIN_PASSWORD") or ""
+    _state["why"] = ("ADMIN_EMAIL ontbreekt of is leeg" if not email else "ADMIN_PASSWORD ontbreekt of is leeg" if not password
+                     else f"ADMIN_PASSWORD is korter dan {MIN_PASSWORD} tekens" if len(password) < MIN_PASSWORD else "")
     if email and password:
         if len(password) < MIN_PASSWORD:
             print(f"auth: ADMIN_PASSWORD is shorter than {MIN_PASSWORD} characters; the admin account is not created")
@@ -112,6 +114,11 @@ def _find_email(email):
         if u["email"] == email:
             return u
     return None
+
+
+def why_off():
+    """Why the login is off (shown to the visitor, so the admin can see what is missing in Railway)."""
+    return _state.get("why") or ("nog geen admin-account" if not enabled() else "")
 
 
 def enabled():
