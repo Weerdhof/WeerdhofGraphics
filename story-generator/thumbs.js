@@ -494,9 +494,13 @@
 
   // ---------- Player of the Month (SHL men): overview of four nominees, one post per nominee, a "vote now" story ----------
   const POTM_NAVY = '#1b1b38', POTM_PINK = '#e93b68', POTM_PANEL = '#232244';
-  const POTM_FMTS = [['overview', 'Overzicht'], ['p0', 'Nominee 1'], ['p1', 'Nominee 2'], ['p2', 'Nominee 3'], ['p3', 'Nominee 4'], ['story', 'Vote-story']];
+  const POTM_FMTS = [['overview', 'Overzicht'], ['p0', 'Nominee 1'], ['p1', 'Nominee 2'], ['p2', 'Nominee 3'], ['p3', 'Nominee 4'], ['p4', 'Nominee 5'], ['story', 'Vote-story']];
+  const POTM_MAX = 5;                                   // players are stored for up to five nominees; d.count (3, 4 or 5) says how many are shown
+  const potmCount = (d) => Math.min(POTM_MAX, Math.max(3, parseInt(d && d.count, 10) || 4));
+  const potmFmts = (d) => POTM_FMTS.filter(([v]) => !/^p\d$/.test(v) || +v[1] < potmCount(d));
+  const potmPlayer = () => ({ first: '', last: '', club: '', hasPhoto: false, z: 1, x: 0, y: 0 });
   function potmDefaults() {
-    return { month: MONTHS.en[(new Date().getMonth() + 11) % 12], fmt: 'overview', players: [0, 1, 2, 3].map(() => ({ first: '', last: '', club: '', hasPhoto: false, z: 1, x: 0, y: 0 })) };
+    return { month: MONTHS.en[(new Date().getMonth() + 11) % 12], fmt: 'overview', count: 4, players: [0, 1, 2, 3, 4].map(potmPlayer) };
   }
   const potmName = (pl) => `${(pl.first || '').trim()} ${(pl.last || '').trim()}`.trim().toUpperCase();
   // font size at which `str` is exactly `w` wide (capped at `max`)
@@ -530,18 +534,34 @@
       ctx.font = '700 42px "ClashDisplay"'; const nw = ctx.measureText('NOMINEES ').width;
       text(ctx, 'NOMINEES', 67, 336, '700 42px "ClashDisplay"', '#fff');
       text(ctx, month || (d._preview ? 'MAAND' : ''), 67 + nw + 16, 336, '700 42px "ClashDisplay"', POTM_NAVY, { maxWidth: 1000 - nw, alpha: month || !d._preview ? 1 : 0.35 });
-      for (let i = 0; i < 4; i++) {
-        const pl = d.players[i], x = 60 + 244 * i;
-        const ph = cur.potmPhotos && cur.potmPhotos[i], pre = d._preview;
-        if (!ph && pre) potmEmptyPhoto(ctx, x, 400, 228, 500); else potmPhoto(ctx, ph, x, 400, 228, 500, pl);
-        ctx.fillStyle = POTM_PINK; ctx.fillRect(x, 900, 228, 5);
-        ctx.fillStyle = POTM_PANEL; ctx.fillRect(x, 905, 228, 90);
-        const hint = (v, t) => v ? [v.toUpperCase(), 1] : pre ? [t, 0.3] : ['', 1];
-        const f1 = hint(pl.first, 'VOORNAAM'), f2 = hint(pl.last, 'ACHTERNAAM'), f3 = hint(pl.club, 'CLUB');
-        text(ctx, f1[0], x + 14, 934, '500 18px "ClashMed"', '#fff', { maxWidth: 200, alpha: f1[1] });
-        text(ctx, f2[0], x + 14, 957, '700 25px "ClashDisplay"', '#fff', { maxWidth: 200, alpha: f2[1], ws: 4 });
-        text(ctx, f3[0], x + 14, 978, '700 14px "ClashDisplay"', POTM_PINK, { maxWidth: 200, alpha: f3[1], ws: 4 });
+      const n = potmCount(d), gap = n === 3 ? 30 : n === 4 ? 16 : 15, w = Math.round((960 - gap * (n - 1)) / n);   // 3, 4 or 5 columns across the same width
+      // the text never gets smaller than in the four-column design: a long name or club goes on a second line and the panel grows with it
+      const [s1, s2, s3] = n === 3 ? [22, 32, 17] : [18, 25, 14], pad = n === 3 ? 20 : 14, mw = w - pad * 2, ws = 4, lh2 = Math.round(s2 * 1.08), lh3 = Math.round(s3 * 1.2);
+      const wrap = (str, font, maxLines) => {
+        ctx.save(); ctx.font = font; ctx.wordSpacing = ws + 'px';
+        const words = String(str || '').split(/\s+/).filter(Boolean), lines = [];
+        let cur2 = '';
+        words.forEach(wd => { const t = cur2 ? cur2 + ' ' + wd : wd; if (!cur2 || ctx.measureText(t).width <= mw) cur2 = t; else { lines.push(cur2); cur2 = wd; } });
+        if (cur2) lines.push(cur2);
+        while (lines.length > maxLines) { const last = lines.pop(); lines[lines.length - 1] += ' ' + last; }   // squeezed onto the last line by text()
+        ctx.restore(); return lines;
+      };
+      const pre = d._preview, hint = (v, t) => v ? [v.toUpperCase(), 1] : pre ? [t, 0.3] : ['', 1];
+      const cols = [];
+      for (let i = 0; i < n; i++) {
+        const pl = d.players[i], f1 = hint(pl.first, 'VOORNAAM'), f2 = hint(pl.last, 'ACHTERNAAM'), f3 = hint(pl.club, 'CLUB');
+        cols.push({ pl, f1, f2, f3, l2: wrap(f2[0], `700 ${s2}px "ClashDisplay"`, 2), l3: wrap(f3[0], `700 ${s3}px "ClashDisplay"`, 2) });
       }
+      const clubY = (c) => 978 + (Math.max(1, c.l2.length) - 1) * lh2, panelH = Math.max(90, Math.max.apply(null, cols.map(c => clubY(c) + (Math.max(1, c.l3.length) - 1) * lh3)) + 14 - 905);
+      cols.forEach((c, i) => {
+        const x = 60 + (w + gap) * i, ph = cur.potmPhotos && cur.potmPhotos[i];
+        if (!ph && pre) potmEmptyPhoto(ctx, x, 400, w, 500); else potmPhoto(ctx, ph, x, 400, w, 500, c.pl);
+        ctx.fillStyle = POTM_PINK; ctx.fillRect(x, 900, w, 5);
+        ctx.fillStyle = POTM_PANEL; ctx.fillRect(x, 905, w, panelH);
+        text(ctx, c.f1[0], x + pad, 934, `500 ${s1}px "ClashMed"`, '#fff', { maxWidth: mw, alpha: c.f1[1] });
+        c.l2.forEach((ln, j) => text(ctx, ln, x + pad, 957 + j * lh2, `700 ${s2}px "ClashDisplay"`, '#fff', { maxWidth: mw, alpha: c.f2[1], ws }));
+        c.l3.forEach((ln, j) => text(ctx, ln, x + pad, clubY(c) + j * lh3, `700 ${s3}px "ClashDisplay"`, POTM_PINK, { maxWidth: mw, alpha: c.f3[1], ws }));
+      });
       footer(60, 1161, 485);
     } else if (story) {
       if (banner) ctx.drawImage(banner, 0, 190);
@@ -565,7 +585,7 @@
     }
   }
   async function loadPotmPhotos() {
-    cur.potmPhotos = [null, null, null, null];
+    cur.potmPhotos = [null, null, null, null, null];
     await Promise.all(cur.d.players.map(async (pl, i) => {
       if (!pl.hasPhoto) return;
       try { const r = await fetch('/api/photo?key=' + enc(`th:potm:s${cur.slot}:p${i}`), { cache: 'no-store' }); if (r.ok) cur.potmPhotos[i] = await blobToImg(await r.blob()); else pl.hasPhoto = false; } catch (e) { pl.hasPhoto = false; }
@@ -593,8 +613,8 @@
   }
   function potmControls() {
     const d = cur.d, clubs = MEN.clubs.map(([c]) => labelOf(MEN, c));
-    const tabs = POTM_FMTS.map(([v, l]) => `<button type="button" class="mode-tab${d.fmt === v ? ' active' : ''}" data-f="${v}">${l}</button>`).join('');
-    const pl = d.players.map((p, i) => `<details class="field"${d.fmt === 'p' + i || !p.last ? ' open' : ''}><summary><b>Nominee ${i + 1}</b> ${esc(potmName(p))}</summary>
+    const tabs = potmFmts(d).map(([v, l]) => `<button type="button" class="mode-tab${d.fmt === v ? ' active' : ''}" data-f="${v}">${l}</button>`).join('');
+    const pl = d.players.slice(0, potmCount(d)).map((p, i) => `<details class="field"${d.fmt === 'p' + i || !p.last ? ' open' : ''}><summary><b>Nominee ${i + 1}</b> ${esc(potmName(p))}</summary>
       <div class="hnl-pair"><input type="text" class="potm-in" data-i="${i}" data-k="first" placeholder="Voornaam" value="${esc(p.first)}"><input type="text" class="potm-in" data-i="${i}" data-k="last" placeholder="Achternaam" value="${esc(p.last)}"></div>
       <input type="text" class="potm-in" data-i="${i}" data-k="club" list="potmClubs" placeholder="Club" value="${esc(p.club)}">
       <label class="photo-btn" for="potmPhoto${i}"><span class="photo-btn-text">${p.hasPhoto ? 'Foto vervangen' : 'Foto toevoegen'}</span><span class="photo-btn-sub">een portretfoto, liefst met witte achtergrond</span></label>
@@ -605,6 +625,7 @@
       <button class="btn btn-link potm-del" data-i="${i}" type="button">✕ Verwijder foto</button>` : ''}</details>`).join('');
     return `<div class="panel-step"><div class="panel-step-title"><span class="step-num">1</span> Maand en weergave</div>
       <div class="field"><label for="potmMonth">Maand</label><input type="text" id="potmMonth" value="${esc(d.month)}"></div>
+      <div class="field"><label>Aantal nominees in het overzicht</label><div class="mode-tabs mode-tabs-compact potm-tabs" id="potmCount">${[3, 4, 5].map(n => `<button type="button" class="mode-tab${potmCount(d) === n ? ' active' : ''}" data-n="${n}">${n}</button>`).join('')}</div></div>
       <div class="field"><label>Afbeelding</label><div class="mode-tabs mode-tabs-compact potm-tabs" id="potmFmt">${tabs}</div></div></div>
       <div class="panel-step"><div class="panel-step-title"><span class="step-num">2</span> Nominees</div>${pl}
       <datalist id="potmClubs">${clubs.map(c => `<option value="${esc(c.toUpperCase())}"></option>`).join('')}</datalist>
@@ -612,7 +633,7 @@
   }
   async function exportPotmAll() {
     const d = cur.d, files = [], slug = (t) => String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '');
-    const items = [['overview', 'overview']].concat([0, 1, 2, 3].filter(i => potmName(d.players[i])).map(i => ['p' + i, 'nominee-' + slug(d.players[i].last || d.players[i].first)])).concat([['story', 'vote-story']]);
+    const items = [['overview', 'overview']].concat([0, 1, 2, 3, 4].filter(i => i < potmCount(d) && potmName(d.players[i])).map(i => ['p' + i, 'nominee-' + slug(d.players[i].last || d.players[i].first)])).concat([['story', 'vote-story']]);
     for (let n = 0; n < items.length; n++) {
       status(`Afbeelding ${n + 1} van ${items.length} maken…`);
       const blob = await blobFor(cur.kind, Object.assign({}, d, { fmt: items[n][0] }), exportFmt, false);
@@ -1260,6 +1281,7 @@
     // Player of the Month
     on('potmMonth', 'input', (e) => set({ month: e.target.value }));
     document.querySelectorAll('#potmFmt [data-f]').forEach(b => b.addEventListener('click', () => set({ fmt: b.dataset.f }, true)));
+    document.querySelectorAll('#potmCount [data-n]').forEach(b => b.addEventListener('click', () => { const n = +b.dataset.n, f = /^p(\d)$/.exec(d.fmt || ''); set({ count: n, fmt: f && +f[1] >= n ? 'overview' : d.fmt }, true); }));
     document.querySelectorAll('.potm-in').forEach(el => el.addEventListener('input', () => { d.players[+el.dataset.i][el.dataset.k] = el.value; scheduleRender(); scheduleSave(); }));
     document.querySelectorAll('.potm-file').forEach(el => el.addEventListener('change', (e) => { const f = e.target.files && e.target.files[0]; if (f) uploadPotmPhoto(+el.dataset.i, f); }));
     document.querySelectorAll('.potm-pos').forEach(el => el.addEventListener('input', () => { const p = d.players[+el.dataset.i], v = parseInt(el.value, 10); p[el.dataset.k] = el.dataset.k === 'z' ? v / 100 : v; scheduleRender(); scheduleSave(); }));
@@ -1474,7 +1496,9 @@
       await loadShlMailPhoto();
       if (!cur.days.some(x => String(x.key) === String(cur.d.dayKey))) cur.d.dayKey = cur.days.length ? cur.days[0].key : '';
     } else if (K.potm) {
-      if (!Array.isArray(cur.d.players) || cur.d.players.length !== 4) cur.d.players = potmDefaults().players;
+      if (!Array.isArray(cur.d.players)) cur.d.players = potmDefaults().players;
+      while (cur.d.players.length < POTM_MAX) cur.d.players.push(potmPlayer());      // items saved with four nominees get a fifth, empty one
+      if (![3, 4, 5].includes(+cur.d.count)) cur.d.count = 4;
       await loadPotmPhotos();
     } else if (K.vis) {
       if (K.vis === 'watch') {
