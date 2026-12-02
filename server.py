@@ -38,6 +38,11 @@ Exports (so images can be fetched with a plain download, without driving the bro
     GET /api/thumbnail?help=1      the API describes itself (kinds, fields, club codes, notes for AI) as JSON;
                                    the same as a page: /api-docs; short pointer for AI: /llms.txt
 
+Login (auth.py): accounts, sessions, per-client access and invitations. It switches on when an admin account exists, which is
+created from the environment variables ADMIN_EMAIL and ADMIN_PASSWORD (at least 10 characters; ADMIN_PASSWORD_RESET=1 resets the
+password of that admin once). The admin invites users at /gebruikers. Public: the thumbnail API, the narrowcasting screen,
+stream and ticker pages, exports and read-only match data. Everything else needs a login (editors, item and photo storage, settings).
+
 Usage:
     python3 server.py [port]
 
@@ -46,6 +51,7 @@ The port can also be supplied via the PORT environment variable (Railway sets it
 
 import base64
 import calendar
+import hmac
 import html
 import json
 import os
@@ -58,6 +64,8 @@ import urllib.parse
 import urllib.request
 from urllib.parse import parse_qs, unquote, urlparse
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+
+import auth
 
 STATIC_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "story-generator")
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else int(os.environ.get("PORT", 8760))
@@ -964,6 +972,7 @@ class ThumbRenderer:
             kw["channel"] = os.environ["THUMB_BROWSER_CHANNEL"]
         browser = pw.chromium.launch(**kw)
         page = browser.new_page(viewport={"width": 1280, "height": 900})
+        page.set_extra_http_headers({"X-BT-Internal": auth.INTERNAL_KEY})      # the login does not apply to our own renderer
         page.goto(f"http://127.0.0.1:{PORT}/?thumbapi=1", wait_until="load", timeout=60000)
         page.wait_for_function("window.ThumbAPI !== undefined", timeout=60000)
         page.evaluate("() => window.ThumbAPI.ready")
@@ -2016,6 +2025,10 @@ def spa_rewrite(raw_path):
     segs = [unquote(x) for x in u.path.split("/") if x]
     if segs == ["api-docs"]:
         return "/api-docs.html"
+    if segs == ["login"]:
+        return "/login.html" + (("?" + u.query) if u.query else "")
+    if segs == ["gebruikers"]:
+        return "/users.html"
     if segs and segs[0] == "narrowcasting" and len(segs) <= 2 and (len(segs) == 1 or segs[1] == "beheer"):
         return ("/narrowcasting.html" if len(segs) == 1 else "/narrowcasting-beheer.html") + (("?" + u.query) if u.query else "")
     if not segs or segs[0] not in SPA_ROOTS:
@@ -2034,12 +2047,22 @@ class Handler(SimpleHTTPRequestHandler):
         super().__init__(*args, directory=STATIC_DIR, **kwargs)
 
     def do_HEAD(self):
+        orig = self.path
         self.path = spa_rewrite(self.path)
+        if not self._auth_gate(orig):
+            return
         super().do_HEAD()
 
     def do_GET(self):
+        orig = self.path
         self.path = spa_rewrite(self.path)
-        if self.path.startswith("/api/results"):
+        if not self._auth_gate(orig):
+            return
+        if self.path.startswith("/api/auth/"):
+            self.handle_auth()
+        elif self.path.startswith("/api/admin/"):
+            self.handle_admin()
+        elif self.path.startswith("/api/results"):
             self.handle_results()
         elif self.path.startswith("/api/standings-history"):
             self.handle_standings_history()
@@ -2159,7 +2182,13 @@ class Handler(SimpleHTTPRequestHandler):
             super().do_GET()
 
     def do_POST(self):
-        if self.path.startswith("/api/save"):
+        if not self._auth_gate(self.path):
+            return
+        if self.path.startswith("/api/auth/"):
+            self.handle_auth()
+        elif self.path.startswith("/api/admin/"):
+            self.handle_admin()
+        elif self.path.startswith("/api/save"):
             self.handle_save_state()
         elif self.path.startswith("/api/restore"):
             self.handle_restore()
@@ -2205,6 +2234,8 @@ class Handler(SimpleHTTPRequestHandler):
             self.send_error(404)
 
     def do_PUT(self):
+        if not self._auth_gate(self.path):
+            return
         if self.path.startswith("/api/export"):
             self.handle_export_put()
         elif self.path.startswith("/api/stream-config"):
@@ -2223,7 +2254,11 @@ class Handler(SimpleHTTPRequestHandler):
             self.send_error(404)
 
     def do_DELETE(self):
-        if self.path.startswith("/api/logo"):
+        if not self._auth_gate(self.path):
+            return
+        if self.path.startswith("/api/admin/"):
+            self.handle_admin()
+        elif self.path.startswith("/api/logo"):
             self.handle_logo_delete()
         elif self.path.startswith("/api/photo"):
             self.handle_photo_delete()
@@ -2465,6 +2500,137 @@ class Handler(SimpleHTTPRequestHandler):
             self.wfile.write(body)
             return
         self._send_json(200 if items else 502, {"kind": kind, "round": int(want_round) if want_round else None, "count": len(items), "format": "jpg" if want_json_fmt in ("jpg", "jpeg") else want_json_fmt, "items": items, "errors": errors})
+
+    # --- login ---
+    def _auth_user(self):
+        key = self.headers.get("X-BT-Internal")
+        if key and hmac.compare_digest(key, auth.INTERNAL_KEY):
+            return {"id": "internal", "role": "admin", "access": list(auth.RIGHTS), "email": "intern", "name": "intern"}
+        return auth.user_from_token(auth.parse_cookie(self.headers.get("Cookie")))
+
+    def _client_ip(self):
+        fwd = (self.headers.get("X-Forwarded-For") or "").split(",")[0].strip()
+        return fwd or self.client_address[0]
+
+    def _secure(self):
+        return (self.headers.get("X-Forwarded-Proto") or "").split(",")[0].strip() == "https"
+
+    def _auth_gate(self, orig_path):
+        """False (and the answer is sent) when this request needs a login or a right the visitor does not have."""
+        if not auth.enabled():
+            return True
+        req = auth.rule(self.command, self.path)
+        if req is None:
+            return True
+        user = self._auth_user()
+        if auth.allowed(user, req):
+            self.user = user
+            return True
+        page = self.command in ("GET", "HEAD") and not self.path.startswith("/api/") and "text/html" in (self.headers.get("Accept") or "")
+        if user is None:
+            if page:
+                self.send_response(302)
+                self.send_header("Location", "/login?next=" + urllib.parse.quote(orig_path, safe="/?=&"))
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+            else:
+                self._send_json(401, {"error": "Log eerst in.", "login": "/login"})
+            return False
+        if page:
+            body = ("<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Geen toegang</title>"
+                    "<body style='font:16px system-ui;background:#060228;color:#fff;display:grid;place-items:center;min-height:100vh;margin:0'>"
+                    "<div style='max-width:420px;padding:24px'><h1 style='font-size:22px'>Geen toegang</h1><p style='color:#9da2d4'>Met dit account heb je geen toegang tot deze pagina. "
+                    "Vraag de admin om het aan te zetten.</p><p><a style='color:#ff9a6b' href='/'>Terug naar het dashboard</a></p></div></body>").encode("utf-8")
+            self.send_response(403)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+        else:
+            self._send_json(403, {"error": "Geen toegang tot dit onderdeel."})
+        return False
+
+    def _read_json(self, limit=20_000):
+        try:
+            length = int(self.headers.get("Content-Length", 0))
+            body = json.loads(self.rfile.read(length).decode("utf-8")) if 0 < length <= limit else {}
+            return body if isinstance(body, dict) else {}
+        except ValueError:
+            return {}
+
+    def _send_json_cookie(self, status, payload, cookie=None):
+        body = json.dumps(payload).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        if cookie:
+            self.send_header("Set-Cookie", cookie)
+        self.end_headers()
+        self.wfile.write(body)
+
+    def handle_auth(self):
+        sub = urlparse(self.path).path[len("/api/auth/"):].strip("/")
+        q = {k: v[0] for k, v in parse_qs(urlparse(self.path).query).items()}
+        try:
+            if sub == "me" and self.command == "GET":
+                u = self._auth_user()
+                return self._send_json_cookie(200, {"enabled": auth.enabled(), "user": auth.public_user(u) if u else None})
+            if sub == "invite" and self.command == "GET":
+                u = auth.invite_info(q.get("token", ""))
+                if not u:
+                    return self._send_json_cookie(404, {"error": "Deze uitnodiging is niet (meer) geldig. Vraag de admin om een nieuwe link."})
+                return self._send_json_cookie(200, {"email": u["email"], "name": u.get("name", "")})
+            if self.command != "POST":
+                return self._send_json_cookie(405, {"error": "methode niet toegestaan"})
+            body = self._read_json()
+            if sub == "login":
+                token, u = auth.login(body.get("email"), body.get("password"), self._client_ip())
+                return self._send_json_cookie(200, {"user": auth.public_user(u)}, auth.cookie_header(token, self._secure()))
+            if sub == "logout":
+                auth.end_session(auth.parse_cookie(self.headers.get("Cookie")))
+                return self._send_json_cookie(200, {"ok": True}, auth.cookie_header("", self._secure(), clear=True))
+            if sub == "accept":
+                token, u = auth.accept_invite(body.get("token", ""), body.get("password", ""), body.get("name", ""))
+                return self._send_json_cookie(200, {"user": auth.public_user(u)}, auth.cookie_header(token, self._secure()))
+            if sub == "password":
+                u = self._auth_user()
+                if not u or u.get("id") == "internal":
+                    return self._send_json_cookie(401, {"error": "Log eerst in."})
+                auth.change_password(u, body.get("current", ""), body.get("password", ""))
+                return self._send_json_cookie(200, {"ok": True})
+            return self._send_json_cookie(404, {"error": "onbekend"})
+        except ValueError as err:
+            code = 429 if "Te veel pogingen" in str(err) else 400
+            return self._send_json_cookie(code, {"error": str(err)})
+
+    def handle_admin(self):
+        """/api/admin/users (GET list, POST create), /api/admin/users/<id> (POST change or re-invite, DELETE)."""
+        parts = [x for x in urlparse(self.path).path[len("/api/admin/"):].split("/") if x]
+        if not auth.enabled():
+            return self._send_json_cookie(403, {"error": "De inlog staat nog uit: zet ADMIN_EMAIL en ADMIN_PASSWORD in Railway."})
+        me = getattr(self, "user", None) or {}
+        invite_url = lambda token: self._public_base() + "/login?invite=" + token
+        try:
+            if parts == ["users"] and self.command == "GET":
+                return self._send_json_cookie(200, {"users": auth.list_users(), "rights": list(auth.RIGHTS), "me": me.get("id")})
+            if parts == ["users"] and self.command == "POST":
+                b = self._read_json()
+                u, token = auth.create_user(b.get("email"), b.get("name"), b.get("access"), b.get("role", "user"))
+                return self._send_json_cookie(200, {"user": auth.public_user(u), "inviteUrl": invite_url(token)})
+            if len(parts) == 2 and parts[0] == "users" and self.command == "POST":
+                b = self._read_json()
+                if b.get("reinvite"):
+                    u, token = auth.reinvite(parts[1])
+                    return self._send_json_cookie(200, {"inviteUrl": invite_url(token)})
+                auth.update_user(parts[1], b, me.get("id"))
+                return self._send_json_cookie(200, {"users": auth.list_users()})
+            if len(parts) == 2 and parts[0] == "users" and self.command == "DELETE":
+                auth.delete_user(parts[1], me.get("id"))
+                return self._send_json_cookie(200, {"users": auth.list_users()})
+            return self._send_json_cookie(404, {"error": "onbekend"})
+        except ValueError as err:
+            return self._send_json_cookie(400, {"error": str(err)})
 
     # --- per-item storage ---
     def _query_key(self):
@@ -2999,7 +3165,8 @@ class Handler(SimpleHTTPRequestHandler):
     def end_headers(self):
         # Always revalidate: otherwise a browser keeps running an older script.js/CSV after a deploy.
         self.send_header("Cache-Control", "no-cache, must-revalidate")
-        origin = self.headers.get("Origin")
+        hdrs = getattr(self, "headers", None)           # missing when the request line itself was malformed
+        origin = hdrs.get("Origin") if hdrs else None
         if origin and self.path.startswith(("/api/thumbnail", "/exports/")) and cors_allowed(origin):
             # the thumbnail API may be called straight from the browser by the allowed sites (admin, LiveDirector)
             self.send_header("Access-Control-Allow-Origin", origin)
@@ -3020,6 +3187,7 @@ class Handler(SimpleHTTPRequestHandler):
 
 
 if __name__ == "__main__":
+    auth.init(DATA_DIR)
     server = ThreadingHTTPServer(("0.0.0.0", PORT), Handler)
     print(f"Serving {STATIC_DIR} on port {PORT}")
     threading.Thread(target=_monitor_loop, daemon=True).start()

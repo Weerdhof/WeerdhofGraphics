@@ -1,0 +1,17 @@
+/* account menu and hidden items (auth.js) */
+.bt-hide { display: none !important; }
+.bt-user { margin: auto 0 0; padding: 12px; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; background: rgba(255,255,255,.04); font-size: 13px; }
+.bt-user-who b { display: block; font-size: 14px; color: #fff; }
+.bt-user-who small { display: block; color: #9da2d4; overflow-wrap: anywhere; }
+.bt-user-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.bt-user-acts a, .bt-user-acts button { background: transparent; color: #cfd6ff; border: 1px solid rgba(255,255,255,.2); border-radius: 7px; padding: 5px 9px; font: 600 12px "Open Sans", system-ui, Arial, sans-serif; cursor: pointer; text-decoration: none; }
+.bt-user-acts a:hover, .bt-user-acts button:hover { color: #fff; border-color: #fff; }
+.bt-modal { position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 400; background: rgba(4,1,26,.78); display: flex; align-items: center; justify-content: center; padding: 20px; }
+.bt-dlg { width: 100%; max-width: 380px; background: #0b0736; border: 1px solid rgba(255,255,255,.16); border-radius: 12px; padding: 22px; color: #fff; font-family: "Open Sans", system-ui, Arial, sans-serif; }
+.bt-dlg h3 { margin: 0 0 12px; font-size: 18px; }
+.bt-dlg label { display: block; font-size: 12px; font-weight: 700; color: #9da2d4; margin-top: 12px; }
+.bt-dlg input { display: block; width: 100%; box-sizing: border-box; margin-top: 5px; background: #060228; color: #fff; border: 1px solid rgba(255,255,255,.16); border-radius: 8px; padding: 10px 12px; font: inherit; font-size: 14px; }
+.bt-dlg .bt-err { margin-top: 12px; padding: 8px 10px; border-radius: 8px; background: rgba(255,80,100,.14); color: #ffc2cb; font-size: 13px; }
+.bt-dlg .bt-row { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+.bt-dlg .bt-row button { border: 1px solid rgba(255,255,255,.2); background: transparent; color: #fff; border-radius: 8px; padding: 9px 14px; font: 700 13px "Open Sans", system-ui, Arial, sans-serif; cursor: pointer; }
+.bt-dlg .bt-row .p { background: #3D5AFE; border-color: #3D5AFE; }

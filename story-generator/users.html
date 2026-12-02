@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gebruikers · ByTomorrow Graphics</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.ico">
+<style>
+  :root { --bg:#060228; --surface:#0b0736; --surface2:#120d4a; --line:rgba(255,255,255,.14); --dim:#9da2d4; --blue:#3D5AFE; --ok:#49FF9F; --warn:#ffb347; --bad:#ff6b8b; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; background:var(--bg); color:#fff; font:15px/1.5 "Open Sans", system-ui, -apple-system, Arial, sans-serif; }
+  main { max-width:1100px; margin:0 auto; padding:28px 20px 80px; }
+  a { color:#9fb0ff; }
+  header { display:flex; align-items:center; gap:16px; margin-bottom:24px; flex-wrap:wrap; }
+  header h1 { margin:0; font-size:26px; letter-spacing:-.4px; flex:1; }
+  .btn { background:transparent; border:1px solid var(--line); color:#fff; border-radius:8px; padding:9px 14px; font:700 13px "Open Sans", system-ui, Arial, sans-serif; cursor:pointer; text-decoration:none; display:inline-block; }
+  .btn:hover { border-color:#fff; }
+  .btn.primary { background:var(--blue); border-color:var(--blue); }
+  .btn.danger { color:var(--bad); border-color:rgba(255,107,139,.5); }
+  .btn.small { padding:6px 10px; font-size:12px; }
+  .panel { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:20px; margin-bottom:22px; }
+  h2 { margin:0 0 14px; font-size:16px; }
+  label.f { display:block; font-size:11px; font-weight:700; letter-spacing:.4px; text-transform:uppercase; color:var(--dim); margin:0 0 5px; }
+  input[type=text], input[type=email] { width:100%; background:var(--bg); color:#fff; border:1px solid var(--line); border-radius:8px; padding:10px 12px; font:inherit; }
+  input:focus { outline:none; border-color:var(--blue); box-shadow:0 0 0 3px rgba(61,90,254,.3); }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .rights { display:flex; flex-wrap:wrap; gap:8px; margin-top:6px; }
+  .chip { display:inline-flex; align-items:center; gap:7px; padding:6px 11px; border:1px solid var(--line); border-radius:999px; font-size:13px; cursor:pointer; user-select:none; background:var(--surface2); }
+  .chip input { accent-color:var(--blue); margin:0; }
+  .chip.on { border-color:var(--blue); background:rgba(61,90,254,.22); }
+  .chip.sys { border-style:dashed; }
+  table { width:100%; border-collapse:collapse; }
+  th { text-align:left; font-size:11px; letter-spacing:.4px; text-transform:uppercase; color:var(--dim); padding:8px 10px; border-bottom:1px solid var(--line); }
+  td { padding:12px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  .who b { display:block; } .who small { color:var(--dim); }
+  .tag { display:inline-block; font-size:11px; font-weight:700; padding:2px 9px; border-radius:999px; border:1px solid; }
+  .tag.ok { color:var(--ok); border-color:rgba(73,255,159,.5); } .tag.warn { color:var(--warn); border-color:rgba(255,179,71,.5); } .tag.bad { color:var(--bad); border-color:rgba(255,107,139,.5); } .tag.adm { color:#cfd6ff; border-color:rgba(61,90,254,.8); background:rgba(61,90,254,.25); }
+  .acts { display:flex; flex-wrap:wrap; gap:6px; }
+  .invite { margin-top:14px; padding:14px; border:1px solid rgba(73,255,159,.5); background:rgba(73,255,159,.08); border-radius:10px; }
+  .invite code { display:block; word-break:break-all; background:var(--bg); padding:10px; border-radius:8px; margin:8px 0; font-size:13px; user-select:all; }
+  .msg { margin-top:12px; font-size:14px; } .msg.err { color:var(--bad); } .msg.ok { color:var(--ok); }
+  .dim { color:var(--dim); font-size:13px; }
+  @media (max-width:760px) { .grid { grid-template-columns:1fr; } table, thead, tbody, tr, td { display:block; } thead { display:none; } tr { border-bottom:1px solid var(--line); padding:10px 0; } td { border:0; padding:6px 0; } }
+</style></head>
+<body><main>
+  <header><h1>Gebruikers</h1><a class="btn" href="/">← Dashboard</a></header>
+
+  <section class="panel">
+    <h2>Gebruiker uitnodigen</h2>
+    <div class="grid">
+      <div><label class="f" for="nName">Naam</label><input type="text" id="nName" placeholder="bv. Sanne de Vries"></div>
+      <div><label class="f" for="nEmail">E-mailadres</label><input type="email" id="nEmail" placeholder="naam@bedrijf.nl"></div>
+    </div>
+    <label class="f" style="margin-top:14px">Toegang tot</label>
+    <div class="rights" id="nRights"></div>
+    <label class="chip" style="margin-top:12px"><input type="checkbox" id="nAdmin"> Admin (alles, en beheert de gebruikers)</label>
+    <div style="margin-top:16px"><button class="btn primary" id="nCreate" type="button">Uitnodiging maken</button></div>
+    <div class="msg" id="nMsg"></div>
+    <div class="invite" id="nInvite" hidden>
+      <b>Stuur deze link naar de gebruiker</b>
+      <code id="nLink"></code>
+      <button class="btn small" id="nCopy" type="button">Link kopiëren</button> <a class="btn small" id="nMail" href="#">In e-mail openen</a>
+      <p class="dim" style="margin:10px 0 0">De link is 7 dagen geldig en werkt één keer. Via de link kiest de gebruiker een eigen wachtwoord.</p>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Accounts</h2>
+    <table><thead><tr><th>Gebruiker</th><th>Toegang</th><th>Status</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+    <div class="msg" id="tMsg"></div>
+  </section>
+</main>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var LABELS = { men: 'SHL', women: 'SHLW', hnl: 'HandbalNL', lvl: 'Lotto Volley League', knltb: 'KNLTB', byt: 'Socials', narrowcasting: 'Narrowcasting beheer', settings: 'Instellingen' };
+  var SYS = { narrowcasting: 1, settings: 1 };
+  var RIGHTS = Object.keys(LABELS), users = [], meId = '';
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function api(method, url, body) {
+    return fetch(url, { method: method, headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', body: body ? JSON.stringify(body) : undefined })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || 'Dat lukte niet'); return j; }); });
+  }
+  function chips(container, selected, onChange, disabled) {
+    container.innerHTML = RIGHTS.map(function (k) {
+      return '<label class="chip' + (SYS[k] ? ' sys' : '') + (selected.indexOf(k) >= 0 ? ' on' : '') + '"><input type="checkbox" data-k="' + k + '"' + (selected.indexOf(k) >= 0 ? ' checked' : '') + (disabled ? ' disabled' : '') + '> ' + esc(LABELS[k]) + '</label>';
+    }).join('');
+    container.querySelectorAll('input').forEach(function (i) { i.addEventListener('change', function () { i.parentNode.classList.toggle('on', i.checked); onChange(); }); });
+  }
+  function checked(container) { return Array.prototype.map.call(container.querySelectorAll('input:checked'), function (i) { return i.dataset.k; }); }
+  chips($('nRights'), ['men'], function () {});
+
+  function fmt(ts) { if (!ts) return 'nog niet'; var d = new Date(ts * 1000); return d.toLocaleDateString('nl-NL', { day: 'numeric', month: 'short', year: 'numeric' }) + ' ' + d.toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' }); }
+  function status(u) {
+    if (u.disabled) return '<span class="tag bad">Uitgezet</span>';
+    if (u.pending) return '<span class="tag warn">' + (u.inviteExpired ? 'Uitnodiging verlopen' : 'Uitnodiging open') + '</span>';
+    return '<span class="tag ok">Actief</span>';
+  }
+  function render() {
+    $('rows').innerHTML = users.map(function (u) {
+      return '<tr data-id="' + u.id + '"><td class="who"><b>' + esc(u.name) + (u.role === 'admin' ? ' <span class="tag adm">Admin</span>' : '') + '</b><small>' + esc(u.email) + '</small></td>' +
+        '<td><div class="rights" data-rights></div></td>' +
+        '<td>' + status(u) + '<div class="dim" style="margin-top:6px">Laatst ingelogd: ' + fmt(u.lastLogin) + '</div></td>' +
+        '<td><div class="acts"><button class="btn small" data-act="link">' + (u.pending ? 'Nieuwe link' : 'Wachtwoord opnieuw instellen') + '</button>' +
+        (u.id === meId ? '' : '<button class="btn small" data-act="toggle">' + (u.disabled ? 'Aanzetten' : 'Uitzetten') + '</button><button class="btn small danger" data-act="delete">Verwijderen</button>') + '</div></td></tr>';
+    }).join('');
+    users.forEach(function (u) {
+      var row = document.querySelector('tr[data-id="' + u.id + '"]');
+      chips(row.querySelector('[data-rights]'), u.access, function () {
+        var acc = checked(row.querySelector('[data-rights]'));
+        api('POST', '/api/admin/users/' + u.id, { access: acc }).then(function (j) { users = j.users; $('tMsg').className = 'msg ok'; $('tMsg').textContent = 'Opgeslagen.'; }).catch(showT);
+      }, u.role === 'admin');
+      row.querySelectorAll('[data-act]').forEach(function (b) { b.addEventListener('click', function () { act(u, b.dataset.act); }); });
+    });
+  }
+  function showT(e) { $('tMsg').className = 'msg err'; $('tMsg').textContent = e.message; }
+  function act(u, what) {
+    if (what === 'link') {
+      api('POST', '/api/admin/users/' + u.id, { reinvite: true }).then(function (j) { showInvite(j.inviteUrl, u.email); load(); }).catch(showT);
+    } else if (what === 'toggle') {
+      api('POST', '/api/admin/users/' + u.id, { disabled: !u.disabled }).then(function (j) { users = j.users; render(); }).catch(showT);
+    } else if (what === 'delete') {
+      if (!confirm('Het account van ' + u.email + ' verwijderen? Dit kan niet ongedaan worden gemaakt.')) return;
+      api('DELETE', '/api/admin/users/' + u.id).then(function (j) { users = j.users; render(); }).catch(showT);
+    }
+  }
+  function showInvite(link, email) {
+    $('nInvite').hidden = false; $('nLink').textContent = link;
+    $('nMail').href = 'mailto:' + encodeURIComponent(email) + '?subject=' + encodeURIComponent('Je account voor ByTomorrow Graphics') + '&body=' + encodeURIComponent('Hoi,\n\nJe kunt inloggen op ByTomorrow Graphics. Kies hier je wachtwoord (de link is 7 dagen geldig):\n' + link + '\n');
+    $('nInvite').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  $('nCopy').addEventListener('click', function () { navigator.clipboard.writeText($('nLink').textContent).then(function () { $('nCopy').textContent = '✓ Gekopieerd'; setTimeout(function () { $('nCopy').textContent = 'Link kopiëren'; }, 1800); }); });
+  $('nCreate').addEventListener('click', function () {
+    $('nMsg').className = 'msg'; $('nMsg').textContent = '';
+    var email = $('nEmail').value;
+    api('POST', '/api/admin/users', { name: $('nName').value, email: email, access: checked($('nRights')), role: $('nAdmin').checked ? 'admin' : 'user' })
+      .then(function (j) { showInvite(j.inviteUrl, email); $('nName').value = ''; $('nEmail').value = ''; $('nAdmin').checked = false; load(); })
+      .catch(function (e) { $('nMsg').className = 'msg err'; $('nMsg').textContent = e.message; });
+  });
+  function load() { api('GET', '/api/admin/users').then(function (j) { users = j.users; meId = j.me; render(); }).catch(showT); }
+  load();
+})();
+</script>
+</body></html>
