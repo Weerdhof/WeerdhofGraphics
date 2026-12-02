@@ -5722,7 +5722,7 @@
   // The server serves index.html for these paths (server.py, spa_rewrite); the page reads the path and opens that view.
   const COMP_PATH = { men: 'shl', women: 'shlw', hnl: 'handbalnl', lvl: 'lvl', byt: 'socials', knltb: 'knltb' };
   const ROUTE_COMP = { shl: 'men', shlw: 'women', handbalnl: 'hnl', lvl: 'lvl', socials: 'byt', knltb: 'knltb' };
-  const NK_PATH = { programma: '/knltb/programma' };
+  const NK_PATH = { programma: '/knltb/programma', h2h: '/knltb/head-to-head' };
   const SHL_ASSETS = ['results', 'schedule', 'match', 'prediction', 'headtohead', 'nowlive', 'matchresult', 'topscorer', 'playerweek', 'playermonth', 'ranking', 'movers', 'announcement'];
   const ASSET_ALIAS = { matchschedule: 'schedule', programma: 'schedule', matchresults: 'results', uitslagen: 'results', h2h: 'headtohead', 'head-to-head': 'headtohead', 'now-live': 'nowlive',
     topscore: 'topscorer', 'top-scorer': 'topscorer', 'player-of-the-week': 'playerweek', spelervandeweek: 'playerweek', 'player-of-the-month-post': 'playermonth', spelervandemaand: 'playermonth', 'player-month': 'playermonth', potm: 'playermonth', stand: 'ranking', standings: 'ranking', 'stand-movers': 'movers', 'match-result': 'matchresult' };
@@ -5755,6 +5755,7 @@
       if (t) return { kind: 'th', comp, id: t };
     } else if (comp === 'knltb') {
       if (sub === 'programma') return { kind: 'nk', comp, id: 'programma' };
+      if (sub === 'head-to-head') return { kind: 'nk', comp, id: 'h2h' };
     } else if (comp === 'byt') {
       if (window.BYT_ASSETS && window.BYT_ASSETS[sub]) return { kind: 'byt', comp, id: sub };
     }

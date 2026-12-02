@@ -76,3 +76,16 @@ body.nk-open #nkApp { display: flex; }
 .nk-mcard.off header b { color: var(--text-dim); }
 #nkApp .nk-sumrow.off { opacity: .45; }
 #nkApp .nk-sumrow.off b { background: var(--line); }
+
+/* head to head: player cards in the pop-up */
+.nk-photo { display: flex; align-items: center; gap: 12px; }
+.nk-photo img { width: 64px; height: 80px; object-fit: contain; object-position: bottom; border-radius: 8px; background: #1d1f4a repeating-conic-gradient(#2a2d63 0% 25%, #1d1f4a 0% 50%) 50% / 12px 12px; box-shadow: 0 0 0 1px rgba(255,255,255,.14); }
+.nk-nophoto { display: flex; align-items: center; justify-content: center; width: 64px; height: 80px; border-radius: 8px; border: 1px dashed var(--line); font-size: 11px; color: var(--text-dim); text-align: center; }
+.nk-photo > div { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.nk-file { width: auto; display: inline-block; cursor: pointer; padding: 8px 14px; font-size: 13px; }
+.nk-modal .btn-link { width: auto; text-align: left; padding: 2px 0; }
+.nk-pmsg { display: block; margin-top: 4px; font-size: 11px; color: var(--text-dim); min-height: 14px; }
+.nk-sliders { display: grid; gap: 6px; }
+.nk-rng { display: grid; grid-template-columns: 110px 1fr; align-items: center; gap: 10px; margin: 0; font-size: 12px; font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--text-dim); }
+.nk-rng input { width: 100%; accent-color: var(--accent); }
+.nk-modal .hnl-check { text-transform: none; letter-spacing: 0; font-size: 13px; font-weight: 500; color: var(--text); display: flex; gap: 8px; align-items: flex-start; }

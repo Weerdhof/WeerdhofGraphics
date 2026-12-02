@@ -1767,6 +1767,7 @@
       loadItem();
     },
     close() { return flushSave(); },
+    cutOut,
     get state() { return cur; },
   };
 })();
