@@ -62,9 +62,9 @@ body.nk-open #nkApp { display: flex; }
 .nk-modal .btn-primary { background: var(--accent); border-color: var(--accent); }
 .nk-modal .btn-link { border: 0; padding: 4px 0; color: #ff9a6b; text-align: left; }
 .nk-modal .hint { font-size: 12px; color: var(--text-dim); margin: 0; line-height: 1.5; }
-@media (max-width: 1100px) {
-  .nk-dbody { grid-template-columns: minmax(0, 1fr); overflow-y: auto; }
+@media (max-width: 1100px) {      /* tablet and phone: one column that scrolls as a whole, the preview below the cards */
+  .nk-dbody { display: block; overflow-y: auto; -webkit-overflow-scrolling: touch; }
   .nk-dform { overflow: visible; }
-  .nk-dside { border-left: 0; border-top: 1px solid var(--line); order: -1; }
+  .nk-dside { border-left: 0; border-top: 1px solid var(--line); }
 }
 @media (max-width: 760px) { .nk-dform { grid-template-columns: minmax(0, 1fr); } .nk-modal { padding: 8px; } }
