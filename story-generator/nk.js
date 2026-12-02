@@ -57,7 +57,7 @@
   const catLine = (d, c) => [d.event, [c.cat, c.round].filter(Boolean).join(' ')].filter(s => s && s.trim()).join(' - ').toUpperCase();
 
   function newCard(i) {
-    const base = { mode: 'spelers', top: i === 0 ? 'aanvang' : 'gevolgd', time: i === 0 ? '10:00' : '16:00', topText: '', a1: '', a2: '', b1: '', b2: '', title: '', cat: 'HE', round: 'KWARTFINALE' };
+    const base = { on: true, mode: 'spelers', top: i === 0 ? 'aanvang' : 'gevolgd', time: i === 0 ? '10:00' : '16:00', topText: '', a1: '', a2: '', b1: '', b2: '', title: '', cat: 'HE', round: 'KWARTFINALE' };
     return base;
   }
   function defaults() {
@@ -66,8 +66,11 @@
     Object.assign(cards[1], { a1: 'Botic v/d Zandschulp', b1: 'Tom v/d Weerdhof', title: 'Halve finale #2' });
     Object.assign(cards[2], { top: 'nietvoor', a1: 'Tallon Griekspoor', b1: 'Tom Enthoven', title: 'Halve finale #2' });
     Object.assign(cards[3], { cat: 'G-TENNIS', round: 'FINALE', a1: 'Johan Braber', b1: 'Herman v/d Brink', title: 'Halve finale #2' });
-    return { v: 1, title: 'PROGRAMMA', court: 'centrecourt', courtText: '', count: 4, event: 'NK TENNIS 2026', bg: 'transparent', deco: true, tvLogo: true, cards };
+    return { v: 1, title: 'PROGRAMMA', court: 'centrecourt', courtText: '', event: 'NK TENNIS 2026', bg: 'transparent', deco: true, tvLogo: true, cards };
   }
+
+  // the matches that are switched on, in order: they fill the card positions from the top
+  const active = (d) => d.cards.filter(c => c.on !== false).slice(0, 4);
 
   // ---------- Drawing ----------
   // text squeezed horizontally by `sx` (and further to fit maxW), anchored left / centre / right at x
@@ -122,7 +125,8 @@
     else drawTitleText(ctx, (d.title || '').toUpperCase(), 846, 517, 131, 800, 0.9, 631);
     if (d.court === 'eigen') { if ((d.courtText || '').trim()) drawTitleText(ctx, d.courtText.trim().toUpperCase(), 844, 579, 57, 700, 0.9, 520); }
     else if (COURTS[d.court]) { const [f, x, y] = COURTS[d.court], im = await loadImg(f); if (im) ctx.drawImage(im, x, y); }
-    for (let i = 0; i < Math.min(4, d.count); i++) await drawCard(ctx, d, d.cards[i], i);
+    const act = active(d);
+    for (let i = 0; i < act.length; i++) await drawCard(ctx, d, act[i], i);
     if (d.tvLogo) { const im = await loadImg(ART.logo[0]); if (im) ctx.drawImage(im, ART.logo[1], ART.logo[2]); }
   }
 
@@ -174,6 +178,7 @@
     const base = defaults();
     cur.data = Object.assign(base, data || {});
     cur.data.cards = base.cards.map((b, i) => Object.assign(b, ((data && data.cards) || [])[i] || {}));   // a saved item may have fewer fields
+    if (data && data.count != null) { cur.data.cards.forEach((c, i) => { if (!(data.cards && data.cards[i] && data.cards[i].on != null)) c.on = i < data.count; }); delete cur.data.count; }
     cur.loaded = true; lastSaved = data ? snapshot() : ''; setSave(data ? 'saved' : 'idle');
     buildControls(); scheduleRender(); if (modalOpen) buildModal();
   }
@@ -189,25 +194,26 @@
   function saveSlotLabel() {
     const d = cur.data; if (!d) return;
     const court = d.court === 'eigen' ? d.courtText : (COURTS[d.court] ? COURTS[d.court][3] : '');
-    try { const m = JSON.parse(localStorage.getItem('nk-slot-labels') || '{}'); m[cur.slot] = [court, (d.cards[0] || {}).cat].filter(Boolean).join(' · '); localStorage.setItem('nk-slot-labels', JSON.stringify(m)); } catch (e) { /* ignore */ }
+    try { const m = JSON.parse(localStorage.getItem('nk-slot-labels') || '{}'); m[cur.slot] = [court, (active(d)[0] || {}).cat].filter(Boolean).join(' · '); localStorage.setItem('nk-slot-labels', JSON.stringify(m)); } catch (e) { /* ignore */ }
     const opt = document.querySelector(`#nkSlot option[value="${cur.slot}"]`); if (opt) opt.textContent = slotLabel(cur.slot);
   }
+  const COURT_OPTS = () => [...Object.entries(COURTS).map(([k, v]) => [k, v[3]]), ['eigen', 'Andere baan…'], ['geen', 'Geen baan']];
   const names = (a, b) => [a, b].filter(x => x && x.trim()).join(' & ');
   const cardSummary = (c) => (c.mode === 'titel' ? (c.title || '').toUpperCase() || '—' : (names(c.a1, c.a2) || '—') + '  vs  ' + (names(c.b1, c.b2) || '—'));
   const cardMeta = (d, c) => [topText(c), catLine(d, c).replace(/^.* - /, '')].filter(Boolean).join(' · ');
   function summaryHtml(d) {
-    return d.cards.slice(0, d.count).map((c, i) => `<div class="nk-sumrow"><b>${i + 1}</b><span><em>${esc(cardSummary(c))}</em><small>${esc(cardMeta(d, c))}</small></span></div>`).join('');
+    return d.cards.map((c, i) => `<div class="nk-sumrow${c.on === false ? ' off' : ''}"><b>${i + 1}</b><span><em>${esc(cardSummary(c))}</em><small>${c.on === false ? 'Uit: staat niet op de afbeelding' : esc(cardMeta(d, c))}</small></span></div>`).join('');
   }
   function buildControls() {
     const box = $('nkControls'); if (!box || !cur.data) return;
     const d = cur.data;
-    const courtOpts = [...Object.entries(COURTS).map(([k, v]) => [k, v[3]]), ['eigen', 'Andere baan…'], ['geen', 'Geen baan']];
+    const courtOpts = COURT_OPTS();
     box.innerHTML = `<div class="panel-step"><div class="panel-step-title"><span class="step-num">1</span> Programma</div>
       <div class="field"><label for="nkSlot">Opslagplek</label>${sel(Array.from({ length: SLOTS }, (_, i) => [String(i + 1), slotLabel(i + 1)]), String(cur.slot), 'id="nkSlot"')}</div>
       <div class="field"><label for="nkCourt">Baan</label>${sel(courtOpts, d.court, 'id="nkCourt"')}
         ${d.court === 'eigen' ? `<input type="text" id="nkCourtText" value="${esc(d.courtText)}" placeholder="bv. Court 2" style="margin-top:6px">` : ''}</div>
       <div class="field"><label for="nkTitle">Titel links</label><input type="text" id="nkTitle" value="${esc(d.title)}"></div>
-      <div class="field"><label>Aantal wedstrijden</label><div class="mode-tabs mode-tabs-compact" id="nkCount">${[1, 2, 3, 4].map(n => `<button type="button" class="mode-tab${d.count === n ? ' active' : ''}" data-n="${n}">${n}</button>`).join('')}</div></div></div>
+</div>
       <div class="panel-step"><div class="panel-step-title"><span class="step-num">2</span> Wedstrijden</div>
       <button class="btn btn-primary nk-open" id="nkOpenForm" type="button">✎ Wedstrijden invullen</button>
       <div class="nk-sumlist" id="nkSumList">${summaryHtml(d)}</div></div>
@@ -231,7 +237,6 @@
     on('nkCourt', 'change', (e) => set({ court: e.target.value }, true));
     on('nkCourtText', 'input', (e) => set({ courtText: e.target.value }));
     on('nkTitle', 'input', (e) => set({ title: e.target.value }));
-    document.querySelectorAll('#nkCount [data-n]').forEach(b => b.addEventListener('click', () => { set({ count: +b.dataset.n }, true); if (modalOpen) buildModal(); }));
     on('nkOpenForm', 'click', openModal);
     document.querySelectorAll('#nkBg [data-b]').forEach(b => b.addEventListener('click', () => set({ bg: b.dataset.b }, true)));
     on('nkDeco', 'change', (e) => set({ deco: e.target.checked }));
@@ -244,8 +249,9 @@
   let modalOpen = false;
   function cardHtml(d, c, i) {
     const spel = c.mode !== 'titel', timeNeeded = ['aanvang', 'nietvoor', 'gevolgdniet'].includes(c.top);
-    return `<section class="nk-mcard" data-i="${i}">
-      <header><b>Wedstrijd ${i + 1}</b><div class="mode-tabs mode-tabs-compact nk-mode" data-i="${i}"><button type="button" class="mode-tab${spel ? ' active' : ''}" data-m="spelers">Met spelers</button><button type="button" class="mode-tab${spel ? '' : ' active'}" data-m="titel">Alleen titel</button></div></header>
+    const on = c.on !== false;
+    return `<section class="nk-mcard${on ? '' : ' off'}" data-i="${i}">
+      <header><label class="nk-onoff"><input type="checkbox" class="nk-on" data-i="${i}"${on ? ' checked' : ''}><b>Wedstrijd ${i + 1}</b></label><div class="mode-tabs mode-tabs-compact nk-mode" data-i="${i}"><button type="button" class="mode-tab${spel ? ' active' : ''}" data-m="spelers">Met spelers</button><button type="button" class="mode-tab${spel ? '' : ' active'}" data-m="titel">Alleen titel</button></div></header>
       <div class="nk-row"><label>Bovenste balk</label><div class="nk-two">${sel(TOPS, c.top, `class="nk-in" data-i="${i}" data-k="top"`)}<input type="text" class="nk-in" data-i="${i}" data-k="time" value="${esc(c.time)}" placeholder="16:00"${timeNeeded ? '' : ' disabled'}></div>
         ${c.top === 'eigen' ? `<input type="text" class="nk-in" data-i="${i}" data-k="topText" value="${esc(c.topText)}" placeholder="bv. Aanvang om 10:00 uur">` : ''}</div>
       ${spel ? `<div class="nk-row"><label>Links</label><div class="nk-two"><input type="text" class="nk-in" data-i="${i}" data-k="a1" value="${esc(c.a1)}" placeholder="Speler 1"><input type="text" class="nk-in" data-i="${i}" data-k="a2" value="${esc(c.a2)}" placeholder="Speler 2 (dubbel)"></div></div>
@@ -261,9 +267,10 @@
       <header class="nk-dhead"><strong>Wedstrijden invullen</strong><span class="nk-dsave" id="nkDSave"></span><button class="btn btn-primary" id="nkClose" type="button">Klaar</button></header>
       <div class="nk-dbody"><div class="nk-dform" id="nkDForm"></div>
         <aside class="nk-dside"><canvas id="nkModalPreview" width="960" height="540"></canvas>
+          <div class="field"><label>Baan</label><select id="nkMCourt"></select><input type="text" id="nkMCourtText" placeholder="bv. Court 2" style="margin-top:8px"></div>
           <div class="field"><label>Alle wedstrijden</label><div class="mode-tabs mode-tabs-compact" id="nkAllMode"><button type="button" class="mode-tab" data-m="spelers">Met spelers</button><button type="button" class="mode-tab" data-m="titel">Alleen titel</button></div></div>
           <div class="field"><label>Evenement (onderste regel)</label><input type="text" id="nkEvent"></div>
-          <button class="btn btn-link" id="nkCopyCat" type="button">↧ Categorie en ronde van wedstrijd 1 naar alle wedstrijden</button>
+          <button class="btn btn-link" id="nkCopyCat" type="button">↧ Categorie en ronde van de eerste aangevinkte wedstrijd naar alle wedstrijden</button>
           <p class="hint">Een dubbel met twee spelers komt op drie regels (speler, &amp;, speler). Lange namen worden vanzelf smaller. Esc sluit dit venster.</p></aside></div></div>
       <datalist id="nkCats">${CATS.map(c => `<option value="${esc(c)}"></option>`).join('')}</datalist><datalist id="nkRounds">${ROUNDS.map(c => `<option value="${esc(c)}"></option>`).join('')}</datalist>`;
     document.body.appendChild(m);
@@ -275,10 +282,11 @@
   function buildModal() {
     const d = cur.data, form = $('nkDForm'); if (!d || !form) return;
     const scroll = form.scrollTop;
-    form.innerHTML = d.cards.slice(0, d.count).map((c, i) => cardHtml(d, c, i)).join('');
+    form.innerHTML = d.cards.map((c, i) => cardHtml(d, c, i)).join('');
     form.scrollTop = scroll;
-    form.dataset.n = d.count;
     $('nkEvent').value = d.event;
+    const cs = $('nkMCourt'); cs.innerHTML = COURT_OPTS().map(([k, l]) => `<option value="${esc(k)}"${k === d.court ? ' selected' : ''}>${esc(l)}</option>`).join('');
+    $('nkMCourtText').value = d.courtText || ''; $('nkMCourtText').hidden = d.court !== 'eigen';
     bindModal();
     mirror();
   }
@@ -291,12 +299,18 @@
         if (el.dataset.k === 'top') buildModal();      // the time / own-text fields depend on it
       });
     });
+    document.querySelectorAll('#nkDForm .nk-on').forEach(el => el.addEventListener('change', () => {
+      d.cards[+el.dataset.i].on = el.checked; el.closest('.nk-mcard').classList.toggle('off', !el.checked);
+      scheduleRender(); scheduleSave(); saveSlotLabel(); refreshSummary();
+    }));
     document.querySelectorAll('#nkDForm .nk-mode').forEach(box => box.querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => {
       d.cards[+box.dataset.i].mode = b.dataset.m; scheduleRender(); scheduleSave(); refreshSummary(); buildModal();
     })));
+    $('nkMCourt').onchange = (e) => { d.court = e.target.value; $('nkMCourtText').hidden = d.court !== 'eigen'; scheduleRender(); scheduleSave(); saveSlotLabel(); buildControls(); };
+    $('nkMCourtText').oninput = (e) => { d.courtText = e.target.value; const t = $('nkCourtText'); if (t) t.value = e.target.value; scheduleRender(); scheduleSave(); saveSlotLabel(); };
     $('nkEvent').oninput = (e) => { d.event = e.target.value; scheduleRender(); scheduleSave(); refreshSummary(); };
     document.querySelectorAll('#nkAllMode [data-m]').forEach(b => { b.onclick = () => { d.cards.forEach(c => { c.mode = b.dataset.m; }); scheduleRender(); scheduleSave(); refreshSummary(); buildModal(); }; });
-    $('nkCopyCat').onclick = () => { const c = d.cards[0]; d.cards.forEach(x => { x.cat = c.cat; x.round = c.round; }); scheduleRender(); scheduleSave(); refreshSummary(); buildModal(); };
+    $('nkCopyCat').onclick = () => { const c = active(d)[0] || d.cards[0]; d.cards.forEach(x => { x.cat = c.cat; x.round = c.round; }); scheduleRender(); scheduleSave(); refreshSummary(); buildModal(); };
   }
   function openModal() {
     if (!cur.data) return;
@@ -318,7 +332,7 @@
   const status = (t) => { const el = $('nkStatus'); if (el) { el.textContent = t; el.hidden = !t; } };
   function fileName() {
     const d = cur.data, court = d.court === 'eigen' ? slug(d.courtText) : d.court === 'geen' ? '' : (COURTS[d.court] ? slug(COURTS[d.court][3]) : '');
-    const kind = d.cards.slice(0, d.count).every(c => c.mode === 'titel') ? 'playoffs' : 'programma';
+    const kind = active(d).length && active(d).every(c => c.mode === 'titel') ? 'playoffs' : 'programma';
     return ['KNLTB_NK-tennis', kind, court, 'slot' + cur.slot].filter(Boolean).join('_');
   }
   async function exportImage() {

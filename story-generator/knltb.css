@@ -68,3 +68,11 @@ body.nk-open #nkApp { display: flex; }
   .nk-dside { border-left: 0; border-top: 1px solid var(--line); }
 }
 @media (max-width: 760px) { .nk-dform { grid-template-columns: minmax(0, 1fr); } .nk-modal { padding: 8px; } }
+
+/* switching a match on or off in the pop-up */
+.nk-onoff { display: flex !important; align-items: center; gap: 9px; margin: 0 !important; cursor: pointer; text-transform: none !important; letter-spacing: 0 !important; }
+.nk-onoff input { width: 18px; height: 18px; accent-color: #ff5000; cursor: pointer; }
+.nk-mcard.off > :not(header) { opacity: .38; }
+.nk-mcard.off header b { color: var(--text-dim); }
+#nkApp .nk-sumrow.off { opacity: .45; }
+#nkApp .nk-sumrow.off b { background: var(--line); }
