@@ -31,6 +31,43 @@
     var first = (location.pathname.split('/')[1] || '').toLowerCase(), need = KEY[first];
     if (need && !can(need)) { location.replace('/'); return; }          // a link to something this account may not open
     menu();
+    watchDash();
+  }
+
+  // The dashboard is built from SHL / SHLW data. Someone without those rights gets no counters, no featured cards, no panels and
+  // no chips for clients they cannot open; the storage and back-up block is for admins only.
+  var TH_CLIENT = { shl: 'men', shlmail: 'men', shlrank: 'men', shlh2h: 'men', potm: 'men', shlw: 'women', nextmen: 'hnl', nextwomen: 'hnl', lvlm: 'lvl', lvlw: 'lvl', lvlmail: 'lvl', lvlwatch: 'lvl' };
+  function clientOfGo(go) {
+    var p = String(go || '').split(':');
+    if (p[0] === 'th') return TH_CLIENT[p[1]] || null;
+    return p[0] === 'men' || p[0] === 'women' || p[0] === 'hnl' || p[0] === 'lvl' || p[0] === 'byt' || p[0] === 'knltb' ? p[0] : null;
+  }
+  function headingBefore(text) {
+    var hs = document.querySelectorAll('#homeMenu .home-dash h2.home-group');
+    for (var i = 0; i < hs.length; i++) if (hs[i].textContent.trim().toLowerCase().indexOf(text) === 0) return hs[i];
+    return null;
+  }
+  function filterDash() {
+    if (!state.enabled || !state.user || state.user.role === 'admin') return;
+    var q = function (sel) { return document.querySelectorAll(sel); }, shl = can('men') || can('women');
+    var kpi = document.getElementById('kpiGrid'); if (kpi) kpi.classList.toggle('bt-hide', !shl);
+    q('#homeMenu .home-dash [data-dash-go]').forEach(function (el) { var c = clientOfGo(el.dataset.dashGo); el.classList.toggle('bt-hide', !!c && !can(c)); });
+    q('#homeMenu .home-dash [data-mc]').forEach(function (el) { el.classList.toggle('bt-hide', !can(el.dataset.mc)); });
+    var panels = q('#dashPanels .dash-panel'); ['men', 'women'].forEach(function (c, i) { if (panels[i]) panels[i].classList.toggle('bt-hide', !can(c)); });
+    q('#dashMore .dash-more-col').forEach(function (col) { col.classList.toggle('bt-hide', !col.querySelector('[data-dash-go]:not(.bt-hide)')); });
+    // headings of blocks that are now empty
+    var visible = function (sel) { return !!document.querySelector(sel + ':not(.bt-hide)'); };
+    var set = function (title, on, extra) { var h = headingBefore(title); if (h) h.classList.toggle('bt-hide', !on); (extra || []).forEach(function (id) { var e = document.getElementById(id); if (e) e.classList.toggle('bt-hide', !on); }); };
+    set('uitgelicht', visible('#dashFeatured .feat-card'), ['dashFeatHint', 'dashFeatured']);
+    set('stand van zaken', visible('#dashPanels .dash-panel'), ['dashPanels']);
+    set('snel naar', visible('#dashMore .dash-more-col'), ['dashMore']);
+    set('opslag', false, ['storagePanel']);
+  }
+  var dashQueued = false;
+  function watchDash() {
+    var home = document.querySelector('#homeMenu .home-dash'); if (!home || !window.MutationObserver) return;
+    new MutationObserver(function () { if (dashQueued) return; dashQueued = true; requestAnimationFrame(function () { dashQueued = false; filterDash(); }); }).observe(home, { childList: true, subtree: true });
+    filterDash();
   }
 
   function menu() {
