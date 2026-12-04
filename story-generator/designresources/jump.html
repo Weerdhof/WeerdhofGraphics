@@ -394,7 +394,7 @@ html,body{background:#060228!important}
 </style><meta name="robots" content="noindex"><link rel="icon" href="/favicon.ico"></head><body><div class="site"><header><div class="brand"><img src="/assets/bt-icon-48.png" alt=""><div><h1>JUMP GO LIVE</h1><small>Design resources · bouwpakket</small></div></div><a class="btn" href="/designresources">&larr; Design resources</a><a class="btn" href="/">&larr; Dashboard</a></header><nav class="tabs"><a href="/designresources">Overzicht</a><a class="on" href="/designresources/jump-go-live">JUMP GO LIVE</a><a href="/designresources/bytomorrow">ByTomorrow</a></nav></div>
 <div class="w">
 <p class="sub">Bouwpakket in vier stappen: eerst het fundament (lettertype, kleuren, icons en de opbouw van het live-scherm en de telefoonschermen), dan de componenten in de volgorde van het scherm, dan de animaties in dezelfde volgorde, dan alle CSS. Daarnaast staat er een uitleg over de vormgeving (glas, glows en elementen) en een pagina met alle losse bestanden (Assets). Alles is HTML en CSS. Maten zijn die van het videoframe van 1920 x 1080, hier op 60% getoond. De app-video speelt op halve snelheid, tijden hier zijn echte tijd.</p>
-<div class="idx"><a href="#fund">1 Fundament</a><a href="#look">Vormgeving</a><a href="#ratio">Verhoudingen</a><a href="#comp">2 Componenten</a><a href="#anim">3 Animaties</a><a href="#css">4 CSS</a><a href="#assets">Assets</a></div>
+<div class="idx"><a href="#fund">1 Fundament</a><a href="#look">Vormgeving</a><a href="#ratio">Verhoudingen</a><a href="#studio">Studio-modus</a><a href="#comp">2 Componenten</a><a href="#anim">3 Animaties</a><a href="#css">4 CSS</a><a href="#assets">Assets</a></div>
 
 <h2 id="fund">1. Fundament</h2>
 <h3 class="gh">Lettertype</h3>
@@ -584,6 +584,44 @@ h4.rt-h{font:900 15px 'Niveau';letter-spacing:.08em;text-transform:uppercase;col
 .rt-bad b{display:block;font:900 12px 'Niveau';letter-spacing:.06em;text-transform:uppercase;color:#ff8c9a;margin-bottom:3px}
 #rttab table td.no,#rttab2 table td.no{color:#ff8c9a;font-weight:700}#rttab table td.ok,#rttab2 table td.ok{color:#64fdac}
 .tb code,.sub code{font:12px ui-monospace,Menlo,monospace;background:rgba(244,246,255,.1);padding:1px 5px;border-radius:4px;color:#f4f6ff}
+</style>
+<h3 class="gh" id="studio">Studio-modus voor iPad en iPhone Duo (voorstel)</h3>
+<p class="sub">Op een groot of uitgeklapt scherm is er ruimte voor meer dan een live-scherm met knoppen over het beeld. Dit voorstel verdeelt het scherm in drie banen en houdt het dichtgeklapte toestel gewoon bij het live-scherm van hierboven. Het idee in een zin: <b>links scoor je, rechts regel je</b>, en de camera-instellingen staan altijd open, helemaal rechts.</p>
+<p class="sub rt-note"><b>Wat is echt en wat is voorstel.</b> Alle losse onderdelen zijn de echte componenten uit het bouwpakket (camera-paneel, GO LIVE, knoppen, scoreboard, de PNG's uit de aanvullingen). De indeling, het punten-lint en het replay-venster staan niet in het ontwerp: dat is een voorstel om te bespreken. De iPhone Duo is een aanname: buiten zo groot als een iPhone 15, binnen ongeveer 4:3 (1000 x 750 pt), met een naad als hij half open staat. Niets is op een toestel getest.</p>
+
+<div class="rt-rules">
+<div><i>1</i><b>Links scoren, rechts regelen</b><span>Linkerduim: de scorebank onder het beeld, met + en - voor elk team vlak bij de linkerrand. Rechterduim: het dock rechts met de camera, de mic en GO LIVE. Je hoeft nooit met een hand over het scherm.</span></div>
+<div><i>2</i><b>Camera altijd open, rechts</b><span>Het camera-paneel (zoom, tegels) is geen paneel dat open en dicht gaat maar staat vast in het dock. GO LIVE, STOP en PAUZE blijven rechtsonder, dezelfde hoek als op de telefoon.</span></div>
+<div><i>3</i><b>Het beeld groeit mee</b><span>Het podium krijgt de breedte die overblijft naast het dock en blijft 16:9. Het scoreboard hangt eraan en schaalt mee, zoals bij Verhoudingen.</span></div>
+<div><i>4</i><b>Punten-lint</b><span>Onder het beeld staat elk punt als een stip, team A boven en team B onder de lijn. Het laatste punt heeft de echte WATCH REPLAY-balk. Tik op een eerdere stip om dat punt terug te kijken. (Idee: het lint zelf is nieuw.)</span></div>
+<div><i>5</i><b>De vouw is een scheiding</b><span>Dicht: het gewone live-scherm. Open: de studio. Half open (als een laptop): beeld en camera boven, score en GO LIVE onder. Er staat niets over de vouw heen.</span></div>
+<div><i>6</i><b>Spiegelen voor linkshandigen</b><span>Een schakelaar zet het dock links en de scorebank rechts. Alle regels blijven gelijk, alleen de zijde wisselt. Probeer het hieronder.</span></div>
+</div>
+
+<div class="rt-sel" id="sdsel"></div>
+<div class="rt-cap" style="margin-top:10px"><b id="sdtitle">Studio</b><span id="sdcap"></span></div>
+<div id="sdview"></div>
+<div class="rt-read" id="sdread"></div>
+
+<h4 class="rt-h">Welke indeling wanneer</h4>
+<p class="sub">De drempels zijn een voorstel. Kies op de grootte van het venster, niet op het type toestel: een iPad in Split View of Stage Manager heeft soms maar een smal venster.</p>
+<table class="tb"><tr><th>Toestand</th><th>Indeling</th><th>Podium</th><th>Scorebank</th><th>Dock</th></tr>
+<tr><td>Venster smaller dan 900 pt, of lager dan 500 pt (telefoon, Duo dicht, kleine Split View)</td><td>Gewoon live-scherm</td><td colspan="3">Zoals bij Verhoudingen: beeld met bediening in de hoeken</td></tr>
+<tr><td>Liggend, minstens 900 pt breed (iPad, Duo open)</td><td>Studio, naast elkaar</td><td>Links, rest van de breedte, 16:9</td><td>Links onder het beeld, met het punten-lint</td><td>Rechts, 350 pt breed: topbalk, camera-paneel, GO LIVE</td></tr>
+<tr><td>Staand, minstens 700 pt breed (iPad)</td><td>Studio, boven elkaar</td><td>Bovenaan, volle breedte</td><td>Links onder het beeld, met een replay-venster</td><td>Rechts onder het beeld, 280 pt breed</td></tr>
+<tr><td>Duo half open (naad horizontaal)</td><td>Studio, laptop</td><td>Bovenste helft, met het camera-paneel rechts</td><td>Onderste helft links</td><td>Onderste helft rechts: topbalk en GO LIVE</td></tr></table>
+
+<h4 class="rt-h">Wat blijft altijd gelijk</h4>
+<div class="rt-bad" style="--c:rgba(100,253,172,.4)">
+<div style="border-color:rgba(100,253,172,.45);background:rgba(100,253,172,.06)"><b style="color:#64fdac">GO LIVE rechtsonder</b>In elke indeling en elke stand van het toestel, dus je vinger weet waar hij zit.</div>
+<div style="border-color:rgba(100,253,172,.45);background:rgba(100,253,172,.06)"><b style="color:#64fdac">Camera altijd open</b>Nooit een tweede tik om bij zoom of de tegels te komen.</div>
+<div style="border-color:rgba(100,253,172,.45);background:rgba(100,253,172,.06)"><b style="color:#64fdac">Beeld 16:9, nooit bijgesneden</b>Wat de streamer ziet is wat de kijker ziet.</div>
+<div style="border-color:rgba(100,253,172,.45);background:rgba(100,253,172,.06)"><b style="color:#64fdac">Veilige zone en 44 pt</b>Dezelfde regels als bij Verhoudingen: marge, tapdoel en niets over de vouw.</div>
+</div>
+<style>
+.sd-lab{position:absolute;z-index:6;font:900 10px Niveau;letter-spacing:.08em;text-transform:uppercase;background:#64fdac;color:#060228;padding:2px 8px;border-radius:99px;pointer-events:none;white-space:nowrap}
+.sd-r>.glass{width:66px;height:66px;justify-content:center;flex:none}
+.sd-frame{position:relative;border-radius:16px;overflow:hidden;background:#02010f;box-shadow:0 0 0 3px rgba(244,246,255,.35)}
 </style>
 <h3 class="gh">Schermstroom</h3>
 <div class="flow" id="flow"></div>
@@ -1335,6 +1373,168 @@ const go=()=>{sel();renderAll();allTables();};
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(go);
 let rz;new ResizeObserver(()=>{clearTimeout(rz);rz=setTimeout(renderAll,150)}).observe(document.querySelector('.rt-demos'));
 window.__rt={D,liveHTML,scrHTML,measureLive,measureScr,renderAll,st};
+})();
+</script>
+<script>
+/* studio-modus voor iPad en iPhone Duo */
+(()=>{
+const M=window.__M||{};
+const A='/designresources/files/jump/aanvullingen/';
+const PHOTO='background:url(/designresources/files/jump/viewfinder/Viewfinder.png) center/cover';
+const IM=(n,w2)=>`<img src="${A}${n}.png" alt="" style="display:block;width:${w2/2}px;height:68px;flex:none">`;
+
+/* ---------- onderdelen op ontwerpmaat ---------- */
+const TOP=`<div style="position:relative;width:340px;height:44px"><div style="position:absolute;left:0;top:0;width:390px;height:66px;display:flex;align-items:center;gap:17px;transform:scale(.55);transform-origin:0 0">${M['pill-batterij']}${M['net-wifi']}</div><div class="sd-r" style="position:absolute;right:0;top:0;width:145px;height:66px;display:flex;gap:13px;transform:scale(.667);transform-origin:100% 0">${M['knop-instellingen']}${M['knop-kijk-mee']}</div></div>`;
+const STACK=`<div style="display:flex;flex-direction:column;gap:14px;width:508px;height:300px"><div style="display:flex;gap:16px">${M['pill-camera']}${M['pill-mic']}</div>${M['go-live-idle']}<div style="display:flex;gap:16px">${M['knop-stop']}${M['knop-pause']}</div></div>`;
+const TEAM=(n,serve)=>`<div class="glass t dark" style="width:200px;height:68px;font-size:30px;justify-content:center;gap:12px;flex:none">${serve?'<i style="width:14px;height:14px;border-radius:50%;background:#ffd84a;display:block"></i>':''}${n}</div>`;
+const DECK=m=>{const row=(y,n,s)=>`<div style="position:absolute;${m?'right':'left'}:0;top:${y}px;display:flex;gap:10px;align-items:center;${m?'flex-direction:row-reverse':''}">${IM('cirkel-plus',136)}${IM('cirkel-min',136)}<span style="width:4px"></span>${TEAM(n,s)}</div>`;
+const tool=(y,nm,w)=>`<div style="position:absolute;${m?'left:0':'left:400px'};top:${y}px">${IM(nm,w)}</div>`;
+return `<div style="position:relative;width:660px;height:248px">${row(0,'TEAM A',1)}${row(90,'TEAM B',0)}<div style="position:absolute;${m?'right':'left'}:0;top:180px">${IM('cirkel-edit',136)}</div>${tool(0,'knop-edit-sets',488)}${tool(90,'knop-points',488)}${tool(180,'knop-reset-score',488)}</div>`;};
+function beeld(w){const h=w*9/16;return `<div style="width:${w}px;height:${h}px;border-radius:14px;overflow:hidden;position:relative;${PHOTO};box-shadow:0 0 0 2px rgba(244,246,255,.35)"><div style="position:absolute;left:0;top:0;width:1920px;height:1080px;transform:scale(${w/1920});transform-origin:0 0"><div style="position:absolute;left:90px;top:65px">${M['scoreboard-padel']}</div></div></div>`;}
+function ribbon(w){
+  const dot=(p,last)=>`<span style="position:relative;display:block;width:22px;height:40px;flex:none"><i style="position:absolute;left:4px;${p==='A'?'top:6px':'bottom:6px'};width:14px;height:14px;border-radius:50%;background:${p==='A'?'#64fdac':'#7f95ff'};display:block;${last?'box-shadow:0 0 0 3px rgba(244,246,255,.85)':''}"></i></span>`;
+  const chipW=Math.round(1346/168*40);
+  const n=Math.max(4,Math.floor((w-28-86-chipW-24)/22));
+  const seq='ABAABBABAAABBAABABBA'.slice(-n).split('');
+  return `<div class="glass dark" style="width:${w}px;height:56px;padding:0 14px;gap:12px;box-sizing:border-box"><span class="t" style="font-size:15px;letter-spacing:.1em;opacity:.85;width:74px;flex:none">SET 2</span><div style="display:flex;align-items:center;position:relative"><i style="position:absolute;left:0;right:0;top:50%;height:2px;background:rgba(244,246,255,.22);display:block"></i>${seq.map((p,i)=>dot(p,i===seq.length-1)).join('')}</div><img src="${A}status-punt-watch-replay-team-a.png" alt="" style="height:40px;margin-left:auto;flex:none"></div>`;
+}
+function replay(w){const h=w*9/16;return `<div style="position:relative;width:${w}px;height:${h}px;border-radius:24px;overflow:hidden;${PHOTO};box-shadow:0 0 0 2.5px rgba(244,246,255,.4)"><div style="position:absolute;inset:0;background:rgba(6,2,40,.4)"></div><i style="position:absolute;left:50%;top:50%;margin:-30px 0 0 -18px;border-left:52px solid #f4f6ff;border-top:30px solid transparent;border-bottom:30px solid transparent;display:block"></i><div style="position:absolute;left:18px;bottom:14px;font:900 20px Niveau;letter-spacing:.1em">REPLAY</div></div>`;}
+
+/* ---------- indelingen ---------- */
+const SD=[
+ {k:'ipadL',n:'iPad liggend',W:1180,H:820,T:24,B:20,L:0,R:0,mm:248.6,mode:'split'},
+ {k:'ipadP',n:'iPad staand',W:820,H:1180,T:24,B:20,L:0,R:0,mm:178.5,mode:'stack'},
+ {k:'duoC',n:'iPhone Duo dicht',W:852,H:393,T:0,B:21,L:59,R:59,mm:147.6,mode:'closed'},
+ {k:'duoO',n:'iPhone Duo open',W:1040,H:780,T:24,B:20,L:0,R:0,mm:164,mode:'split'},
+ {k:'duoH',n:'iPhone Duo half open',W:1040,H:780,T:24,B:20,L:0,R:0,mm:164,mode:'laptop'}
+];
+const blk=(label,html,w0,h0,x,y,s,extra={})=>({label,x,y,w:w0*s,h:h0*s,s,...extra,html:`<div style="width:${w0}px;height:${h0}px;transform:scale(${s});transform-origin:0 0">${html}</div>`});
+
+function layout(d,m){
+  const ML=Math.max(24,d.L+12),MR=Math.max(24,d.R+12),MT=Math.max(24,d.T+12),MB=Math.max(20,d.B+12);
+  const W=d.W,H=d.H,B=[];let info={};
+  const TOPH=44;
+  if(d.mode==='split'){
+    const dockW=350,dx=W-MR-dockW,stageW=dx-20-ML,bh=stageW*9/16;
+    B.push(blk('Podium: beeld 16:9',beeld(stageW),stageW,bh,ML,MT,1));
+    B.push(blk('Punten-lint',ribbon(stageW),stageW,56,ML,MT+bh+14,1));
+    const dy=MT+bh+14+56+14,dh=H-MB-dy,ds=Math.min(1,stageW/660,dh/248);
+    B.push(blk('Scorebank (linkerduim)',DECK(m),660,248,ML,dy,ds,{deck:1}));
+    const sP=dockW/508;
+    B.push(blk('Topbalk',TOP,340,TOPH,dx+10,MT,1,{top:1,icon:.667}));
+    B.push(blk('Camera-instellingen (altijd open)',M['paneel-camera-instellingen'],508,614,dx,MT+TOPH+12,sP,{cam:1}));
+    B.push(blk('Bediening (rechterduim)',STACK,508,300,dx,H-MB-300*sP,sP,{stack:1}));
+  }else if(d.mode==='stack'){
+    const dockW=280,dx=W-MR-dockW,sw=W-ML-MR,bh=sw*9/16;
+    B.push(blk('Topbalk',TOP,340,TOPH,W-MR-340,MT,1,{top:1,icon:.667}));
+    const by=MT+TOPH+12;
+    B.push(blk('Podium: beeld 16:9',beeld(sw),sw,bh,ML,by,1));
+    B.push(blk('Punten-lint',ribbon(sw),sw,56,ML,by+bh+14,1));
+    const ly=by+bh+14+56+14,lw=dx-20-ML,ds=Math.min(1,lw/660),sP=dockW/508;
+    B.push(blk('Scorebank (linkerduim)',DECK(m),660,248,ML,H-MB-248*ds,ds,{deck:1}));
+    B.push(blk('Replay-venster',replay(lw),lw,lw*9/16,ML,ly,1));
+    const bs=lw/508,by2=ly+lw*9/16+14;
+    B.push(blk('Terug naar live',M['knop-back-to-live'],508,68,ML,by2,bs));
+    B.push(blk('Camera-instellingen (altijd open)',M['paneel-camera-instellingen'],508,614,dx,ly,sP,{cam:1}));
+    B.push(blk('Bediening (rechterduim)',STACK,508,300,dx,H-MB-300*sP,sP,{stack:1}));
+  }else if(d.mode==='laptop'){
+    const hy=H/2,hb=14,top0=MT,top1=hy-hb/2-12,bot0=hy+hb/2+12,bot1=H-MB,dockW=350,dx=W-MR-dockW;
+    info={hinge:[hy-hb/2,hy+hb/2]};
+    const th=top1-top0,sc=Math.min(.689,th/614),pw=508*sc,px=W-MR-pw;
+    B.push(blk('Camera-instellingen (altijd open)',M['paneel-camera-instellingen'],508,614,px,top0,sc,{cam:1}));
+    const aw=px-20-ML,bw=Math.min(aw,th*16/9);
+    B.push(blk('Podium: beeld 16:9',beeld(bw),bw,bw*9/16,ML+(aw-bw)/2,top0,1));
+    const sP=dockW/508;
+    B.push(blk('Topbalk',TOP,340,TOPH,dx+10,bot0,1,{top:1,icon:.667}));
+    const lw=dx-20-ML;
+    B.push(blk('Punten-lint',ribbon(lw),lw,56,ML,bot0,1));
+    const dy=bot0+56+14,ds=Math.min(1,lw/660,(bot1-dy)/248);
+    B.push(blk('Scorebank (linkerduim)',DECK(m),660,248,ML,dy,ds,{deck:1}));
+    B.push(blk('Bediening (rechterduim)',STACK,508,300,dx,bot1-300*sP,sP,{stack:1}));
+  }
+  return {B,info,ML,MR,MT,MB};
+}
+function flip(L,W){return L.B.map(b=>({...b,x:W-b.x-b.w}));}
+
+let st={i:0,mirror:false,names:false};
+const sd=i=>SD[i];
+const f1=(n,d=1)=>(+n).toFixed(d).replace('.',',');
+const inter=(a,b)=>Math.min(a.right,b.right)-Math.max(a.left,b.left)>1&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1;
+
+function html(d){
+  const L=layout(d,st.mirror);let B=L.B;if(st.mirror)B=flip(L,d.W);
+  let h=B.map(b=>`<div class="dchk" data-n="${b.label}" style="position:absolute;left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px">${b.html}</div>`).join('');
+  if(L.info.hinge){const [a,b2]=L.info.hinge;h+=`<div style="position:absolute;left:0;top:${a}px;width:100%;height:${b2-a}px;background:linear-gradient(180deg,#000,#1a1a22 50%,#000);box-shadow:0 0 18px 4px rgba(0,0,0,.9);pointer-events:none;z-index:4"></div><div class="sd-lab" style="left:50%;top:${a+(b2-a)/2}px;transform:translate(-50%,-50%);background:#444;color:#ddd;font-size:${Math.max(9,10/dd)}px;padding:0 8px">vouw</div>`;}
+  if(st.names)h+=B.map(b=>`<div class="sd-lab" style="left:${b.x+6}px;top:${b.y+6}px;font-size:${Math.max(9,12/dd)}px">${b.label}</div>`).join('');
+  if(d.T)h+=`<div style="position:absolute;left:0;top:0;width:100%;height:${d.T}px;background:rgba(100,253,172,.12);pointer-events:none"></div>`;
+  if(d.B)h+=`<div style="position:absolute;left:0;bottom:0;width:100%;height:${d.B}px;background:rgba(100,253,172,.12);pointer-events:none"></div>`;
+  return {h,B,L};
+}
+let dd=1;
+function measure(root,d,B,L,dscale){
+  const fr=root.querySelector('.sd-in'),fr0=fr.getBoundingClientRect();
+  const sf={l:fr0.left+d.L*dscale,r:fr0.right-d.R*dscale,t:fr0.top+d.T*dscale,b:fr0.bottom-d.B*dscale};
+  const it=[...root.querySelectorAll('.dchk')].map(e=>({n:e.dataset.n,r:e.getBoundingClientRect()}));
+  const out=it.filter(i=>i.r.left<sf.l-1||i.r.right>sf.r+1||i.r.top<sf.t-1||i.r.bottom>sf.b+1).map(i=>i.n);
+  const over=[];for(let a=0;a<it.length;a++)for(let b=a+1;b<it.length;b++)if(inter(it[a].r,it[b].r))over.push(it[a].n+' + '+it[b].n);
+  let hinge=null;if(L.info.hinge){const y0=fr0.top+L.info.hinge[0]*dscale,y1=fr0.top+L.info.hinge[1]*dscale;hinge=it.filter(i=>i.r.bottom>y0+1&&i.r.top<y1-1).map(i=>i.n);}
+  const get=k=>B.find(b=>b[k]);
+  const stack=get('stack'),cam=get('cam'),deck=get('deck'),top=get('top');
+  const minBtn=Math.min(66*top.icon,66*stack.s,68*stack.s,68*deck.s,64*cam.s);
+  const goc={x:stack.x+254*stack.s,y:stack.y+(68+14+68)*stack.s};
+  const thumbR=55*(d.W/d.mm);
+  const corner=st.mirror?{x:0,y:d.H}:{x:d.W,y:d.H};
+  const goOK=Math.hypot(goc.x-corner.x,goc.y-corner.y)<=thumbR;
+  const oc=st.mirror?{x:d.W,y:d.H}:{x:0,y:d.H};
+  const px=st.mirror?(660-34):34;
+  const plus=[34,124].map(o=>({x:deck.x+px*deck.s,y:deck.y+o*deck.s}));
+  const plusOK=plus.every(p=>Math.hypot(p.x-oc.x,p.y-oc.y)<=thumbR);
+  return {out,over,hinge,minBtn,goOK,plusOK,go:[508*stack.s,136*stack.s],camS:cam.s,deckS:deck.s,camW:508*cam.s};
+}
+function render(){
+  const d=sd(st.i),host=document.getElementById('sdview'),rd=document.getElementById('sdread');
+  document.getElementById('sdtitle').textContent=d.n+(st.mirror?' (gespiegeld)':'');
+  document.getElementById('sdcap').textContent=`${d.W} x ${d.H} pt`+(d.k.startsWith('duo')?' (aanname)':'');
+  const maxW=Math.max(420,Math.min(host.parentNode.clientWidth,1000)),maxH=d.H>d.W?560:430;
+  dd=Math.min(maxW/d.W,maxH/d.H);
+  if(d.mode==='closed'){
+    const rt=window.__rt;if(!rt){host.textContent='';return;}
+    const dev={n:d.n,W:d.W,H:d.H,L:d.L,R:d.R,T:d.T,B:d.B,mm:d.mm};
+    host.innerHTML=`<div class="sd-frame" style="width:${d.W*dd}px;height:${d.H*dd}px"><div class="sd-in" style="width:${d.W}px;height:${d.H}px;transform:scale(${dd});transform-origin:0 0;position:relative">${rt.liveHTML(dev,'regels')}</div></div>`;
+    const m=rt.measureLive(host,dev,dd);
+    const box=(l,v,ok)=>`<div class="${ok===true?'ok':ok===false?'no':''}"><small>${l}</small><b>${v}</b></div>`;
+    rd.innerHTML=[box('Indeling','Gewoon live-scherm (smaller dan 900 pt)'),box('Camera-instellingen','in het dock zodra het toestel opengaat'),
+      box('Binnen de veilige zone',m.out.length?m.out.join(', '):'ja',m.out.length===0),box('Elementen over elkaar',m.over.length?m.over.join('; '):'geen',m.over.length===0),box('Kleinste tapdoel',f1(m.tapMin,0)+' pt',m.tapMin>=43.5)].join('');
+    return;
+  }
+  const r=html(d);
+  host.innerHTML=`<div class="sd-frame" style="width:${d.W*dd}px;height:${d.H*dd}px"><div class="sd-in" style="width:${d.W}px;height:${d.H}px;transform:scale(${dd});transform-origin:0 0;position:relative;background:#070f33">${r.h}</div></div>`;
+  const m=measure(host,d,r.B,r.L,dd);
+  const box=(l,v,ok)=>`<div class="${ok===true?'ok':ok===false?'no':''}"><small>${l}</small><b>${v}</b></div>`;
+  const side=st.mirror?'links':'rechts';
+  rd.innerHTML=[
+    box('Camera-instellingen','altijd open, '+side+', '+f1(m.camW,0)+' pt breed',true),
+    box('Binnen de veilige zone',m.out.length?m.out.join(', '):'ja',m.out.length===0),
+    box('Elementen over elkaar',m.over.length?m.over.join('; '):'geen',m.over.length===0),
+    m.hinge?box('Iets over de vouw',m.hinge.length?m.hinge.join(', '):'nee, niets',m.hinge.length===0):'',
+    box('GO LIVE',`${f1(m.go[0],0)} x ${f1(m.go[1],0)} pt`,m.go[1]>=44),
+    box('Kleinste knop (zichtbaar)',f1(m.minBtn,0)+' pt'+(m.minBtn>=43.5?'':' (hit-ruimte tot 44 pt nodig)'),m.minBtn>=43.5),
+    box('GO LIVE binnen duimbereik (55 mm, aanname)',m.goOK?'ja':'nee',m.goOK),
+    box('+ van beide teams binnen duimbereik',m.plusOK?'ja':'nee',m.plusOK),
+    box('Schaal camera-paneel / scorebank',f1(m.camS,2)+' / '+f1(m.deckS,2))
+  ].join('');
+}
+function sel(){
+  const e=document.getElementById('sdsel');
+  e.innerHTML=SD.map((d,i)=>`<button data-i="${i}" class="${st.i===i?'on':''}">${d.n}</button>`).join('')+`<span class="sep"></span><label><input type="checkbox" id="sdmir" ${st.mirror?'checked':''}> Spiegelen (linkshandig)</label><label><input type="checkbox" id="sdnam" ${st.names?'checked':''}> Namen tonen</label>`;
+  e.querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>{st.i=+b.dataset.i;sel();render();});
+  document.getElementById('sdmir').onchange=ev=>{st.mirror=ev.target.checked;render();};
+  document.getElementById('sdnam').onchange=ev=>{st.names=ev.target.checked;render();};
+}
+const go=()=>{sel();render();};
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(go,60));
+let rz;new ResizeObserver(()=>{clearTimeout(rz);rz=setTimeout(render,150)}).observe(document.getElementById('sdview').parentNode);
+window.__sd={SD,layout,st,render,measure};
 })();
 </script>
 </body></html>
