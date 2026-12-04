@@ -394,7 +394,7 @@ html,body{background:#060228!important}
 </style><meta name="robots" content="noindex"><link rel="icon" href="/favicon.ico"></head><body><div class="site"><header><div class="brand"><img src="/assets/bt-icon-48.png" alt=""><div><h1>JUMP GO LIVE</h1><small>Design resources · bouwpakket</small></div></div><a class="btn" href="/designresources">&larr; Design resources</a><a class="btn" href="/">&larr; Dashboard</a></header><nav class="tabs"><a href="/designresources">Overzicht</a><a class="on" href="/designresources/jump-go-live">JUMP GO LIVE</a><a href="/designresources/bytomorrow">ByTomorrow</a></nav></div>
 <div class="w">
 <p class="sub">Bouwpakket in vier stappen: eerst het fundament (lettertype, kleuren, icons en de opbouw van het live-scherm en de telefoonschermen), dan de componenten in de volgorde van het scherm, dan de animaties in dezelfde volgorde, dan alle CSS. Daarnaast staat er een uitleg over de vormgeving (glas, glows en elementen) en een pagina met alle losse bestanden (Assets). Alles is HTML en CSS. Maten zijn die van het videoframe van 1920 x 1080, hier op 60% getoond. De app-video speelt op halve snelheid, tijden hier zijn echte tijd.</p>
-<div class="idx"><a href="#fund">1 Fundament</a><a href="#look">Vormgeving</a><a href="#comp">2 Componenten</a><a href="#anim">3 Animaties</a><a href="#css">4 CSS</a><a href="#assets">Assets</a></div>
+<div class="idx"><a href="#fund">1 Fundament</a><a href="#look">Vormgeving</a><a href="#ratio">Verhoudingen</a><a href="#comp">2 Componenten</a><a href="#anim">3 Animaties</a><a href="#css">4 CSS</a><a href="#assets">Assets</a></div>
 
 <h2 id="fund">1. Fundament</h2>
 <h3 class="gh">Lettertype</h3>
@@ -483,6 +483,108 @@ html,body{background:#060228!important}
 <h3 class="gh">Maten per scherm</h3>
 <p class="sub">Gemeten uit de ontwerpen. Geel is een afwijking van de regel hierboven: onder de laatste knop hoort 47 punt ruimte te zijn, en de hoofdknop is 60 punt hoog.</p>
 <div id="phtab"></div>
+<h3 class="gh" id="ratio">Verhoudingen en schermformaten</h3>
+<p class="sub">De stream zelf heeft maar een vorm: altijd 16:9, 1920 x 1080 of 1280 x 720. Het toestel waarop de streamer het bedient kan van alles zijn. De ontwerpen hebben maar een maat: het live-scherm is 1920 x 1080 (liggend) en de telefoonschermen zijn 393 x 852 pt (staand). Echte toestellen lopen van 16:9 tot 21:9 en van kleine telefoons tot tablets. Het ontwerp mag dus nooit als plaatje worden uitgerekt. Het moet een set regels zijn die op elk formaat dezelfde plek terugvindt: in de juiste hoek, binnen bereik van de duimen en nooit achter een uitsparing of buiten het scherm.</p>
+<p class="sub rt-note"><b>Wat is gemeten en wat niet.</b> Gemeten uit het ontwerp zijn de maten en marges (1920 x 1080, 393 x 852, 60 en 90 px, 24 pt, 47 pt). Alles wat hieronder als regel staat, zoals schaalminimum, tapdoel en veilige zone, is een aanbeveling voor de bouw en is nog niet op een echt toestel getest. De toestelwaarden (afmetingen en safe area) zijn voorbeelden: lees ze in de app altijd uit het systeem, hardcode ze nooit.</p>
+
+<div class="rt-rules">
+<div><i>1</i><b>Twee lagen</b><span><em>Beeld</em> is de stream: altijd 16:9, 1920 x 1080 of 1280 x 720, welk toestel de streamer ook heeft. Het scoreboard hoort bij dat beeld en schaalt er in dezelfde verhouding mee (1280 x 720 is 2/3 van de ontwerpmaten). Het beeld past altijd helemaal binnen de veilige zone en wordt nooit bijgesneden, zodat de streamer ziet wat de kijker ziet. Is het scherm breder dan 16:9, dan komen er <em>zwarte balken aan de zijkanten</em> (bij 4:3 boven en onder). Dat is de bedoeling: niet vullen. De bediening mag in die balken staan, zodat ze zo min mogelijk beeld bedekt. <em>Bediening</em> is alles wat alleen de streamer ziet. Die hangt aan de hoeken van het scherm, niet aan het beeld.</span></div>
+<div><i>2</i><b>Hang aan een hoek</b><span>Elk element heeft een hoek en een marge (tabel hieronder), geen vaste x en y. Daardoor blijft GO LIVE rechtsonder op elk toestel, ook als het scherm breder, smaller of hoger is.</span></div>
+<div><i>3</i><b>Veilige zone eerst</b><span>Marge = ontworpen marge x schaal, maar nooit minder dan de safe area plus 12 pt. Links en rechts allebei, want na een draai van het toestel zit de uitsparing links of rechts.</span></div>
+<div><i>4</i><b>Groot genoeg om te raken</b><span>De bediening schaalt met max(beeldschaal, 0,5). Bij 0,5 is het kleinste label (22 px) precies 11 pt. Elk tapdoel is minstens 44 x 44 pt, ook als de knop zelf kleiner is. Raken tapdoelen elkaar, dan gaat de afstand omhoog, niet de knop omlaag.</span></div>
+<div><i>5</i><b>Twee duimen</b><span>Liggend houd je het toestel met twee duimen vast. Wat vaak nodig is (GO LIVE, STOP, PAUZE, camera, mic) staat rechtsonder, meldingen met een actie (WATCH REPLAY) linksonder. Wat zelden nodig is of niet per ongeluk geraakt mag worden (instellingen, kijkmodus, edit scoreboard) staat bovenin.</span></div>
+<div><i>6</i><b>Past het niet?</b><span>Eerst de schaal terug tot het minimum van 0,5. Past het dan nog niet (een kleine iPad-venster in Split View), kort dan de topbalk in tot alleen icoontjes. GO LIVE, STOP en PAUZE worden nooit kleiner en schuiven nooit uit hun hoek. Getest op alle verhoudingen van 1:1 tot 2,4:1 bij 700 pt hoogte. Op een venster kleiner dan ongeveer 560 x 400 pt botsen scoreboard en topbalk, en dan geldt deze stap.</span></div>
+</div>
+
+<div class="rt-sel" id="rtsel"></div>
+<div class="rt-demos">
+<div class="rt-p rt-pl"><div class="rt-cap"><b>Live-scherm (liggend)</b><span id="rtlcap"></span></div><div id="rtl"></div></div>
+<div class="rt-p rt-pp"><div class="rt-cap"><b>Telefoonscherm (staand)</b><span>schema, geen ontwerp</span></div><div id="rtp"></div></div>
+</div>
+<div class="rt-read" id="rtread"></div>
+
+<h4 class="rt-h">Waar hangt wat</h4>
+<p class="sub">De maten zijn die van het ontwerp op 1920 x 1080. De marge schaalt mee met de bedienschaal en is nooit kleiner dan de safe area plus 12 pt.</p>
+<table class="tb"><tr><th>Element</th><th>Laag</th><th>Hangt aan</th><th>Afstand (ontwerp)</th><th>Waarom daar</th></tr>
+<tr><td>Scoreboard</td><td>Beeld</td><td>Linksboven van het beeld</td><td>90 px links, 65 px boven (op 1920 x 1080)</td><td>Schaalt met de stream mee (op 1280 x 720 is alles 2/3), want de kijker moet hetzelfde zien</td></tr>
+<tr><td>Edit scoreboard</td><td>Bediening</td><td>Onder het scoreboard</td><td>90 px links, 342 px boven (in beeld)</td><td>Hoort bij het scoreboard, bovenin zodat het niet per ongeluk geraakt wordt</td></tr>
+<tr><td>Topbalk</td><td>Bediening</td><td>Rechtsboven van het scherm</td><td>60 px rechts, 60 px boven</td><td>Zelden nodig: batterij, netwerk, instellingen, kijkmodus</td></tr>
+<tr><td>Camera, mic, GO LIVE, STOP, PAUZE</td><td>Bediening</td><td>Rechtsonder van het scherm</td><td>60 px rechts, 62 px onder</td><td>Vaak nodig: de rechterduim ligt hier</td></tr>
+<tr><td>Berichten</td><td>Bediening</td><td>Linksonder van het scherm</td><td>90 px links, 66 px onder</td><td>Meldingen met een actie (WATCH REPLAY): de linkerduim</td></tr></table>
+
+<h4 class="rt-h">Alle toestellen naast elkaar</h4>
+<p class="sub">Elk toestel is hier echt opgebouwd met de CSS hieronder en daarna gemeten. De kolom Veilige zone telt elementen die buiten de veilige zone vallen of elkaar raken.</p>
+<div id="rttab" style="overflow-x:auto"></div>
+<div id="rttab2" style="overflow-x:auto;margin-top:6px"></div>
+
+<h4 class="rt-h">Zo niet</h4>
+<div class="rt-bad">
+<div><b>Het scherm als plaatje schalen en vullen</b>Op een breder scherm worden boven en onder stukken afgesneden. GO LIVE en de scoreboard-rand verdwijnen. Zet hierboven "Alleen schalen (fout)" aan en kies 21:9.</div>
+<div><b>Vaste pixelposities (left: 1352px)</b>Op kleine of smalle toestellen staat de knop half buiten het scherm, op grote hangt hij los in het midden.</div>
+<div><b>Alles gecentreerd in een 16:9-kader</b>Geen afgesneden knoppen, maar brede lege balken en bediening die kleiner is dan een duim.</div>
+<div><b>Safe area vergeten</b>GO LIVE onder de home-indicator, het scoreboard achter de uitsparing, een knop in de afgeronde hoek.</div>
+<div><b>Het scoreboard aan het scherm hangen</b>Dan staat het in het beeld van de kijker op een andere plek dan wat de streamer ziet.</div>
+<div><b>Tapdoel kleiner dan 44 pt</b>De icoontjes in de topbalk zijn 66 px. Op 0,5 is dat 33 pt, dus er moet ruimte omheen komen.</div>
+<div><b>Tekst die afbreekt</b>Knoptekst blijft op een regel. Past hij niet, dan wordt de knop breder of de tekst iets kleiner (tot 85%), nooit twee regels of een afgekapt woord.</div>
+<div><b>Alleen op een toestel getest</b>Test minstens de kleinste, de breedste en een tablet, ook gedraaid en met het toetsenbord open.</div>
+</div>
+
+<h4 class="rt-h">De CSS die hierboven draait</h4>
+<p class="sub">Dit is precies de CSS waarmee de voorbeelden hierboven zijn opgebouwd. De variabelen <code>--W</code>, <code>--H</code> en <code>--s</code> zet je in code: breedte en hoogte van het scherm, en de beeldschaal. De rest rekent de CSS zelf uit.</p>
+<div class="codeb"><button id="rtcopy">Kopieer CSS</button><pre id="rtcss" style="display:block;max-width:none;max-height:420px;overflow:auto"></pre></div>
+
+<h4 class="rt-h">Zo vraag je het in de app op</h4>
+<p class="sub">Dezelfde drie dingen in andere omgevingen. Welke het is, hangt af van hoe de app gebouwd wordt.</p>
+<table class="tb"><tr><th>Omgeving</th><th>Safe area</th><th>Aan een hoek hangen</th><th>Tapdoel van 44 pt</th></tr>
+<tr><td>CSS / web</td><td><code>env(safe-area-inset-*)</code></td><td><code>position:absolute; right; bottom</code></td><td>padding rond de knop</td></tr>
+<tr><td>SwiftUI</td><td><code>GeometryReader</code> met <code>safeAreaInsets</code>, of <code>.safeAreaInset</code></td><td><code>.frame(maxWidth:.infinity, maxHeight:.infinity, alignment:.bottomTrailing)</code></td><td><code>.frame(minWidth:44, minHeight:44)</code> en <code>.contentShape(Rectangle())</code></td></tr>
+<tr><td>UIKit</td><td><code>view.safeAreaLayoutGuide</code></td><td>constraints op trailing en bottom van de safeAreaLayoutGuide</td><td>constraints met minimale breedte en hoogte 44</td></tr>
+<tr><td>Android Compose</td><td><code>WindowInsets.safeDrawing</code></td><td><code>Box</code> met <code>Modifier.align(Alignment.BottomEnd)</code></td><td><code>Modifier.minimumInteractiveComponentSize()</code> (48 dp)</td></tr>
+<tr><td>Flutter</td><td><code>SafeArea</code> of <code>MediaQuery.paddingOf</code></td><td><code>Align(alignment: Alignment.bottomRight)</code> of <code>Positioned</code> in een <code>Stack</code></td><td><code>kMinInteractiveDimension</code> (48)</td></tr>
+<tr><td>React Native</td><td><code>useSafeAreaInsets()</code></td><td><code>position:'absolute', right, bottom</code></td><td><code>hitSlop</code></td></tr></table>
+
+<h4 class="rt-h">Testlijst per release</h4>
+<div class="todo">
+<div>Kleinste telefoon (16:9, geen uitsparing) en de grootste (Pro Max)</div>
+<div>Breedste verhouding (21:9) en een tablet</div>
+<div>Liggend in beide richtingen: uitsparing links en rechts</div>
+<div>Staand met het toetsenbord open op Inloggen en Wedstrijd instellen</div>
+<div>Grote systeemtekst (Dynamische tekst, lettergrootte op Android)</div>
+<div>iPad met een venster in Split View of Stage Manager: luister naar de venstermaat, niet naar het toesteltype</div>
+<div>Vouwtelefoon open en dicht</div>
+<div>Alle knoppen met een duim bereikbaar, geen enkel tapdoel kleiner dan 44 pt</div>
+</div>
+<style>
+.rt-note{border-left:3px solid #ffcc00;padding-left:14px}
+.rt-rules{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px 24px;margin:6px 0 22px}
+.rt-rules>div{display:grid;grid-template-columns:34px 1fr;gap:2px 12px}
+.rt-rules i{grid-row:1/3;width:30px;height:30px;border-radius:50%;background:#64fdac;color:#060228;font:900 17px/30px 'Niveau';text-align:center;font-style:normal}
+.rt-rules b{font:900 14px 'Niveau';letter-spacing:.06em;text-transform:uppercase;color:#fff;align-self:center}
+.rt-rules span{font:400 14px/1.5 system-ui,sans-serif;color:#d4daf7;grid-column:2}
+.rt-rules em{font-style:normal;font-weight:700;color:#fff}
+.rt-sel{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 6px}
+.rt-sel button{font:900 12px 'Niveau';letter-spacing:.08em;text-transform:uppercase;color:#f4f6ff;background:rgba(244,246,255,.1);border:2px solid rgba(244,246,255,.4);border-radius:99px;padding:7px 14px;cursor:pointer}
+.rt-sel button.on{background:#64fdac;border-color:#64fdac;color:#060228}
+.rt-sel .sep{width:1px;height:26px;background:rgba(244,246,255,.25);margin:0 6px}
+.rt-sel label{font:700 13px system-ui,sans-serif;color:#d4daf7;display:flex;gap:6px;align-items:center;cursor:pointer}
+.rt-sel input[type=range]{width:150px;accent-color:#64fdac}
+.rt-demos{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap;margin-top:10px}
+.rt-pl{flex:1 1 520px;min-width:0}.rt-pp{flex:0 0 auto}
+.rt-cap{display:flex;gap:10px;align-items:baseline;margin-bottom:8px;font:700 12px system-ui,sans-serif;color:#9da2d4}
+.rt-cap b{font:900 13px 'Niveau';letter-spacing:.08em;text-transform:uppercase;color:#fff}
+.rt-frame{position:relative;border-radius:14px;overflow:hidden;background:#02010f;box-shadow:0 0 0 3px rgba(244,246,255,.35)}
+.rt-read{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:16px 0 4px}
+.rt-read div{border:1px solid rgba(244,246,255,.18);border-radius:10px;padding:9px 12px;background:rgba(244,246,255,.04);font:400 13px/1.4 system-ui,sans-serif;color:#d4daf7}
+.rt-read small{display:block;font:900 11px 'Niveau';letter-spacing:.08em;text-transform:uppercase;color:#9da2d4;margin-bottom:2px}
+.rt-read b{font:700 15px system-ui,sans-serif;color:#fff}
+.rt-read .ok b{color:#64fdac}.rt-read .no b{color:#ff5468}
+h4.rt-h{font:900 15px 'Niveau';letter-spacing:.08em;text-transform:uppercase;color:#fff;margin:30px 0 6px}
+.rt-bad{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.rt-bad>div{border:1px solid rgba(255,84,104,.45);border-radius:10px;padding:10px 12px;background:rgba(255,84,104,.06);font:400 13px/1.45 system-ui,sans-serif;color:#d4daf7}
+.rt-bad b{display:block;font:900 12px 'Niveau';letter-spacing:.06em;text-transform:uppercase;color:#ff8c9a;margin-bottom:3px}
+#rttab table td.no,#rttab2 table td.no{color:#ff8c9a;font-weight:700}#rttab table td.ok,#rttab2 table td.ok{color:#64fdac}
+.tb code,.sub code{font:12px ui-monospace,Menlo,monospace;background:rgba(244,246,255,.1);padding:1px 5px;border-radius:4px;color:#f4f6ff}
+</style>
 <h3 class="gh">Schermstroom</h3>
 <div class="flow" id="flow"></div>
 <p class="sub">Volgorde van de bestandsnummers. Volgens de tekst ("Je bent er bijna") kan Wedstrijd instellen ook voor Check voor live komen: dat is mijn aanname en moet jij bevestigen.</p>
@@ -938,7 +1040,7 @@ $('#phlegend').innerHTML=Zp.map(z=>`<div><i>${z[0]}</i><span><b>${z[1]}</b>${z[6
 const R=[['1 Inloggen',70,776,76,'Hoofd 60 + tweede 50'],['2 Scan de QR',81,805,47,'Alleen tweede knop (Ga terug)'],['3 Club herkend',79,811,41,'Hoofd 60 + tweede 50'],['4 Check voor live',81,821,31,'Hoofd 60'],['5 Wedstrijd instellen',63,821,31,'Hoofd 60'],['6 Scoredashboard padel',70,805,47,'Twee tweede knoppen naast elkaar'],['7 Scoredashboard voetbal',70,805,47,'Twee tweede knoppen naast elkaar'],['8 Extra instellingen',72,805,47,'Hoofd 53 (KLAAR), afwijkend']];
 $('#phtab').innerHTML='<table class="tb"><tr><th>Scherm</th><th>Eerste inhoud</th><th>Laatste inhoud</th><th>Ruimte onderaan</th><th>Knoppen</th></tr>'+R.map(r=>`<tr><td>${r[0]}</td><td>${r[1]} pt</td><td>${r[2]} pt</td><td class="${r[3]!==47?'bad':''}">${r[3]} pt</td><td class="${r[4].includes('afwijkend')?'bad':''}">${r[4]}</td></tr>`).join('')+'</table>';
 $('#flow').innerHTML=['Inloggen','Scan de QR','Club herkend','Check voor live','Wedstrijd instellen','Scoredashboard','Extra instellingen'].map(s=>`<span class="c">${s}</span>`).join(IC('arrow_forward'))+IC('arrow_forward')+'<span class="c s">Live-scherm (liggend)</span>';
-$('#todo').innerHTML=['Inloggen mislukt (fout bij veld en melding)','Wachtwoord vergeten en Account aanmaken: schermen ontbreken','QR scannen: toestanden zoeken en mislukt (alleen "zoeken" is getekend)','Camera-toegang geweigerd','Club niet gevonden','Geen netwerk of netwerk valt weg tijdens live','Veld met toetsenbord open (focusstaat)','Uitgeschakelde knop','STOP: bevestiging ("Weet je het zeker?")','Kijkerbeeld bij pauze: zwart met logo of "Stream is tijdelijk stopgezet"','Kijkerbeeld bij replay: het woord REPLAY (vorm, plek en animatie)','Na een replay: wat er gebeurt bij einde, en "geen replay beschikbaar"','Check voor live met rood (nu alleen goed en let op)'].map(s=>`<div>${s}</div>`).join('');
+$('#todo').innerHTML=['Inloggen mislukt (fout bij veld en melding)','Wachtwoord vergeten en Account aanmaken: schermen ontbreken','QR scannen: toestanden zoeken en mislukt (alleen "zoeken" is getekend)','Camera-toegang geweigerd','Club niet gevonden','Geen netwerk of netwerk valt weg tijdens live','Veld met toetsenbord open (focusstaat)','Uitgeschakelde knop','Telefoonschermen op tablet en vouwtelefoon (nu alleen 393 x 852 ontworpen; de regels staan bij Verhoudingen)','STOP: bevestiging ("Weet je het zeker?")','Kijkerbeeld bij pauze: zwart met logo of "Stream is tijdelijk stopgezet"','Kijkerbeeld bij replay: het woord REPLAY (vorm, plek en animatie)','Na een replay: wat er gebeurt bij einde, en "geen replay beschikbaar"','Check voor live met rood (nu alleen goed en let op)'].map(s=>`<div>${s}</div>`).join('');
 })();
 /* css */
 const CSSTXT=$('#cssdata').textContent;
@@ -971,6 +1073,268 @@ $('#cpre').textContent=CSSTXT;$('#cb').onclick=()=>{cp(CSSTXT);$('#cb').textCont
     Array.prototype.forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});
     document.querySelectorAll('#gal .gal').forEach(function(g){g.className='gal bg-'+b.dataset.bg});
   });
+})();
+</script>
+<script>
+/* verhoudingen en schermformaten */
+(()=>{
+const M=window.__M||{};
+const LVCSS=`/* ===== LIVE-SCHERM (liggend) ===== */
+.lvs{
+  position:relative; overflow:hidden;
+  /* Safe area. In een browser: env(). In de app: lees de insets uit het systeem. */
+  --sai-t:env(safe-area-inset-top,0px);    --sai-r:env(safe-area-inset-right,0px);
+  --sai-b:env(safe-area-inset-bottom,0px); --sai-l:env(safe-area-inset-left,0px);
+
+  /* Zet je in code: --W en --H (schermmaat in pt) en --s, de beeldschaal:
+     --s = min((W - links - rechts) / 1920, (H - boven - onder) / 1080) */
+  --k:max(var(--s),.5);                      /* bedienschaal: nooit onder 0,5 */
+
+  /* waar het beeld (16:9) staat, midden in de veilige zone */
+  --vx:calc(var(--sai-l) + (var(--W) - var(--sai-l) - var(--sai-r) - 1920px*var(--s)) / 2);
+  --vy:calc(var(--sai-t) + (var(--H) - var(--sai-t) - var(--sai-b) - 1080px*var(--s)) / 2);
+
+  /* marges: ontworpen marge x schaal, maar nooit minder dan safe area + 12 pt */
+  --mr:max(calc(60px*var(--k)), calc(var(--sai-r) + 12px));
+  --ml:max(calc(90px*var(--k)), calc(var(--sai-l) + 12px));
+  --mt:max(calc(60px*var(--k)), calc(var(--sai-t) + 12px));
+  --mb:max(calc(62px*var(--k)), calc(var(--sai-b) + 12px));
+}
+
+/* LAAG 1: het beeld. Altijd 16:9, nooit bijgesneden, scoreboard hangt eraan. */
+.lvs .beeld{position:absolute; left:var(--vx); top:var(--vy); width:1920px; height:1080px;
+             transform-origin:0 0; transform:scale(var(--s))}
+.lvs .scoreboard{position:absolute; left:90px; top:65px}
+
+/* LAAG 2: de bediening. Elk blok hangt aan een hoek van het scherm. */
+.lvs .hk{position:absolute; transform:scale(var(--k))}
+.lvs .rt{right:var(--mr); top:var(--mt);    transform-origin:100% 0}      /* topbalk */
+.lvs .rb{right:var(--mr); bottom:var(--mb); transform-origin:100% 100%; width:508px}   /* camera, mic, GO LIVE, STOP, PAUZE */
+.lvs .lb{left:var(--ml);  bottom:var(--mb); transform-origin:0 100%;      /* berichten */
+         max-width:calc((var(--W) - var(--ml) - var(--mr) - 508px*var(--k) - 16px) / var(--k))}   /* nooit over de bediening heen */
+.lvs .lb .glass{width:508px; max-width:100%}
+.lvs .lb .t{min-width:0; overflow:hidden; text-overflow:ellipsis}   /* laatste redmiddel: ... */
+.lvs .lt{left:calc(var(--vx) + 90px*var(--s)); top:calc(var(--vy) + 342px*var(--s)); transform-origin:0 0}   /* edit scoreboard */
+
+.lvs .topbalk{display:flex; align-items:center; gap:17px}
+.lvs .knoppen{display:flex; gap:13px}
+.lvs .stack{display:flex; flex-direction:column; gap:14px}
+.lvs .rij{display:flex; gap:16px}
+
+/* Tapdoel: minimaal 44 x 44 pt, ook als de knop kleiner is. Padding in ontwerp-px. */
+.lvs .tap{display:flex; --hh:68px; padding:max(0px, calc((44px / var(--k) - var(--hh)) / 2)) 0}   /* pill: boven en onder */
+.lvs .tap.rond{--hh:66px; padding:max(0px, calc((44px / var(--k) - var(--hh)) / 2))}              /* ronde knop: rondom */
+.lvs .tap.rond > .glass{width:66px; height:66px; justify-content:center; flex:none}              /* ronde knoppen zijn 66 px */
+
+
+/* ===== TELEFOONSCHERM (staand) ===== */
+.scr{
+  position:relative; overflow:hidden; display:flex; flex-direction:column; box-sizing:border-box;
+  --sai-t:env(safe-area-inset-top,0px);    --sai-r:env(safe-area-inset-right,0px);
+  --sai-b:env(safe-area-inset-bottom,0px); --sai-l:env(safe-area-inset-left,0px);
+  padding:var(--sai-t) max(24px,var(--sai-r)) 0 max(24px,var(--sai-l));   /* 24 pt marge of de safe area */
+}
+.scr .kolom{width:100%; max-width:382px; margin:0 auto; flex:1; min-height:0;   /* tablet: smal en gecentreerd */
+            display:flex; flex-direction:column}
+.scr .kop{flex:none; height:250px; padding-top:6px}                  /* vast */
+.scr .inhoud{flex:1 1 auto; min-height:0; overflow:auto}             /* rekt mee, scrolt als het niet past */
+.scr .acties{flex:none; display:grid; gap:14px;                      /* vast onderaan */
+             padding-bottom:max(24px, calc(var(--sai-b) + 13px))}    /* iPhone 15: 34 + 13 = 47 pt */
+.scr .hoofd{height:60px} .scr .tweede{height:50px}`;
+
+/* ---------- toestellen (voorbeeldwaarden) ---------- */
+const D=[
+ {n:'iPhone SE (3e gen)',   W:667, H:375, L:0, R:0, T:0, B:0,  mm:138.4, pW:375,pH:667, pT:20,pB:0},
+ {n:'iPhone 15 / 16',       W:852, H:393, L:59,R:59,T:0, B:21, mm:147.6, pW:393,pH:852, pT:59,pB:34},
+ {n:'iPhone 16 Pro Max',    W:956, H:440, L:62,R:62,T:0, B:21, mm:163.0, pW:440,pH:956, pT:62,pB:34},
+ {n:'Pixel 8 (Android)',    W:915, H:412, L:36,R:36,T:0, B:24, mm:150.5, pW:412,pH:915, pT:32,pB:24, ca:1},
+ {n:'Android 21:9',         W:960, H:412, L:36,R:36,T:0, B:24, mm:162.0, pW:412,pH:960, pT:32,pB:24, ca:1},
+ {n:'iPad mini',            W:1133,H:744, L:0, R:0, T:24,B:20, mm:195.4, pW:744,pH:1133,pT:24,pB:20},
+ {n:'iPad 10,9"',           W:1180,H:820, L:0, R:0, T:24,B:20, mm:248.6, pW:820,pH:1180,pT:24,pB:20}
+];
+const EIGEN=D.length; let ratio=2.0;
+const custom=()=>({n:'Eigen verhouding',W:Math.round(700*ratio),H:700,L:40,R:40,T:0,B:20,mm:Math.round(700*ratio)/5.8,pW:Math.round(800/ratio),pH:800,pT:36,pB:30,eigen:1});
+const dev=i=>i===EIGEN?custom():D[i];
+let st={i:1,mode:'regels',safe:true,thumb:false};
+
+const f1=(n,d=1)=>(+n).toFixed(d).replace('.',',');
+const fmtRatio=d=>f1(d.W/d.H*9,1)+':9';
+const at=(h,x,y,n,tap)=>`<div class="mchk${tap?' tap':''}" data-n="${n}" style="position:absolute;left:${x}px;top:${y}px">${h}</div>`;
+const KIJK=M['knop-kijk-mee']||'';
+
+/* ---------- liggend live-scherm ---------- */
+function liveHTML(d,mode){
+  const s=Math.min((d.W-d.L-d.R)/1920,(d.H-d.T-d.B)/1080);
+  const vars=`--W:${d.W}px;--H:${d.H}px;--sai-t:${d.T}px;--sai-r:${d.R}px;--sai-b:${d.B}px;--sai-l:${d.L}px;--s:${s}`;
+  const photo='background:url(/designresources/files/jump/viewfinder/Viewfinder.png) center/cover';
+  let inner;
+  if(mode==='regels'){
+    inner=`<div class="beeld" style="${photo}"><div class="scoreboard mchk" data-n="Scoreboard">${M['scoreboard-padel']}</div></div>
+<div class="hk lt mchk" data-n="Edit scoreboard"><div class="tap" style="--hh:68px"><div class="glass t" style="width:508px;height:68px;font-size:30px;justify-content:center;background:rgba(244,246,255,.06)">EDIT SCOREBOARD</div></div></div>
+<div class="hk rt mchk" data-n="Topbalk"><div class="topbalk">${M['pill-batterij']}${M['net-wifi']}<div class="knoppen"><div class="tap rond">${M['knop-instellingen']}</div><div class="tap rond">${KIJK}</div></div></div></div>
+<div class="hk rb mchk" data-n="Bediening rechtsonder"><div class="stack"><div class="rij"><div class="tap">${M['pill-camera']}</div><div class="tap">${M['pill-mic']}</div></div><div class="tap goL" style="--hh:136px">${M['go-live-idle']}</div><div class="rij"><div class="tap">${M['knop-stop']}</div><div class="tap">${M['knop-pause']}</div></div></div></div>
+<div class="hk lb mchk" data-n="Berichten">${M['status-not-live']}</div>`;
+    return `<div class="lvs" style="width:${d.W}px;height:${d.H}px;${vars}">${inner}</div>`;
+  }
+  /* fout: het hele ontwerp als plaatje, schalen tot het scherm vol is */
+  const sc=Math.max(d.W/1920,d.H/1080);
+  inner=`<div style="position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) scale(${sc});${photo}">`
+   +at(M['scoreboard-padel'],90,65,'Scoreboard')
+   +at('<div class="glass t" style="width:508px;height:68px;font-size:30px;justify-content:center;background:rgba(244,246,255,.06)">EDIT SCOREBOARD</div>',90,342,'Edit scoreboard',1)
+   +at(M['pill-batterij'],1310,60,'Batterij')+at(M['net-wifi'],1478,60,'Netwerk')+at(M['knop-instellingen'],1718,60,'Instellingen',1)+at(KIJK,1797,60,'Kijkmodus',1)
+   +at(M['pill-camera'],1352,716,'Camera',1)+at(M['pill-mic'],1614,716,'Mic',1)+at(M['go-live-idle'],1352,798,'GO LIVE',1)
+   +at(M['knop-stop'],1352,950,'STOP',1)+at(M['knop-pause'],1614,950,'PAUZE',1)
+   +at(M['status-not-live'],90,930,'Berichten')+`</div>`;
+  return `<div class="lvs" style="width:${d.W}px;height:${d.H}px;${vars}">${inner}</div>`;
+}
+
+function chromeHTML(d,showSafe,showThumb,showFrame){
+  let h='';
+  if(showSafe&&(d.L||d.R||d.T||d.B)){
+    const a='background:rgba(100,253,172,.16);border:0 dotted rgba(100,253,172,.8);position:absolute;pointer-events:none;';
+    if(d.L)h+=`<div style="${a}left:0;top:0;width:${d.L}px;height:100%;border-right-width:2px"></div>`;
+    if(d.R)h+=`<div style="${a}right:0;top:0;width:${d.R}px;height:100%;border-left-width:2px"></div>`;
+    if(d.T)h+=`<div style="${a}left:0;top:0;height:${d.T}px;width:100%;border-bottom-width:2px"></div>`;
+    if(d.B)h+=`<div style="${a}left:0;bottom:0;height:${d.B}px;width:100%;border-top-width:2px"></div>`;
+  }
+  if(showThumb){
+    const R=55*(d.W/d.mm);
+    h+=`<div style="position:absolute;left:${-R}px;top:${d.H-R}px;width:${2*R}px;height:${2*R}px;border-radius:50%;background:rgba(61,90,254,.28);border:2px dashed rgba(150,170,255,.9);pointer-events:none"></div><div style="position:absolute;left:${d.W-R}px;top:${d.H-R}px;width:${2*R}px;height:${2*R}px;border-radius:50%;background:rgba(61,90,254,.28);border:2px dashed rgba(150,170,255,.9);pointer-events:none"></div>`;
+  }
+  if(showFrame&&st.mode==='regels'){
+    const s=Math.min((d.W-d.L-d.R)/1920,(d.H-d.T-d.B)/1080),vw=1920*s,vh=1080*s;
+    const bx=(d.W-d.L-d.R-vw)/2,by=(d.H-d.T-d.B-vh)/2,lab='position:absolute;font:900 11px Niveau;letter-spacing:.1em;color:rgba(244,246,255,.4);text-transform:uppercase;white-space:nowrap;pointer-events:none;';
+    if(bx>24)h+=`<div style="${lab}left:${d.L+bx/2}px;top:26%;transform:translate(-50%,-50%) rotate(-90deg)">zwarte balk</div><div style="${lab}right:${d.R+bx/2}px;top:26%;transform:translate(50%,-50%) rotate(90deg)">zwarte balk</div>`;
+  }
+  if(showFrame){
+    if(d.L>=40||d.R>=40)h+=`<div style="position:absolute;left:11px;top:50%;width:36px;height:122px;margin-top:-61px;border-radius:20px;background:#000;box-shadow:0 0 0 2px #222"></div>`;
+    else if(d.ca)h+=`<div style="position:absolute;left:14px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:#000;box-shadow:0 0 0 2px #222"></div>`;
+    if(d.B)h+=`<div style="position:absolute;left:50%;bottom:6px;width:140px;height:5px;margin-left:-70px;border-radius:3px;background:rgba(244,246,255,.7)"></div>`;
+  }
+  return h;
+}
+
+/* ---------- meten ---------- */
+const inter=(a,b)=>Math.min(a.right,b.right)-Math.max(a.left,b.left)>1&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1;
+function measureLive(root,d,dd){
+  const live=root.querySelector('.lvs'),lr=live.getBoundingClientRect();
+  const sf={l:lr.left+d.L*dd,r:lr.right-d.R*dd,t:lr.top+d.T*dd,b:lr.bottom-d.B*dd};
+  const it=[...root.querySelectorAll('.mchk')].map(e=>({n:e.dataset.n,r:e.getBoundingClientRect()}));
+  const out=it.filter(i=>i.r.left<sf.l-1||i.r.right>sf.r+1||i.r.top<sf.t-1||i.r.bottom>sf.b+1).map(i=>i.n);
+  const cut=it.filter(i=>i.r.left<lr.left-1||i.r.right>lr.right+1||i.r.top<lr.top-1||i.r.bottom>lr.bottom+1).map(i=>i.n);
+  const over=[];for(let a=0;a<it.length;a++)for(let b=a+1;b<it.length;b++)if(inter(it[a].r,it[b].r))over.push(it[a].n+' + '+it[b].n);
+  const taps=[...root.querySelectorAll('.tap')].map(e=>e.getBoundingClientRect());
+  const tapMin=taps.length?Math.min(...taps.map(r=>Math.min(r.width,r.height)))/dd:0;
+  const tapOver=[];for(let a=0;a<taps.length;a++)for(let b=a+1;b<taps.length;b++)if(inter(taps[a],taps[b]))tapOver.push(1);
+  const go=root.querySelector('[data-n="Bediening rechtsonder"] .goL')||root.querySelector('[data-n="GO LIVE"]');
+  let go_w=0,go_h=0,thumbOK=null,mr=null,mb=null;
+  if(go){const r=go.getBoundingClientRect();go_w=r.width/dd;go_h=r.height/dd;
+    const cx=(lr.right-(r.left+r.right)/2)/dd,cy=(lr.bottom-(r.top+r.bottom)/2)/dd;thumbOK=Math.hypot(cx,cy)<=55*(d.W/d.mm);
+    mr=(lr.right-r.right)/dd;mb=(lr.bottom-r.bottom)/dd;}
+  const bd=root.querySelector('.beeld');let vid=null;
+  if(bd){const r=bd.getBoundingClientRect();vid={w:r.width/dd,h:r.height/dd,bx:(r.left-lr.left)/dd,by:(r.top-lr.top)/dd};}
+  return {out,cut,over,tapMin,tapOver:tapOver.length,go_w,go_h,thumbOK,mr,mb,vid};
+}
+function measureScr(root,d){
+  const e=root.querySelector('.scr'),inh=root.querySelector('.inhoud'),ac=root.querySelector('.acties');
+  const er=e.getBoundingClientRect(),ir=inh.getBoundingClientRect(),ar=ac.getBoundingClientRect(),hb=root.querySelector('.hoofd').getBoundingClientRect();
+  const dd=er.width/d.pW;
+  const tw=root.querySelector('.tweede').getBoundingClientRect();
+  return {free:ir.height/dd,need:(inh.lastElementChild.getBoundingClientRect().bottom-inh.firstElementChild.getBoundingClientRect().top)/dd,scroll:inh.scrollHeight>inh.clientHeight+1,bot:(er.bottom-tw.bottom)/dd,btnW:hb.width/dd};
+}
+
+/* ---------- staand ---------- */
+function scrHTML(d,safe){
+  const field=(w)=>`<div style="height:52px;border-radius:12px;border:2px solid rgba(244,246,255,.35);background:rgba(244,246,255,.07);margin-bottom:7px;display:flex;align-items:center;padding:0 14px;color:rgba(244,246,255,.55);font:700 14px system-ui">${w}</div>`;
+  return `<div class="scr" style="width:${d.pW}px;height:${d.pH}px;--sai-t:${d.pT}px;--sai-b:${d.pB}px;--sai-l:0px;--sai-r:0px;background:#070f33">
+<div class="kolom">
+<div class="kop"><div style="width:44px;height:44px;border-radius:50%;background:rgba(244,246,255,.22);margin-bottom:14px"></div><div style="height:26px;width:62%;border-radius:6px;background:rgba(244,246,255,.55);margin-bottom:12px"></div><div style="height:12px;width:90%;border-radius:6px;background:rgba(244,246,255,.25);margin-bottom:8px"></div><div style="height:12px;width:70%;border-radius:6px;background:rgba(244,246,255,.25)"></div></div>
+<div class="inhoud">${field('Veld')}${field('Veld')}${field('Veld')}${field('Veld')}${field('Veld')}<div style="height:47px;display:flex;align-items:center;color:rgba(244,246,255,.55);font:700 14px system-ui">Link-rij</div></div>
+<div class="acties"><div class="hoofd" style="border-radius:999px;background:#64fdac;color:#060228;display:flex;align-items:center;justify-content:center;font:900 22px Niveau">HOOFDACTIE</div><div class="tweede" style="border-radius:999px;border:2px solid rgba(244,246,255,.5);background:rgba(244,246,255,.07);display:flex;align-items:center;justify-content:center;font:900 15px Niveau;color:#f4f6ff">TWEEDE KNOP</div></div>
+</div>
+${safe&&d.pT?`<div style="position:absolute;left:0;top:0;width:100%;height:${d.pT}px;background:rgba(100,253,172,.16);border-bottom:2px dotted rgba(100,253,172,.8);pointer-events:none"></div>`:''}
+${safe&&d.pB?`<div style="position:absolute;left:0;bottom:0;width:100%;height:${d.pB}px;background:rgba(100,253,172,.16);border-top:2px dotted rgba(100,253,172,.8);pointer-events:none"></div>`:''}
+<div style="position:absolute;left:50%;bottom:7px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:rgba(244,246,255,.7)"></div>
+</div>`;
+}
+
+/* ---------- renderen ---------- */
+function mount(host,html,w,h,dd){
+  host.innerHTML=`<div class="rt-frame" style="width:${w*dd}px;height:${h*dd}px"><div style="width:${w}px;height:${h}px;transform:scale(${dd});transform-origin:0 0;position:relative">${html}</div></div>`;
+}
+function renderAll(){
+  const d=dev(st.i);
+  const hl=document.getElementById('rtl'),hp=document.getElementById('rtp');
+  const wl=Math.max(380,Math.min(hl.parentNode.clientWidth,760));
+  const dl=Math.min(wl/d.W,360/d.H);
+  mount(hl,liveHTML(d,st.mode)+chromeHTML(d,st.safe,st.thumb,true),d.W,d.H,dl);
+  const dp=Math.min(440/d.pH,300/d.pW);
+  mount(hp,scrHTML(d,st.safe),d.pW,d.pH,dp);
+  document.getElementById('rtlcap').textContent=`${d.W} x ${d.H} pt, ${fmtRatio(d)}${d.ca?' (ca.)':''}`;
+  const m=measureLive(hl,d,dl),p=measureScr(hp,d);
+  if(p.scroll){const inh=hp.querySelector('.inhoud');inh.insertAdjacentHTML('beforeend','');
+    const b=document.createElement('div');b.style.cssText='position:absolute;right:30px;top:50%;background:#ffcc00;color:#060228;font:900 11px Niveau;letter-spacing:.06em;padding:3px 8px;border-radius:99px;z-index:3';b.textContent='SCROLT';
+    const sc=hp.querySelector('.scr');sc.appendChild(b);b.style.top=(inh.getBoundingClientRect().top-sc.getBoundingClientRect().top)/dp+8+'px';}
+  const box=(l,v,ok)=>`<div class="${ok===true?'ok':ok===false?'no':''}"><small>${l}</small><b>${v}</b></div>`;
+  const bad=st.mode!=='regels';
+  const rd=[];
+  rd.push(box('Verhouding',`${fmtRatio(d)}`));
+  rd.push(box('Safe area (l / r / b)',`${d.L} / ${d.R} / ${d.B} pt`));
+  if(!bad){
+    rd.push(box('Beeld (16:9)',`${f1(m.vid.w,0)} x ${f1(m.vid.h,0)} pt${m.vid.bx>1?`, balken ${f1(m.vid.bx,0)} pt`:''}${m.vid.by>1?`, balken ${f1(m.vid.by,0)} pt`:''}`));
+    rd.push(box('GO LIVE',`${f1(m.go_w,0)} x ${f1(m.go_h,0)} pt`,m.go_h>=44));
+  }else{
+    rd.push(box('Schaal van alles','vullen, bijgesneden'));
+  }
+  rd.push(box('Afgesneden of onder uitsparing',m.out.length?m.out.length+': '+m.out.join(', '):'niets',m.out.length===0));
+  if(m.cut.length)rd.push(box('Buiten het scherm',m.cut.join(', '),false));
+  rd.push(box('Elementen over elkaar',m.over.length?m.over.join('; '):'geen',m.over.length===0));
+  rd.push(box('Kleinste tapdoel',`${f1(m.tapMin,0)} pt`,m.tapMin>=43.5));
+  if(!bad)rd.push(box('Tapdoelen raken elkaar',m.tapOver?m.tapOver+' keer':'nee',m.tapOver===0));
+  rd.push(box('GO LIVE binnen duimbereik (55 mm, aanname)',m.thumbOK?'ja':'nee',m.thumbOK));
+  rd.push(box('Staand: ruimte voor inhoud',`${f1(p.free,0)} pt van ${f1(p.need,0)} nodig`,!p.scroll));
+  rd.push(box('Staand: knoppen',`${f1(p.btnW,0)} pt breed, ${f1(p.bot,0)} pt onder de laatste knop`));
+  document.getElementById('rtread').innerHTML=rd.join('');
+}
+
+/* ---------- alle toestellen ---------- */
+function allTables(){
+  const off=document.createElement('div');off.style.cssText='position:absolute;left:-99999px;top:0;width:2000px';document.body.appendChild(off);
+  const rows=[],rows2=[];
+  D.forEach(d=>{
+    off.innerHTML=`<div style="position:relative;width:${d.W}px;height:${d.H}px">${liveHTML(d,'regels')}</div>`;
+    const m=measureLive(off,d,1);
+    const probs=m.out.length+m.over.length+m.tapOver;
+    rows.push(`<tr><td>${d.n}</td><td>${d.W} x ${d.H}</td><td>${fmtRatio(d)}</td><td>${d.L} / ${d.R} / ${d.B}</td><td>${f1(m.vid.w,0)} x ${f1(m.vid.h,0)}</td><td>${f1(Math.max(Math.min((d.W-d.L-d.R)/1920,(d.H-d.T-d.B)/1080),.5),2)}</td><td>${f1(m.go_w,0)} x ${f1(m.go_h,0)}</td><td class="${m.tapMin>=43.5?'ok':'no'}">${f1(m.tapMin,0)} pt</td><td class="${probs?'no':'ok'}">${probs?probs+' probleem':'geen'}</td><td class="${m.thumbOK?'ok':'no'}">${m.thumbOK?'ja':'nee'}</td></tr>`);
+    off.innerHTML=`<div style="position:relative;width:${d.pW}px;height:${d.pH}px">${scrHTML(d,false)}</div>`;
+    const p=measureScr(off,d);
+    rows2.push(`<tr><td>${d.n}</td><td>${d.pW} x ${d.pH}</td><td>${d.pT} / ${d.pB}</td><td>${f1(p.btnW,0)} pt</td><td>${f1(p.bot,0)} pt</td><td>${f1(p.free,0)} pt</td><td class="${p.scroll?'no':'ok'}">${p.scroll?'scrolt':'past'}</td></tr>`);
+  });
+  off.remove();
+  document.getElementById('rttab').innerHTML=`<table class="tb"><tr><th>Toestel (liggend)</th><th>Scherm (pt)</th><th>Verhouding</th><th>Safe l / r / b</th><th>Beeld (pt)</th><th>Bedienschaal</th><th>GO LIVE (pt)</th><th>Kleinste tapdoel</th><th>Veilige zone</th><th>Duimbereik</th></tr>${rows.join('')}</table>`;
+  document.getElementById('rttab2').innerHTML=`<table class="tb"><tr><th>Toestel (staand)</th><th>Scherm (pt)</th><th>Safe boven / onder</th><th>Knopbreedte</th><th>Onder laatste knop</th><th>Ruimte voor inhoud</th><th>Inhoud van 342 pt</th></tr>${rows2.join('')}</table>`;
+}
+
+/* ---------- bediening ---------- */
+function sel(){
+  const h=D.map((d,i)=>`<button data-i="${i}" class="${st.i===i?'on':''}">${d.n}</button>`).join('')+`<button data-i="${EIGEN}" class="${st.i===EIGEN?'on':''}">Eigen verhouding</button>`
+   +(st.i===EIGEN?`<label>1,0<input type="range" id="rtrange" min="1" max="2.4" step=".01" value="${ratio}">2,4 <b id="rtrv" style="color:#fff">${f1(ratio,2)}:1</b></label>`:'')
+   +`<span class="sep"></span><button data-m="regels" class="${st.mode==='regels'?'on':''}">Met regels</button><button data-m="schalen" class="${st.mode==='schalen'?'on':''}">Alleen schalen (fout)</button>`
+   +`<span class="sep"></span><label><input type="checkbox" id="rtsafe" ${st.safe?'checked':''}> Veilige zone</label><label><input type="checkbox" id="rtthumb" ${st.thumb?'checked':''}> Duimbereik</label>`;
+  const e=document.getElementById('rtsel');e.innerHTML=h;
+  e.querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>{st.i=+b.dataset.i;sel();renderAll();});
+  e.querySelectorAll('button[data-m]').forEach(b=>b.onclick=()=>{st.mode=b.dataset.m;sel();renderAll();});
+  const r=document.getElementById('rtrange');if(r)r.oninput=()=>{ratio=+r.value;document.getElementById('rtrv').textContent=f1(ratio,2)+':1';renderAll();};
+  document.getElementById('rtsafe').onchange=ev=>{st.safe=ev.target.checked;renderAll();};
+  document.getElementById('rtthumb').onchange=ev=>{st.thumb=ev.target.checked;renderAll();};
+}
+const style=document.createElement('style');style.id='rtcssstyle';style.textContent=LVCSS;document.head.appendChild(style);
+document.getElementById('rtcss').textContent=LVCSS;
+document.getElementById('rtcopy').onclick=()=>{try{navigator.clipboard.writeText(LVCSS)}catch(e){}const b=document.getElementById('rtcopy');b.textContent='Gekopieerd';setTimeout(()=>b.textContent='Kopieer CSS',1200)};
+const go=()=>{sel();renderAll();allTables();};
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(go);
+let rz;new ResizeObserver(()=>{clearTimeout(rz);rz=setTimeout(renderAll,150)}).observe(document.querySelector('.rt-demos'));
+window.__rt={D,liveHTML,scrHTML,measureLive,measureScr,renderAll,st};
 })();
 </script>
 </body></html>
