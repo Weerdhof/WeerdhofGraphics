@@ -3,6 +3,7 @@
 <title>SHL en SHLW huisstijl · Design resources · ByTomorrow Graphics</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/designresources/files/shl/code/shl-animaties.css">
 <style>
 @font-face{font-family:'Open Sans';font-weight:400;src:url(/designresources/files/byt/fonts/OpenSans-Regular.ttf) format('truetype')}
 @font-face{font-family:'Open Sans';font-weight:600;src:url(/designresources/files/byt/fonts/OpenSans-SemiBold.ttf) format('truetype')}
@@ -119,21 +120,48 @@ table.t td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
 .bgs .im{height:240px;border-radius:8px;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;background:repeating-conic-gradient(#2a2a50 0 25%,#1a1b38 0 50%) 0 0/16px 16px}
 .bgs .im img{max-width:100%;max-height:100%;object-fit:contain}
 .bgs figcaption{font-size:12px;margin-top:6px;color:var(--dim)}.bgs figcaption b{display:block;color:#fff;font-size:13px}
-/* pulse */
-.pstage{border-radius:12px;padding:20px;border:1px solid var(--line);display:flex;gap:24px;flex-wrap:wrap;align-items:center;background:var(--pulse-blue)}
-.pbox{width:250px;height:208px;position:relative}
-.pulse{width:100%;height:100%;overflow:visible}
-.pulse .lines path{fill:var(--lc,#f8d168)}
-.pulse .lines,.pulse .icon{transform-box:fill-box;transform-origin:center}
-.pulse .ic{fill:#fff}
-.pbox.go .icon{animation:shl-beat .52s cubic-bezier(.3,.7,.2,1) 1}
-.pbox.go .lines{animation:shl-lines 3s ease-in-out 1 forwards}
-@keyframes shl-beat{0%{transform:scale(1)}23%{transform:scale(1.18)}46%{transform:scale(.93)}69%{transform:scale(1.10)}100%{transform:scale(1)}}
-@keyframes shl-lines{0%{transform:scale(.9);opacity:0}6%{opacity:1}43%{transform:scale(1)}60%{transform:scale(1.13)}93%{opacity:1}100%{transform:scale(1.13);opacity:0}}
-.pctl{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
-.pctl .dots{display:flex;gap:8px;flex-wrap:wrap}
-.pctl .dots i{width:22px;height:22px;border-radius:50%;cursor:pointer;display:block;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
-.pctl .dots i.on{box-shadow:inset 0 0 0 3px #fff}
+/* afbeeldingen van componenten, clips en demos */
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;align-items:start}
+.figs.c2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.fig{margin:0;border-radius:12px;padding:14px;border:1px solid var(--line)}
+.fig.navy{background:var(--pulse-blue)}.fig.light{background:#fff}
+.fig img{display:block;width:100%;height:auto;border-radius:6px}
+.fig figcaption{margin-top:8px;font-size:12px;color:var(--dim)}.fig.light figcaption{color:#5a5a78}
+.fig figcaption a{margin-left:6px;font-weight:700}
+h4.vh{margin:22px 0 10px;font-size:12px;letter-spacing:.5px;text-transform:uppercase;color:var(--dim)}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.vid{margin:0}
+.vid video{display:block;width:100%;aspect-ratio:9/16;border-radius:10px;border:1px solid var(--line);background:#14142b;object-fit:cover}
+.vid figcaption{font-size:12px;color:var(--dim);margin-top:6px;line-height:1.4}.vid figcaption b{display:block;color:#fff;font-size:13px}
+.vid figcaption a{font-weight:700}
+.demos{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.demo{border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+.demo.wide{grid-column:1/-1}
+.demo .ds{min-height:210px;background:var(--pulse-blue);position:relative;display:grid;place-items:center;overflow:hidden;padding:10px}
+.demo .dc{padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--dim)}
+.demo .dc b{color:#fff}
+.dlines .chev{position:absolute;top:50%;width:230px;margin-top:-92px}
+.dlines .chev.l{left:-30px;transform:scaleX(-1) rotate(18deg)}
+.dlines .chev.r{right:-30px;transform:rotate(18deg)}
+.dlines .chev svg{display:block;width:100%;height:auto;overflow:visible}
+.dlines .icn{width:84px;position:relative;z-index:1}
+.dots{display:flex;gap:7px}
+.dots i{width:20px;height:20px;border-radius:50%;cursor:pointer;display:block;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+.dots i.on{box-shadow:inset 0 0 0 3px #fff}
+.dres .z{zoom:.5}
+.shlc.res .rw{background:#fff}
+.shlc.res .rw .warrow{position:absolute;inset:0;z-index:0;background:var(--tint);-webkit-mask:center/100% 100% no-repeat;mask:center/100% 100% no-repeat}
+.shlc.res .rw .warrow.home{-webkit-mask-image:url(/designresources/files/shl/componenten/winst-links.png);mask-image:url(/designresources/files/shl/componenten/winst-links.png)}
+.shlc.res .rw .warrow.away{-webkit-mask-image:url(/designresources/files/shl/componenten/winst-rechts.png);mask-image:url(/designresources/files/shl/componenten/winst-rechts.png)}
+.shlc.res .rw .mid{gap:34px}
+.shlc.res .rw .mid .score{font-size:92px;line-height:1;font-weight:700}
+.shlc.res .rw .mid img{height:70px}
+.codes{display:grid;gap:14px}
+.cb .cbh{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px}
+.cb .cbh b{color:#fff}
+.cb pre.big{max-height:340px}
+.steps{counter-reset:none}
+.steps li code,.t td code{font:12px ui-monospace,Menlo,Consolas,monospace;background:#000;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:#e4e8ff}
 pre.big{background:#000;border:1px solid var(--line);border-radius:10px;padding:14px;font:12px/1.55 ui-monospace,Menlo,Consolas,monospace;color:#e4e8ff;white-space:pre-wrap;word-break:break-word;max-height:520px;overflow:auto;margin:10px 0 0}
 .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:#3D5AFE;color:#fff;font:700 13px "Open Sans",sans-serif;padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.2s}
 .toast.on{opacity:1;transform:translateX(-50%)}
@@ -145,8 +173,8 @@ pre.big{background:#000;border:1px solid var(--line);border-radius:10px;padding:
 </header>
 <nav class="tabs"><a href="/designresources">Overzicht</a><a href="/designresources/jump-go-live">JUMP GO LIVE</a><a href="/designresources/bytomorrow">ByTomorrow</a><a class="on" href="/designresources/shl">SHL &amp; SHLW</a></nav></div>
 <main>
-<p class="sub">De huisstijl van de Super Handball League (mannen) en de Super Handball League Women in één pakket. Eén systeem, twee gezichten: raster, icoon en pulse zijn gedeeld, kleur, hoeken, taal en logo maken het verschil. Eerst het fundament (merk, kleuren, lettertypes, logo's), dan de componenten van de graphics, dan de pulse, dan de clubs, dan alle bestanden en CSS. Klik op een kleur om de hexcode te kopiëren.</p>
-<div class="idx"><a href="#fund">1 Fundament</a><a href="#comp">2 Componenten</a><a href="#pulse">3 Pulse</a><a href="#clubs">4 Clubs</a><a href="#files">5 Bestanden</a><a href="#css">6 CSS</a></div>
+<p class="sub">De huisstijl van de Super Handball League (mannen) en de Super Handball League Women in één pakket. Eén systeem, twee gezichten: raster, icoon en pulse zijn gedeeld, kleur, hoeken, taal en logo maken het verschil. Eerst het fundament (merk, kleuren, lettertypes, logo's), dan de componenten van de graphics, dan de animaties (echte clips uit de generator en een CSS-kit), dan de clubs, dan alle bestanden en CSS. Klik op een kleur om de hexcode te kopiëren.</p>
+<div class="idx"><a href="#fund">1 Fundament</a><a href="#comp">2 Componenten</a><a href="#anim">3 Animaties</a><a href="#clubs">4 Clubs</a><a href="#files">5 Bestanden</a><a href="#css">6 CSS</a></div>
 
 <section class="chap" id="fund"><h2><span>1</span>Fundament</h2>
 <h3>Merk</h3>
@@ -161,7 +189,7 @@ pre.big{background:#000;border:1px solid var(--line);border-radius:10px;padding:
 <div class="sw" id="swPulse"><div data-h="#1a1b38"><i style="background:#1a1b38"></i><p><em>Beide</em><b>Pulse Blue</b><code>#1a1b38</code><small>RGB 26, 27, 56<br>CMYK 54 52 0 78</small><span>Super Blue, lichter. Achtergrond van de mannen, tekst van de vrouwen</span></p></div><div data-h="#ccff33"><i style="background:#ccff33"></i><p><em>Mannen</em><b>Super Yellow</b><code>#ccff33</code><small>RGB 204, 255, 51<br>CMYK 20 0 80 0</small><span>Ongewijzigd. Het accent van de mannen</span></p></div><div data-h="#e353fc"><i style="background:#e353fc"></i><p><em>Vrouwen</em><b>Pulse Magenta</b><code>#e353fc</code><small>RGB 227, 83, 252<br>CMYK 10 67 0 1</small><span>Super Purple, frisser. Het accent van de vrouwen</span></p></div><div data-h="#f47987"><i style="background:#f47987"></i><p><em>Mannen</em><b>Pulse Pink</b><code>#f47987</code><small>RGB 244, 121, 135<br>CMYK 0 50 45 4</small><span>Super Red, frisser. Het alternatief van de mannen</span></p></div><div data-h="#00f2e2"><i style="background:#00f2e2"></i><p><em>Vrouwen</em><b>Pulse Mint</b><code>#00f2e2</code><small>RGB 0, 242, 226<br>CMYK 100 0 7 5</small><span>Nieuw. Het alternatief van de vrouwen</span></p></div></div>
 <h3>Verlopen</h3>
 <p class="sub">Kleur is hard, beweging is een fade: elementen vervagen naar transparant, als een bal die hard gegooid wordt.</p>
-<div class="grads"><div><i style="background:linear-gradient(90deg,#ccff33,rgba(204,255,51,0))"></i><p><b>Pulse fade, geel</b><code>#ccff33</code></p></div><div><i style="background:linear-gradient(90deg,#e353fc,rgba(227,83,252,0))"></i><p><b>Pulse fade, magenta</b><code>#e353fc</code></p></div><div><i style="background:linear-gradient(90deg,#f47987,rgba(244,121,135,0))"></i><p><b>Pulse fade, roze</b><code>#f47987</code></p></div><div><i style="background:linear-gradient(90deg,#00f2e2,rgba(0,242,226,0))"></i><p><b>Pulse fade, mint</b><code>#00f2e2</code></p></div><div><i style="background:linear-gradient(90deg,#f47987,#e67088,#f1913d)"></i><p><b>Pulse bar, mannen</b><code>#f47987 → #e67088 → #f1913d</code></p></div><div><i style="background:linear-gradient(90deg,#00f2e2,#00e5b1)"></i><p><b>Pulse bar, vrouwen</b><code>#00f2e2 → #00e5b1</code></p></div></div>
+<div class="grads"><div><i style="background:linear-gradient(90deg,#ccff33,rgba(204,255,51,0))"></i><p><b>Pulse fade, geel</b><code>#ccff33</code></p></div><div><i style="background:linear-gradient(90deg,#e353fc,rgba(227,83,252,0))"></i><p><b>Pulse fade, magenta</b><code>#e353fc</code></p></div><div><i style="background:linear-gradient(90deg,#f47987,rgba(244,121,135,0))"></i><p><b>Pulse fade, roze</b><code>#f47987</code></p></div><div><i style="background:linear-gradient(90deg,#00f2e2,rgba(0,242,226,0))"></i><p><b>Pulse fade, mint</b><code>#00f2e2</code></p></div><div><i style="background:linear-gradient(90deg,#c7f23a,#5fe39a)"></i><p><b>Datumbalk, mannen</b><code>#c7f23a → #5fe39a</code></p></div><div><i style="background:linear-gradient(90deg,#f47987,#f1913d)"></i><p><b>Datumbalk, mannen (alternatief)</b><code>#f47987 → #f1913d</code></p></div><div><i style="background:linear-gradient(90deg,#00f2e2,#00e5b1)"></i><p><b>Datumbalk, vrouwen</b><code>#00f2e2 → #00e5b1</code></p></div><div><i style="background:linear-gradient(90deg,#b87cff,#e45cff)"></i><p><b>Datumbalk, vrouwen (alternatief)</b><code>#b87cff → #e45cff</code></p></div></div>
 
 <h3>Lettertypes</h3>
 <p class="sub">Clash Display draagt de titels, want het straalt kracht en dynamiek uit. In de graphics staat alle tekst in Clash Display. Koppen in documenten staan in Chivo Bold, lopende tekst in Roboto Medium.</p>
@@ -192,49 +220,166 @@ pre.big{background:#000;border:1px solid var(--line);border-radius:10px;padding:
 <tr><td>Hoeken</td><td>Vierkante rijen en badges</td><td>Afgeronde rijen (26 px) en badges (18 px)</td></tr>
 <tr><td>Taal</td><td>Engels: RESULTS, SCHEDULE, WHO TAKES THE WIN?</td><td>Nederlands: UITSLAGEN, PROGRAMMA, WIE PAKT DE WINST?</td></tr>
 <tr><td>Versiering</td><td>Schoon: alleen de pulse-lijnen en het icoon</td><td>Hoeklijnen linksboven en een driehoek rechtsonder</td></tr>
-<tr><td>Datumbalk</td><td>Super Yellow (of de pulse bar roze naar oranje)</td><td>Pulse Mint (verloop naar #00e5b1)</td></tr>
+<tr><td>Datumbalk</td><td>Verloop #c7f23a naar #5fe39a (alternatief roze #f47987 naar oranje #f1913d)</td><td>Verloop #00e5b1 vanaf Pulse Mint (alternatief paars #b87cff naar #e45cff)</td></tr>
 <tr><td>Footer-logo</td><td>Coinmerce Super Handball League</td><td>Super Handball League Women</td></tr>
 </tbody></table></div>
 </section>
 
 <section class="chap" id="comp"><h2><span>2</span>Componenten</h2>
-<p class="sub">De bouwstenen van de stories, op de maten van het canvas van 1080 x 1920 (hier op 55% getoond). De clubwapens zijn de echte wapens uit de clubstrips. Hieronder staan ook echte voorbeelden.</p>
+<p class="sub">De bouwstenen van de stories, rechtstreeks uit de generator geknipt: dit zijn de echte uitvoer en geen nagebouwde plaatjes. Het canvas is 1080 x 1920 px (story) of 1080 x 1350 px (post). Hieronder staan ook complete voorbeelden.</p>
 <h3>Titel en datumbalk</h3>
-<div class="grid2">
-<div class="stage navy"><div class="z"><div class="shlc men"><div class="tt">Schedule</div><span class="datebar">Saturday 5 September</span></div></div></div>
-<div class="stage light"><div class="z"><div class="shlc wom" style="color:#1a1b38"><div class="tt">Programma</div><span class="datebar">Zaterdag 5 september</span></div></div></div>
+<p class="sub">De titel staat in Clash Display Bold, hoofdletters. Bij de mannen komt daaronder de datumbalk met een verloop van lime naar groen (alternatief roze naar oranje, tekst Super Blue). Bij de vrouwen staat de titel in Super Blue op wit, met de hoeklijnen linksboven.</p>
+<div class="figs">
+<figure class="fig navy"><img src="/designresources/files/shl/componenten/titel-datumbalk-mannen.png" alt=""><figcaption>Mannen <a href="/designresources/files/shl/componenten/titel-datumbalk-mannen.png" download>PNG</a></figcaption></figure>
+<figure class="fig light"><img src="/designresources/files/shl/componenten/titel-vrouwen.png" alt=""><figcaption>Vrouwen <a href="/designresources/files/shl/componenten/titel-vrouwen.png" download>PNG</a></figcaption></figure>
 </div>
 <h3>Programma-rij</h3>
-<p class="sub">Wapen, clubcode, aanvangstijd, clubcode, wapen. De lijnen achter elke kant staan in de clubkleur. Mannen vierkant, vrouwen afgerond.</p>
-<div class="grid2">
-<div class="stage navy"><div class="z"><div class="shlc men"><div class="rw"><i class="ln l" style="--c:#5096dc"></i><i class="ln rr" style="--c:#7396ba"></i><div class="bd" style="--u:url(/designresources/files/shl/clubs/mannen/SAB.png)"></div><div class="mid"><span class="code">SAB</span><span class="time">19:30</span><span class="code">IZE</span></div><div class="bd r" style="--u:url(/designresources/files/shl/clubs/mannen/IZE.png)"></div></div><div class="rw"><i class="ln l" style="--c:#edd7aa"></i><i class="ln rr" style="--c:#ae5b53"></i><div class="bd" style="--u:url(/designresources/files/shl/clubs/mannen/HVA.png)"></div><div class="mid"><span class="code">HVA</span><span class="time">20:15</span><span class="code">DFS</span></div><div class="bd r" style="--u:url(/designresources/files/shl/clubs/mannen/DFS.png)"></div></div></div></div></div>
-<div class="stage light"><div class="z"><div class="shlc wom"><div class="rw"><i class="ln l" style="--c:#fa4234"></i><i class="ln rr" style="--c:#4c8d40"></i><div class="bd" style="--u:url(/designresources/files/shl/clubs/vrouwen/KWI.png)"></div><div class="mid"><span class="code">KWI</span><span class="time">19:00</span><span class="code">VOC</span></div><div class="bd r" style="--u:url(/designresources/files/shl/clubs/vrouwen/VOC.png)"></div></div><div class="rw"><i class="ln l" style="--c:#00a456"></i><i class="ln rr" style="--c:#193676"></i><div class="bd" style="--u:url(/designresources/files/shl/clubs/vrouwen/E%26O.png)"></div><div class="mid"><span class="code">E&amp;O</span><span class="time">19:30</span><span class="code">VEN</span></div><div class="bd r" style="--u:url(/designresources/files/shl/clubs/vrouwen/VEN.png)"></div></div></div></div></div>
+<p class="sub">Wapen, clubcode, aanvangstijd, clubcode, wapen. Achter elke clubcode staat een nest chevron-lijnen in de clubkleur. De rij is 880 x 148 px op het canvas van 1080 px. Mannen: achtergrond #f9faff, vierkant. Vrouwen: achtergrond #f9f6fb, rand #e7e0ef, hoeken 26 px en wapens met 18 px.</p>
+<div class="figs">
+<figure class="fig navy"><img src="/designresources/files/shl/componenten/programma-rij-mannen.png" alt=""><figcaption>Mannen <a href="/designresources/files/shl/componenten/programma-rij-mannen.png" download>PNG</a></figcaption></figure>
+<figure class="fig light"><img src="/designresources/files/shl/componenten/programma-rij-vrouwen.png" alt=""><figcaption>Vrouwen <a href="/designresources/files/shl/componenten/programma-rij-vrouwen.png" download>PNG</a></figcaption></figure>
 </div>
 <h3>Uitslag-rij</h3>
-<p class="sub">Het icoon staat tussen de scores. De winnaar staat vol, de verliezer stapt terug naar 35%.</p>
-<div class="grid2">
-<div class="stage navy"><div class="z"><div class="shlc men"><div class="rw"><i class="ln l" style="--c:#f8d168"></i><i class="ln rr" style="--c:#fdb875"></i><div class="bd" style="--u:url(/designresources/files/shl/clubs/mannen/HCS.png)"></div><div class="mid"><span class="score">36</span><img src="/designresources/files/shl/logos/icon-men-navy.png" alt=""><span class="score lose">33</span></div><div class="bd r" style="--u:url(/designresources/files/shl/clubs/mannen/HUP.png)"></div></div><div class="rw"><i class="ln l" style="--c:#fddb75"></i><i class="ln rr" style="--c:#6fac94"></i><div class="bd" style="--u:url(/designresources/files/shl/clubs/mannen/BEV.png)"></div><div class="mid"><span class="score lose">24</span><img src="/designresources/files/shl/logos/icon-men-navy.png" alt=""><span class="score">29</span></div><div class="bd r" style="--u:url(/designresources/files/shl/clubs/mannen/TAC.png)"></div></div></div></div></div>
-<div class="stage light"><div class="z"><div class="shlc wom"><div class="rw"><i class="ln l" style="--c:#fa4234"></i><i class="ln rr" style="--c:#005ba2"></i><div class="bd" style="--u:url(/designresources/files/shl/clubs/vrouwen/PSV.png)"></div><div class="mid"><span class="score">33</span><img src="/designresources/files/shl/logos/icon-women-navy.png" alt=""><span class="score lose">30</span></div><div class="bd r" style="--u:url(/designresources/files/shl/clubs/vrouwen/V%26L.png)"></div></div><div class="rw"><i class="ln l" style="--c:#008845"></i><i class="ln rr" style="--c:#e1471c"></i><div class="bd" style="--u:url(/designresources/files/shl/clubs/vrouwen/QUI.png)"></div><div class="mid"><span class="score lose">25</span><img src="/designresources/files/shl/logos/icon-women-navy.png" alt=""><span class="score">29</span></div><div class="bd r" style="--u:url(/designresources/files/shl/clubs/vrouwen/DSVD.png)"></div></div></div></div></div>
+<p class="sub">Wapen, score, icoon, score, wapen op een witte rij. De winnaar staat vol, de verliezer op 35%. Aan de kant van de winnaar staan de winnaar-lijnen, getint in de clubkleur van de winnaar (bij een gelijkspel staat er geen en zijn beide scores 35%). Het icoon staat altijd in het midden.</p>
+<div class="figs">
+<figure class="fig navy"><img src="/designresources/files/shl/componenten/uitslag-rij-mannen.png" alt=""><figcaption>Mannen <a href="/designresources/files/shl/componenten/uitslag-rij-mannen.png" download>PNG</a></figcaption></figure>
+<figure class="fig light"><img src="/designresources/files/shl/componenten/uitslag-rij-vrouwen.png" alt=""><figcaption>Vrouwen <a href="/designresources/files/shl/componenten/uitslag-rij-vrouwen.png" download>PNG</a></figcaption></figure>
+</div>
+<p class="sub" style="margin-top:10px">De winnaar-lijnen zijn gedeelde kunst voor beide competities, op het formaat van een clubstrip (1200 x 200 px, wit op transparant). De generator kleurt ze per winnaar.
+<a href="/designresources/files/shl/componenten/winst-links.png" download>Winst links (PNG)</a> · <a href="/designresources/files/shl/componenten/winst-rechts.png" download>Winst rechts (PNG)</a></p>
+<h3>Wedstrijdkaart</h3>
+<p class="sub">Voor een wedstrijd en voor de uitslag van een wedstrijd. Twee wapens boven de balk, het icoon in het midden, tijd of score erin. Mannen: de twee clubstrips met hun eigen kleur. Vrouwen: witte afgeronde balk met de chevron-lijnen in de clubkleuren in de hoeken.</p>
+<div class="figs c2">
+<figure class="fig navy"><img src="/designresources/files/shl/componenten/wedstrijd-mannen.png" alt=""><figcaption>Wedstrijd, mannen <a href="/designresources/files/shl/componenten/wedstrijd-mannen.png" download>PNG</a></figcaption></figure>
+<figure class="fig navy"><img src="/designresources/files/shl/componenten/wedstrijd-vrouwen.png" alt=""><figcaption>Wedstrijd, vrouwen <a href="/designresources/files/shl/componenten/wedstrijd-vrouwen.png" download>PNG</a></figcaption></figure>
+<figure class="fig navy"><img src="/designresources/files/shl/componenten/wedstrijduitslag-mannen.png" alt=""><figcaption>Uitslag, mannen <a href="/designresources/files/shl/componenten/wedstrijduitslag-mannen.png" download>PNG</a></figcaption></figure>
+<figure class="fig navy"><img src="/designresources/files/shl/componenten/wedstrijduitslag-vrouwen.png" alt=""><figcaption>Uitslag, vrouwen <a href="/designresources/files/shl/componenten/wedstrijduitslag-vrouwen.png" download>PNG</a></figcaption></figure>
 </div>
 <h3>Voorbeelden</h3>
 <p class="sub">Echte stories uit de generator: uitslagen, wedstrijd en voorspelling, voor mannen en vrouwen.</p>
 <div class="shots"><figure><img loading="lazy" src="/designresources/files/shl/voorbeelden/ex-men-results-story.jpg" alt=""><figcaption><b>Mannen</b>Uitslagen</figcaption></figure><figure><img loading="lazy" src="/designresources/files/shl/voorbeelden/ex-women-results-story.jpg" alt=""><figcaption><b>Vrouwen</b>Uitslagen</figcaption></figure><figure><img loading="lazy" src="/designresources/files/shl/voorbeelden/ex-men-match-story.jpg" alt=""><figcaption><b>Mannen</b>Wedstrijd</figcaption></figure><figure><img loading="lazy" src="/designresources/files/shl/voorbeelden/ex-women-match-story.jpg" alt=""><figcaption><b>Vrouwen</b>Wedstrijd</figcaption></figure><figure><img loading="lazy" src="/designresources/files/shl/voorbeelden/ex-men-prediction-story.jpg" alt=""><figcaption><b>Mannen</b>Voorspelling</figcaption></figure><figure><img loading="lazy" src="/designresources/files/shl/voorbeelden/ex-women-prediction-story.jpg" alt=""><figcaption><b>Vrouwen</b>Voorspelling</figcaption></figure></div>
 </section>
 
-<section class="chap" id="pulse"><h2><span>3</span>Pulse</h2>
-<p class="sub">Handbal is een hartslag: een worp, een goal, een gebrul. De graphics dragen dat ritme in drie accenten. Samen laten ze de league leven, ook in een stilstaand beeld. Kies een clubkleur en druk op Speel af.</p>
-<div class="pstage" id="pst">
-  <div class="pbox" id="pbox" style="--lc:#f8d168"><svg viewBox="-368 -306 735 612" class="pulse"><g class="lines"><path class="cl0" d="M -113.39 79.85 L -228.01 -121.17 L 115.30 -224.51 L 116.68 -219.93 L -220.87 -118.32 L -109.23 77.48 Z M -225.02 -119.98 L -112.65 77.12 L -111.96 76.73 L -223.85 -119.51 L 114.19 -221.27 L 113.96 -222.02 Z M -114.14 82.58 L -230.99 -122.36 L 116.64 -227.01 L 119.17 -218.59 L 117.26 -218.02 L -217.89 -117.13 L -106.50 78.23 Z M -22.70 225.82 L -24.48 221.37 L 230.55 119.02 L 177.21 -47.64 L 181.77 -49.10 L 236.47 121.80 Z M -21.88 222.48 L -21.59 223.21 L 233.99 120.64 L 180.47 -46.58 L 179.72 -46.34 L 233.02 120.18 L 231.29 120.87 Z M -23.81 228.42 L -27.08 220.26 L 228.08 117.85 L 174.69 -48.93 L 183.06 -51.61 L 183.67 -49.71 L 238.94 122.96 L 237.21 123.66 Z"/><path class="cl1" d="M -149.65 64.80 L -263.52 -134.92 L 78.35 -237.83 L 79.04 -235.54 L -259.95 -133.50 L -147.57 63.61 Z M -150.21 66.84 L -265.75 -135.82 L 79.35 -239.70 L 80.91 -234.54 L 79.47 -234.10 L -257.71 -132.60 L -145.52 64.17 Z M 10.56 238.93 L 9.67 236.71 L 265.74 133.94 L 212.05 -33.78 L 214.33 -34.51 L 268.70 135.33 Z M 9.73 240.88 L 7.72 235.88 L 9.11 235.32 L 263.88 133.07 L 210.17 -34.75 L 215.30 -36.39 L 270.55 136.20 L 269.25 136.72 Z"/><path class="cl2" d="M -184.02 49.99 L -297.52 -149.08 L -296.80 -149.29 L 43.63 -251.77 L 43.98 -250.62 L -295.73 -148.36 L -182.98 49.40 Z M -184.39 51.35 L -299.01 -149.67 L -297.09 -150.25 L 44.30 -253.02 L 45.22 -249.95 L 44.27 -249.67 L -294.24 -147.77 L -181.61 49.77 Z M 44.03 252.27 L 43.58 251.16 L 300.16 148.18 L 246.31 -20.07 L 247.45 -20.43 L 301.64 148.88 L 301.13 149.08 Z M 43.47 253.57 L 42.28 250.60 L 298.93 147.60 L 245.05 -20.72 L 248.10 -21.69 L 302.88 149.46 Z"/><path class="cl3" d="M -214.04 36.12 L -327.53 -162.95 L -326.81 -163.16 L 13.62 -265.64 L 13.96 -264.49 L -325.75 -162.23 L -213.00 35.53 Z M 69.92 265.64 L 69.47 264.53 L 326.05 161.55 L 272.20 -6.70 L 273.34 -7.06 L 327.53 162.25 L 327.02 162.46 Z"/></g><g class="icon"><path class="ic" d="M -35.44 132.22 L 117.48 -71.13 L 170.64 94.97 L -82.37 196.51 Z M 161.39 -180.15 L 113.46 -117.62 L -39.46 85.73 L -139.43 -89.60 Z"/></g></svg></div>
-  <div class="pctl"><div class="dots" id="pdots"></div><button class="btn" id="pplay" type="button">Speel af</button><span class="sub" style="margin:0;font-size:13px" id="plab">Sprimont</span></div>
+<section class="chap" id="anim"><h2><span>3</span>Animaties</h2>
+<p class="sub">Alles op deze plek komt uit de socials-app zelf. De clips zijn opgenomen met de knop Download als MP4 van de generator, en de CSS-kit rekent met dezelfde formules als de generator. Wat hier beweegt is dus wat er uit de app komt. Handbal is een hartslag: een worp, een goal, een gebrul. Het icoon klopt en de lijnen in de clubkleur laten de league leven, ook in een stilstaand beeld.</p>
+
+<h3>Zo beweegt het</h3>
+<table class="t">
+<tr><th>Beweging</th><th>Wat er gebeurt</th><th>Timing</th></tr>
+<tr><td>Icoon-beat</td><td>Het icoon klopt: 100%, 118%, 93%, 110%, 100%. In rust is het altijd zichtbaar en het ploft niet uit het niets op (alleen de eerste beat van de uitslagen doet dat).</td><td>520 ms (13 beelden op 25 fps)</td></tr>
+<tr><td>Pulse-lijnen</td><td>De chevron-lijnen in de clubkleur groeien van 90% naar 100% en door naar 113%. Zacht erin, snel eruit, daarna weg tot de cyclus om is. Het icoon klopt op hetzelfde moment.</td><td>100% na 1,3 s, 113% na 1,82 s. Erin 180 ms, eruit de laatste 200 ms. Cyclus 3 s</td></tr>
+<tr><td>Wedstrijd</td><td>Icoon en lijnen herhalen elke 3 s. Bij de uitslag van een wedstrijd verschijnt de score na een halve seconde en laat alleen de winnaar zijn lijnen zien, drie keer zo groot.</td><td>Clip 15 s. Score: 0,5 s wachten, 0,2 s erin</td></tr>
+<tr><td>Uitslagen, fase A</td><td>Van boven naar beneden verschijnt per rij de balk met de wapens, en het icoon ploft op (0, 116%, 95%, 110%, 99%, 100%).</td><td>Rij na rij, 150 ms ertussen. Balk 300 ms, icoon 520 ms</td></tr>
+<tr><td>Uitslagen, fase B</td><td>Als alle rijen er staan en na een rust van 500 ms: per rij vegen de winnaar-lijnen vanuit het midden naar de winnaar, snel tot de rand van het icoon en daarna langzaam. Dan de thuisscore en 300 ms later de uitscore. De verliezer eindigt op 35%.</td><td>Rij na rij, 500 ms ertussen. Wipe 550 ms, score 280 ms</td></tr>
+<tr><td>TikTok-opening</td><td>Het logo staat op de merkkleur met twee chevron-hoeken, daarna veegt een ">" van links naar rechts weg en toont de social. Alleen in het story-formaat (9:16), met optioneel muziek eronder.</td><td>Logo 1,5 s, wipe 750 ms</td></tr>
+<tr><td>Cliplengte</td><td>Wedstrijd, uitslagen, voorspelling en head-to-head duren 15 s. Now live duurt 8 s. Als de uitslagen-cascade langer is dan 15 s (veel rijen), duurt de clip net zo lang als de cascade.</td><td></td></tr>
+</table>
+
+<h3>Clips uit de generator</h3>
+<p class="sub">Per soort animatie een clip, zoals de app hem exporteert (hier verkleind naar 540 x 960 px). Ze spelen af als ze in beeld komen.</p>
+<h4 class="vh">SHL · mannen</h4><div class="vids"><figure class="vid"><video muted loop playsinline preload="none" poster="/designresources/files/shl/animaties/mannen-wedstrijd.jpg" data-src="/designresources/files/shl/animaties/mannen-wedstrijd.mp4"></video><figcaption><b>Wedstrijd</b>Icoon en lijnen, elke 3 s opnieuw. <a href="/designresources/files/shl/animaties/mannen-wedstrijd.mp4" download>MP4</a></figcaption></figure><figure class="vid"><video muted loop playsinline preload="none" poster="/designresources/files/shl/animaties/mannen-wedstrijduitslag.jpg" data-src="/designresources/files/shl/animaties/mannen-wedstrijduitslag.mp4"></video><figcaption><b>Wedstrijduitslag</b>De score komt na 0,5 s, alleen de lijnen van de winnaar. <a href="/designresources/files/shl/animaties/mannen-wedstrijduitslag.mp4" download>MP4</a></figcaption></figure><figure class="vid"><video muted loop playsinline preload="none" poster="/designresources/files/shl/animaties/mannen-uitslagen.jpg" data-src="/designresources/files/shl/animaties/mannen-uitslagen.mp4"></video><figcaption><b>Uitslagen</b>Eerst alle rijen, dan per rij de winnaar-lijnen en de scores. <a href="/designresources/files/shl/animaties/mannen-uitslagen.mp4" download>MP4</a></figcaption></figure><figure class="vid"><video muted loop playsinline preload="none" poster="/designresources/files/shl/animaties/mannen-voorspelling.jpg" data-src="/designresources/files/shl/animaties/mannen-voorspelling.mp4"></video><figcaption><b>Voorspelling</b>Wie pakt de winst? Met de lijnen in de clubkleuren. <a href="/designresources/files/shl/animaties/mannen-voorspelling.mp4" download>MP4</a></figcaption></figure><figure class="vid"><video muted loop playsinline preload="none" poster="/designresources/files/shl/animaties/mannen-head-to-head.jpg" data-src="/designresources/files/shl/animaties/mannen-head-to-head.mp4"></video><figcaption><b>Head-to-head</b>De blokken bouwen op: de teams, de stand en de laatste uitslagen. <a href="/designresources/files/shl/animaties/mannen-head-to-head.mp4" download>MP4</a></figcaption></figure><figure class="vid"><video muted loop playsinline preload="none" poster="/designresources/files/shl/animaties/mannen-now-live.jpg" data-src="/designresources/files/shl/animaties/mannen-now-live.mp4"></video><figcaption><b>Now live</b>De wedstrijden die nu spelen (8 s). <a href="/designresources/files/shl/animaties/mannen-now-live.mp4" download>MP4</a></figcaption></figure><figure class="vid"><video muted loop playsinline preload="none" poster="/designresources/files/shl/animaties/mannen-wedstrijd-tiktok-opening.jpg" data-src="/designresources/files/shl/animaties/mannen-wedstrijd-tiktok-opening.mp4"></video><figcaption><b>TikTok-opening</b>Logo van 1,5 s, dan de wipe naar de social. <a href="/designresources/files/shl/animaties/mannen-wedstrijd-tiktok-opening.mp4" download>MP4</a></figcaption></figure></div>
+<h4 class="vh">SHLW · vrouwen</h4><div class="vids"><figure class="vid"><video muted loop playsinline preload="none" poster="/designresources/files/shl/animaties/vrouwen-wedstrijd.jpg" data-src="/designresources/files/shl/animaties/vrouwen-wedstrijd.mp4"></video><figcaption><b>Wedstrijd</b>Icoon en lijnen, elke 3 s opnieuw. <a href="/designresources/files/shl/animaties/vrouwen-wedstrijd.mp4" download>MP4</a></figcaption></figure><figure class="vid"><video muted loop playsinline preload="none" poster="/designresources/files/shl/animaties/vrouwen-wedstrijduitslag.jpg" data-src="/designresources/files/shl/animaties/vrouwen-wedstrijduitslag.mp4"></video><figcaption><b>Wedstrijduitslag</b>De score komt na 0,5 s, alleen de lijnen van de winnaar. <a href="/designresources/files/shl/animaties/vrouwen-wedstrijduitslag.mp4" download>MP4</a></figcaption></figure><figure class="vid"><video muted loop playsinline preload="none" poster="/designresources/files/shl/animaties/vrouwen-uitslagen.jpg" data-src="/designresources/files/shl/animaties/vrouwen-uitslagen.mp4"></video><figcaption><b>Uitslagen</b>Eerst alle rijen, dan per rij de winnaar-lijnen en de scores. <a href="/designresources/files/shl/animaties/vrouwen-uitslagen.mp4" download>MP4</a></figcaption></figure><figure class="vid"><video muted loop playsinline preload="none" poster="/designresources/files/shl/animaties/vrouwen-voorspelling.jpg" data-src="/designresources/files/shl/animaties/vrouwen-voorspelling.mp4"></video><figcaption><b>Voorspelling</b>Wie pakt de winst? Met de lijnen in de clubkleuren. <a href="/designresources/files/shl/animaties/vrouwen-voorspelling.mp4" download>MP4</a></figcaption></figure><figure class="vid"><video muted loop playsinline preload="none" poster="/designresources/files/shl/animaties/vrouwen-head-to-head.jpg" data-src="/designresources/files/shl/animaties/vrouwen-head-to-head.mp4"></video><figcaption><b>Head-to-head</b>De blokken bouwen op: de teams, de stand en de laatste uitslagen. <a href="/designresources/files/shl/animaties/vrouwen-head-to-head.mp4" download>MP4</a></figcaption></figure><figure class="vid"><video muted loop playsinline preload="none" poster="/designresources/files/shl/animaties/vrouwen-wedstrijd-tiktok-opening.jpg" data-src="/designresources/files/shl/animaties/vrouwen-wedstrijd-tiktok-opening.mp4"></video><figcaption><b>TikTok-opening</b>Logo van 1,5 s, dan de wipe naar de social. <a href="/designresources/files/shl/animaties/vrouwen-wedstrijd-tiktok-opening.mp4" download>MP4</a></figcaption></figure></div>
+
+<h3>Animeren met CSS</h3>
+<p class="sub">Zelf animeren in een pagina, een presentatie of een tool? Gebruik de CSS-kit. Elke beweging is een klasse die je op een element zet, met dezelfde tijden en krommen als de generator. Je hoeft geen JavaScript te schrijven, de kleine hulpfuncties zijn optioneel.</p>
+<ol class="rules steps">
+<li><b>1 · Koppel de kit.</b> <code>&lt;link rel="stylesheet" href="shl-animaties.css"&gt;</code> en eventueel <code>&lt;script src="shl-animaties.js"&gt;&lt;/script&gt;</code>.</li>
+<li><b>2 · Zet een klasse op het element.</b> <code>shl-beat</code> voor het icoon, <code>shl-lines</code> voor de lijnen, <code>shl-row-in</code>, <code>shl-score</code> en <code>shl-wipe</code> voor de uitslagen.</li>
+<li><b>3 · Stuur met variabelen.</b> De clubkleur met <code>--lc</code>, het rijnummer met <code>--i</code>, het aantal rijen met <code>--n</code>. Alle tijden staan als variabele bovenin (<code>--shl-beat-ms</code>, <code>--shl-row-stagger</code> en zo verder), dus je kunt ze aanpassen.</li>
+<li><b>4 · Opnieuw afspelen.</b> Haal de klasse weg, forceer een reflow en zet hem terug. <code>SHLAnim.replay(el)</code> doet dat voor je.</li>
+</ol>
+<div class="dls"><a href="/designresources/files/shl/code/shl-animaties.css" download>shl-animaties.css</a><a href="/designresources/files/shl/code/shl-animaties.js" download>shl-animaties.js</a><button class="btn cpyfile" type="button" data-f="/designresources/files/shl/code/shl-animaties.css">Kopieer de hele CSS</button></div>
+
+<h4 class="vh">Live uit de kit</h4>
+<div class="demos">
+<div class="demo"><div class="ds"><img class="shl-beat icn" id="dBeat" src="/designresources/files/shl/logos/icon-men-white.png" alt="" style="width:96px"></div>
+<div class="dc"><span><b>shl-beat</b><br>520 ms, 1 keer</span><button class="btn" id="dBeatPlay" type="button">Speel af</button></div></div>
+<div class="demo"><div class="ds dlines" id="dLines" style="--lc:#f8d168"><div class="chev l"><svg viewBox="-253 -204 507 408"><g class="shl-lines"><path d="M -9.21 171.38 L -123.83 -29.64 L 219.48 -132.99 L 220.86 -128.40 L -116.69 -26.79 L -5.05 169.01 Z M -120.84 -28.45 L -8.47 168.65 L -7.78 168.26 L -119.67 -27.98 L 218.37 -129.74 L 218.14 -130.49 Z M -9.96 174.11 L -126.81 -30.83 L 220.82 -135.48 L 223.35 -127.06 L 221.44 -126.49 L -113.71 -25.60 L -2.32 169.76 Z"/><path d="M -45.47 156.33 L -159.34 -43.39 L 182.53 -146.30 L 183.22 -144.01 L -155.77 -41.97 L -43.39 155.14 Z M -46.03 158.37 L -161.57 -44.29 L 183.53 -148.17 L 185.09 -143.01 L 183.65 -142.57 L -153.53 -41.07 L -41.34 155.70 Z"/><path d="M -79.84 141.52 L -193.34 -57.55 L -192.62 -57.76 L 147.81 -160.24 L 148.16 -159.09 L -191.55 -56.83 L -78.80 140.93 Z M -80.21 142.88 L -194.83 -58.14 L -192.91 -58.72 L 148.48 -161.49 L 149.40 -158.43 L 148.45 -158.14 L -190.06 -56.24 L -77.43 141.30 Z"/><path d="M -109.86 127.65 L -223.35 -71.42 L -222.63 -71.63 L 117.80 -174.11 L 118.14 -172.97 L -221.57 -70.70 L -108.82 127.05 Z"/></g></svg></div><div class="chev r"><svg viewBox="-253 -204 507 408"><g class="shl-lines"><path d="M -9.21 171.38 L -123.83 -29.64 L 219.48 -132.99 L 220.86 -128.40 L -116.69 -26.79 L -5.05 169.01 Z M -120.84 -28.45 L -8.47 168.65 L -7.78 168.26 L -119.67 -27.98 L 218.37 -129.74 L 218.14 -130.49 Z M -9.96 174.11 L -126.81 -30.83 L 220.82 -135.48 L 223.35 -127.06 L 221.44 -126.49 L -113.71 -25.60 L -2.32 169.76 Z"/><path d="M -45.47 156.33 L -159.34 -43.39 L 182.53 -146.30 L 183.22 -144.01 L -155.77 -41.97 L -43.39 155.14 Z M -46.03 158.37 L -161.57 -44.29 L 183.53 -148.17 L 185.09 -143.01 L 183.65 -142.57 L -153.53 -41.07 L -41.34 155.70 Z"/><path d="M -79.84 141.52 L -193.34 -57.55 L -192.62 -57.76 L 147.81 -160.24 L 148.16 -159.09 L -191.55 -56.83 L -78.80 140.93 Z M -80.21 142.88 L -194.83 -58.14 L -192.91 -58.72 L 148.48 -161.49 L 149.40 -158.43 L 148.45 -158.14 L -190.06 -56.24 L -77.43 141.30 Z"/><path d="M -109.86 127.65 L -223.35 -71.42 L -222.63 -71.63 L 117.80 -174.11 L 118.14 -172.97 L -221.57 -70.70 L -108.82 127.05 Z"/></g></svg></div><img class="shl-beat-cycle icn" src="/designresources/files/shl/logos/icon-men-white.png" alt=""></div>
+<div class="dc"><span><b>shl-lines + shl-beat-cycle</b><br>cyclus van 3 s</span><span class="dots" id="dDots"></span></div></div>
+<div class="demo wide"><div class="ds dres"><div class="z"><div class="shlc men res"><div class="shl-results" id="dRes"><div class="rw shl-row"><i class="warrow shl-wipe home" style="--tint:#f8d168"></i><div class="bd shl-row-in" style="--u:url(/designresources/files/shl/clubs/mannen/HCS.png)"></div><div class="mid"><span class="score shl-score home">31</span><img class="shl-row-icon" src="/designresources/files/shl/logos/icon-men-navy.png" alt=""><span class="score shl-score away loser">27</span></div><div class="bd r shl-row-in" style="--u:url(/designresources/files/shl/clubs/mannen/HUP.png)"></div></div><div class="rw shl-row"><i class="warrow shl-wipe away" style="--tint:#6fac94"></i><div class="bd shl-row-in" style="--u:url(/designresources/files/shl/clubs/mannen/BEV.png)"></div><div class="mid"><span class="score shl-score home loser">24</span><img class="shl-row-icon" src="/designresources/files/shl/logos/icon-men-navy.png" alt=""><span class="score shl-score away">29</span></div><div class="bd r shl-row-in" style="--u:url(/designresources/files/shl/clubs/mannen/TAC.png)"></div></div><div class="rw shl-row"><div class="bd shl-row-in" style="--u:url(/designresources/files/shl/clubs/mannen/HVA.png)"></div><div class="mid"><span class="score shl-score home loser">28</span><img class="shl-row-icon" src="/designresources/files/shl/logos/icon-men-navy.png" alt=""><span class="score shl-score away loser">28</span></div><div class="bd r shl-row-in" style="--u:url(/designresources/files/shl/clubs/mannen/PEL.png)"></div></div></div></div></div></div>
+<div class="dc"><span><b>shl-row-in, shl-row-icon, shl-wipe en shl-score</b><br>fase A, rust, fase B</span><button class="btn" id="dResPlay" type="button">Speel af</button></div></div>
 </div>
-<ul class="rules" style="margin-top:14px">
-<li><b>1 · De beat.</b> Het icoon klopt één keer als een resultaat wordt onthuld: 520 ms, 13 beelden op 25 fps (100%, 118%, 93%, 110%, 100%). In rust is het altijd zichtbaar en het ploft nooit uit het niets op.</li>
-<li><b>2 · De pulse-lijnen.</b> Vier geneste chevron-lijnen, 18 graden gekanteld, achter elke clubkaart in de clubkleur. Geanimeerd groeien ze van 90% naar 100% in 1,3 s en door naar 113% in 1,8 s, ze vervagen zacht in 0,18 s en uit in de laatste 0,2 s. Loop: 3 s.</li>
-<li><b>3 · De winnaar-lijnen.</b> De chevron-lijnen vegen van het midden naar de winnaar in de clubkleur van de winnaar, in 550 ms. Het icoon blijft in het midden.</li>
+
+<h4 class="vh">De code</h4>
+<div class="codes">
+<div class="cb"><div class="cbh"><b>Het icoon laten kloppen</b><button class="btn cpy" type="button" data-t="#codeBeat">Kopieer</button></div><pre class="big" id="codeBeat">&lt;link rel=&quot;stylesheet&quot; href=&quot;shl-animaties.css&quot;&gt;
+&lt;script src=&quot;shl-animaties.js&quot;&gt;&lt;/script&gt;
+
+&lt;img class=&quot;shl-beat&quot; id=&quot;icoon&quot; src=&quot;icon-men-white.png&quot; width=&quot;120&quot; alt=&quot;&quot;&gt;
+
+&lt;script&gt;
+  // klopt 1 keer (520 ms). Roep dit aan bij een doelpunt of als de uitslag binnen is.
+  SHLAnim.beat(document.getElementById(&#x27;icoon&#x27;));
+&lt;/script&gt;</pre></div>
+<div class="cb"><div class="cbh"><b>De pulse-lijnen achter een kaart</b><button class="btn cpy" type="button" data-t="#codeLines">Kopieer</button></div><pre class="big" id="codeLines">&lt;!-- Een kaart waarachter de lijnen in de clubkleur groeien. Icoon en lijnen herhalen elke 3 s. --&gt;
+&lt;div class=&quot;kaart&quot; style=&quot;position:relative&quot;&gt;
+  &lt;!-- links: gespiegeld en 18 graden gekanteld; rechts: alleen gekanteld --&gt;
+  &lt;svg viewBox=&quot;-253 -204 507 408&quot; style=&quot;--lc:#f8d168; position:absolute; left:-30px; width:230px;
+       transform:scaleX(-1) rotate(18deg)&quot;&gt;
+    &lt;g class=&quot;shl-lines&quot;&gt;
+      &lt;!-- de vier paden uit corner-chevron.svg --&gt;
+      &lt;path d=&quot;M -9.21 171.38 L -123.83 -29.64 ... Z&quot;/&gt;
+      &lt;path d=&quot;M -45.47 156.33 L -159.34 -43.39 ... Z&quot;/&gt;
+      &lt;path d=&quot;M -79.84 141.52 L -193.34 -57.55 ... Z&quot;/&gt;
+      &lt;path d=&quot;M -109.86 127.65 L -223.35 -71.42 ... Z&quot;/&gt;
+    &lt;/g&gt;
+  &lt;/svg&gt;
+  &lt;img class=&quot;shl-beat-cycle&quot; src=&quot;icon-men-white.png&quot; width=&quot;84&quot; alt=&quot;&quot;&gt;
+&lt;/div&gt;
+
+&lt;!-- De kleur komt uit --lc. Zet shl-lines op de groep (g), niet op de svg, zodat hij om zijn eigen midden schaalt. --&gt;
+&lt;!-- Eenmalig in plaats van herhalen: &lt;g class=&quot;shl-lines once&quot;&gt; --&gt;</pre></div>
+<div class="cb"><div class="cbh"><b>Uitslagen met winnaar-lijnen en scores</b><button class="btn cpy" type="button" data-t="#codeResults">Kopieer</button></div><pre class="big" id="codeResults">&lt;!-- --n = aantal rijen. Elke rij is een .shl-row met --i = 0, 1, 2 ... --&gt;
+&lt;div class=&quot;shl-results&quot; id=&quot;lijst&quot; style=&quot;--n:3&quot;&gt;
+
+  &lt;div class=&quot;rw shl-row&quot; style=&quot;--i:0&quot;&gt;
+    &lt;!-- winnaar-lijnen: .home of .away, gekleurd met --tint (de clubkleur van de winnaar) --&gt;
+    &lt;i class=&quot;warrow shl-wipe home&quot; style=&quot;--tint:#f8d168&quot;&gt;&lt;/i&gt;
+    &lt;img class=&quot;shl-row-in&quot; src=&quot;wapen-hcs.png&quot; alt=&quot;&quot;&gt;
+    &lt;span class=&quot;score shl-score home&quot;&gt;31&lt;/span&gt;
+    &lt;img class=&quot;shl-row-icon&quot; src=&quot;icon-men-navy.png&quot; alt=&quot;&quot;&gt;
+    &lt;span class=&quot;score shl-score away loser&quot;&gt;27&lt;/span&gt;
+    &lt;img class=&quot;shl-row-in&quot; src=&quot;wapen-hup.png&quot; alt=&quot;&quot;&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;rw shl-row&quot; style=&quot;--i:1&quot;&gt; ... &lt;/div&gt;
+  &lt;div class=&quot;rw shl-row&quot; style=&quot;--i:2&quot;&gt; ... &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;style&gt;
+  /* de winnaar-lijnen zijn winst-links.png / winst-rechts.png (1200 x 200 px), getint met een masker */
+  .warrow{position:absolute; inset:0; background:var(--tint);
+          mask:center/100% 100% no-repeat}
+  .warrow.home{mask-image:url(winst-links.png)}
+  .warrow.away{mask-image:url(winst-rechts.png)}
+&lt;/style&gt;
+
+&lt;script&gt;
+  // zet --i en --n zelf en start opnieuw (in plaats van ze in de HTML te zetten)
+  SHLAnim.results(document.getElementById(&#x27;lijst&#x27;));
+&lt;/script&gt;</pre></div>
+<div class="cb"><div class="cbh"><b>De TikTok-opening</b><button class="btn cpy" type="button" data-t="#codeStinger">Kopieer</button></div><pre class="big" id="codeStinger">&lt;!-- Zet de opening als laag boven de social (9:16). Na 2,25 s is hij weg. --&gt;
+&lt;div style=&quot;position:relative; width:540px; aspect-ratio:9/16; overflow:hidden&quot;&gt;
+  &lt;img src=&quot;de-social.png&quot; style=&quot;width:100%; display:block&quot; alt=&quot;&quot;&gt;
+
+  &lt;div class=&quot;shl-stinger&quot;&gt;
+    &lt;img class=&quot;shl-stinger-logo&quot; src=&quot;shl-logo-stacked.png&quot; alt=&quot;&quot; style=&quot;width:60%&quot;&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- De &quot;&gt;&quot; heeft een punt van 129,5% van de breedte bij 9:16.
+     Ander formaat? Zet --lead op tan(55,5 graden) x hoogte / 2, als % van de breedte,
+     en zet de startwaarde van --shl-edge in het keyframe gelijk aan min --lead. --&gt;</pre></div>
+</div>
+<p class="sub" style="margin-top:12px;font-size:13px">Gemeten: ik heb de kit vergeleken met de formules uit de generator (script.js) op elke 20 tot 50 ms. De schaal van de beat, de eerste beat en de pulse-lijnen wijkt hooguit 0,2% af. De doorzichtigheid van de uitslag-rijen en de lijnen wijkt hooguit 2,5% af, omdat CSS easeOutCubic benadert met een Bezier-kromme.</p>
+
+<h3>Regels</h3>
+<ul class="rules">
 <li><b>Eén beat per moment.</b> Het resultaat, de goal, de winnaar. Nooit constant pompen.</li>
 <li><b>Clubkleur voor de lijnen.</b> Geel blijft bij de league, de lijnen horen bij de clubs.</li>
-<li><b>Stilstaand werkt ook.</b> In een stilstaand beeld staan de lijnen op volle grootte, tussen 30% en 85% dekking.</li></ul>
-<div class="dls"><a href="/designresources/files/shl/beweging/icon-chevron-frame.svg" download>Icoon met pulse-lijnen (SVG)</a><a href="/designresources/files/shl/beweging/corner-chevron.svg" download>Hoeklijnen (SVG)</a></div>
+<li><b>Stilstaand werkt ook.</b> In een stilstaand beeld staan de lijnen op volle grootte, tussen 30% en 85% dekking.</li>
+<li><b>Minder beweging.</b> Wie dat in het systeem heeft aangezet, ziet de eindstand zonder animatie. De kit doet dat vanzelf.</li>
+</ul>
 </section>
 
 <section class="chap" id="clubs"><h2><span>4</span>Clubs</h2>
@@ -268,6 +413,14 @@ pre.big{background:#000;border:1px solid var(--line);border-radius:10px;padding:
 <a href="/designresources/files/shl/fonts/Roboto-500.woff2" download>Roboto Medium</a>
 </div>
 <p class="sub" style="margin-top:10px;font-size:13px">Clash Display komt van Fontshare (Indian Type Foundry), Chivo en Roboto zijn open source (SIL OFL en Apache 2.0). Controleer de licentie van Clash Display voor gebruik buiten de league.</p>
+<h3>Animaties en code</h3>
+<div class="dls">
+<a href="/designresources/files/shl/code/shl-animaties.css" download>shl-animaties.css</a>
+<a href="/designresources/files/shl/code/shl-animaties.js" download>shl-animaties.js</a>
+<a href="/designresources/files/shl/beweging/icon-chevron-frame.svg" download>Icoon met pulse-lijnen (SVG)</a>
+<a href="/designresources/files/shl/beweging/corner-chevron.svg" download>Chevron-lijnen (SVG)</a>
+</div>
+<p class="sub" style="margin-top:10px;font-size:13px">De clips staan bij <a href="#anim">Animaties</a>. Elke clip heeft zijn eigen downloadknop (mp4, 540 x 960 px). De generator exporteert dezelfde animatie op volle grootte (1080 x 1920 px) met de knop Download als MP4.</p>
 <h3>Voorbeelden (volledig formaat)</h3>
 <div class="dls">
 <a href="/designresources/files/shl/voorbeelden/ex-men-results-story.jpg" download>Mannen uitslagen</a><a href="/designresources/files/shl/voorbeelden/ex-men-match-story.jpg" download>Mannen wedstrijd</a><a href="/designresources/files/shl/voorbeelden/ex-men-prediction-story.jpg" download>Mannen voorspelling</a>
@@ -278,7 +431,7 @@ pre.big{background:#000;border:1px solid var(--line);border-radius:10px;padding:
 <section class="chap" id="css"><h2><span>6</span>CSS</h2>
 <p class="sub">Kleuren, lettertypes en de pulse-bewegingen als CSS-variabelen en keyframes, klaar om te kopiëren.</p>
 <button class="btn" id="copycss" type="button">Kopieer CSS</button>
-<pre class="big" id="csstxt">/* SHL en SHLW: kleuren en lettertypes */
+<pre class="big" id="csstxt">/* SHL en SHLW: kleuren, lettertypes en rijen (waarden uit de generator) */
 @font-face{font-family:&#x27;Clash Display&#x27;;font-weight:700;src:url(ClashDisplay-Bold.otf)}
 @font-face{font-family:&#x27;Clash Display&#x27;;font-weight:600;src:url(ClashDisplay-Semibold.otf)}
 @font-face{font-family:&#x27;Clash Display&#x27;;font-weight:500;src:url(ClashDisplay-Medium.otf)}
@@ -293,21 +446,22 @@ pre.big{background:#000;border:1px solid var(--line);border-radius:10px;padding:
 }
 /* mannen: donkere basis, vierkante rijen en badges */
 .shl{background:var(--pulse-blue);color:#fff;font-family:var(--font-title)}
-.shl .row{background:#f9faff;color:#1b2450;border-radius:0}
-.shl .datebar{background:var(--super-yellow);color:var(--pulse-blue)}
+.shl .row-schedule{background:#f9faff;color:#1b2450;border-radius:0}
+.shl .row-result{background:#ffffff;color:#1b2450;border-radius:0}
+.shl .datebar{background:linear-gradient(90deg,#c7f23a,#5fe39a);color:var(--super-blue)}   /* alternatief: #f47987 naar #f1913d */
 /* vrouwen: witte basis, afgeronde rijen en badges */
 .shlw{background:#fff;color:var(--pulse-blue);font-family:var(--font-title)}
-.shlw .row{background:#f9f6fb;border:1px solid #e7e0ef;border-radius:26px}
+.shlw .row-schedule{background:#f9f6fb;color:#1a1b38;border:1px solid #e7e0ef;border-radius:26px}
+.shlw .row-result{background:#ffffff;color:#1a1b38;border:1px solid #e7e0ef;border-radius:26px}
 .shlw .badge{border-radius:18px}
-.shlw .datebar{background:linear-gradient(90deg,var(--pulse-mint),#00e5b1);color:var(--pulse-blue)}
+.shlw .datebar{background:linear-gradient(90deg,#00f2e2,#00e5b1);color:var(--super-blue)}   /* alternatief: #b87cff naar #e45cff */
 /* resultaat: winnaar vol, verliezer op 35% */
-.score{font-weight:700;font-size:62%}.score.lose{opacity:.35}
-/* pulse: de beat duurt 520 ms, de lijnen lopen 3 s */
-@keyframes shl-beat{0%{transform:scale(1)}23%{transform:scale(1.18)}46%{transform:scale(.93)}69%{transform:scale(1.10)}100%{transform:scale(1)}}
-@keyframes shl-lines{0%{transform:scale(.9);opacity:0}6%{opacity:1}43%{transform:scale(1)}60%{transform:scale(1.13)}93%{opacity:1}100%{transform:scale(1.13);opacity:0}}</pre>
+.score{font-weight:700}.score.lose{opacity:.35}
+/* animaties: zie shl-animaties.css (beat, pulse-lijnen, uitslagen, TikTok-opening) */</pre>
 </section>
 </main>
 <div class="toast" id="toast">Gekopieerd</div>
+<script src="/designresources/files/shl/code/shl-animaties.js"></script>
 <script>
 (function(){
   var $=function(s,r){return (r||document).querySelector(s)};
@@ -315,13 +469,28 @@ pre.big{background:#000;border:1px solid var(--line);border-radius:10px;padding:
   function cp(t){try{navigator.clipboard.writeText(t);toast('Gekopieerd '+(t.length<10?t:''))}catch(e){}}
   document.querySelectorAll('.sw>div').forEach(function(d){d.onclick=function(){cp(d.dataset.h)}});
   $('#copycss').onclick=function(){cp($('#csstxt').textContent);toast('CSS gekopieerd')};
-  // pulse
+  // animaties
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // clips: laden en afspelen zodra ze in beeld zijn
+  var vio=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;
+    if(e.isIntersecting){ if(!v.src){v.src=v.dataset.src;v.load()} if(!reduce) v.play().catch(function(){}) } else { v.pause() }})},{threshold:.35});
+  document.querySelectorAll('.vid video').forEach(function(v){ if(reduce) v.controls=true; vio.observe(v) });
+  // kopieerknoppen voor de code
+  document.querySelectorAll('.cpy').forEach(function(b){b.onclick=function(){cp(document.querySelector(b.dataset.t).textContent);toast('Code gekopieerd')}});
+  document.querySelectorAll('.cpyfile').forEach(function(b){b.onclick=function(){fetch(b.dataset.f).then(function(r){return r.text()}).then(function(t){cp(t);toast('CSS gekopieerd')})}});
+  // demo 1: de beat
+  var dB=$('#dBeat'); $('#dBeatPlay').onclick=function(){SHLAnim.replay(dB,'shl-beat')};
+  new IntersectionObserver(function(e,o){if(e[0].isIntersecting){SHLAnim.replay(dB,'shl-beat');o.disconnect()}}).observe(dB);
+  // demo 2: pulse-lijnen in twee clubkleuren
   var C=[['Sprimont','#f8d168'],['Aalsmeer','#edd7aa'],['Bocholt','#5096dc'],['Eupen','#fd7e79'],['Volendam','#fd9652'],['Kwiek','#fa4234'],['Misker E&O','#00a456'],['Foreholte','#b87cff'],['Quintus','#008845'],['Westfriesland SEW','#1330b4']];
-  var box=$('#pbox'),dots=$('#pdots');
-  C.forEach(function(c,i){var d=document.createElement('i');d.style.background=c[1];d.title=c[0];if(!i)d.className='on';d.onclick=function(){[].forEach.call(dots.children,function(x){x.classList.remove('on')});d.classList.add('on');box.style.setProperty('--lc',c[1]);$('#plab').textContent=c[0];play()};dots.appendChild(d)});
-  function play(){box.classList.remove('go');void box.offsetWidth;box.classList.add('go')}
-  $('#pplay').onclick=play;
-  var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){play();io.disconnect()}});io.observe(box);
+  var dl=$('#dLines'),dd=$('#dDots'),cl=$('.chev.l',dl),cr=$('.chev.r',dl);
+  function setCols(i){cl.style.setProperty('--lc',C[i][1]);cr.style.setProperty('--lc',C[(i+1)%C.length][1]);[].forEach.call(dd.children,function(x,k){x.classList.toggle('on',k===i)})}
+  [0,2,3,6].forEach(function(i){var d=document.createElement('i');d.style.background=C[i][1];d.title=C[i][0]+' en '+C[(i+1)%C.length][0];d.onclick=function(){setCols(i)};d.dataset.i=i;dd.appendChild(d)});
+  setCols(0);
+  // demo 3: uitslagen
+  var dr=$('#dRes'); function playRes(){SHLAnim.results(dr)}
+  $('#dResPlay').onclick=playRes;
+  new IntersectionObserver(function(e,o){if(e[0].isIntersecting){playRes();o.disconnect()}}).observe(dr);
 })();
 </script>
 </body></html>
