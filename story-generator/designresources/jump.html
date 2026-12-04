@@ -585,42 +585,57 @@ h4.rt-h{font:900 15px 'Niveau';letter-spacing:.08em;text-transform:uppercase;col
 #rttab table td.no,#rttab2 table td.no{color:#ff8c9a;font-weight:700}#rttab table td.ok,#rttab2 table td.ok{color:#64fdac}
 .tb code,.sub code{font:12px ui-monospace,Menlo,monospace;background:rgba(244,246,255,.1);padding:1px 5px;border-radius:4px;color:#f4f6ff}
 </style>
-<h3 class="gh" id="studio">Studio-modus voor iPad en iPhone Duo (voorstel)</h3>
-<p class="sub">Op een groot of uitgeklapt scherm is er ruimte voor meer dan een live-scherm met knoppen over het beeld. Dit voorstel verdeelt het scherm in drie banen en houdt het dichtgeklapte toestel gewoon bij het live-scherm van hierboven. Het idee in een zin: <b>links scoor je, rechts regel je</b>, en de camera-instellingen staan altijd open, helemaal rechts.</p>
-<p class="sub rt-note"><b>Wat is echt en wat is voorstel.</b> Alle losse onderdelen zijn de echte componenten uit het bouwpakket (camera-paneel, GO LIVE, knoppen, scoreboard, de PNG's uit de aanvullingen). De indeling, het punten-lint en het replay-venster staan niet in het ontwerp: dat is een voorstel om te bespreken. De iPhone Duo is een aanname: buiten zo groot als een iPhone 15, binnen ongeveer 4:3 (1000 x 750 pt), met een naad als hij half open staat. Niets is op een toestel getest.</p>
+<h3 class="gh" id="studio">Studio-modus voor iPad en tablet (voorstel)</h3>
+<p class="sub">Op een tablet is er ruimte voor meer dan een live-scherm met knoppen over het beeld. Dit voorstel verdeelt het scherm in drie banen en houdt een smal venster (telefoon, Split View) gewoon bij het live-scherm van hierboven. Het idee in een zin: <b>links scoor je, rechts regel je</b>, de camera-instellingen staan altijd open, helemaal rechts, en alles wat je zelden nodig hebt zit in een <b>eigen modal</b>.</p>
+<p class="sub rt-note"><b>Wat is echt en wat is voorstel.</b> Alle losse onderdelen zijn de echte componenten uit het bouwpakket (camera-paneel, GO LIVE, knoppen, scoreboard, de PNG's uit de aanvullingen). De indeling, het punten-lint en het replay-venster staan niet in het ontwerp: dat is een voorstel om te bespreken. De tabletmaten zijn voorbeelden (iPad 10,9", iPad mini, iPad Pro 13" en een Android-tablet van 16:10; die laatste is bij benadering). Niets is op een toestel getest.</p>
 
 <div class="rt-rules">
-<div><i>1</i><b>Links scoren, rechts regelen</b><span>Linkerduim: de scorebank onder het beeld, met + en - voor elk team vlak bij de linkerrand. Rechterduim: het dock rechts met de camera, de mic en GO LIVE. Je hoeft nooit met een hand over het scherm.</span></div>
-<div><i>2</i><b>Camera altijd open, rechts</b><span>Het camera-paneel (zoom, tegels) is geen paneel dat open en dicht gaat maar staat vast in het dock. GO LIVE, STOP en PAUZE blijven rechtsonder, dezelfde hoek als op de telefoon.</span></div>
+<div><i>1</i><b>Links scoren, rechts regelen</b><span>Linkerduim: de scorebank onder het beeld, met een + voor elk team vlak bij de linkerrand. Rechterduim: het dock rechts met de camera-instellingen en GO LIVE. Je hoeft nooit met een hand over het scherm.</span></div>
+<div><i>2</i><b>Camera altijd open, rechts</b><span>Het camera-paneel (zoom, tegels) is geen paneel dat open en dicht gaat maar staat vast in het dock. De CAMERA- en MIC-pill vervallen daardoor. GO LIVE, STOP en PAUZE blijven rechtsonder, dezelfde hoek als op de telefoon.</span></div>
 <div><i>3</i><b>Het beeld groeit mee</b><span>Het podium krijgt de breedte die overblijft naast het dock en blijft 16:9. Het scoreboard hangt eraan en schaalt mee, zoals bij Verhoudingen.</span></div>
 <div><i>4</i><b>Punten-lint</b><span>Onder het beeld staat elk punt als een stip, team A boven en team B onder de lijn. Het laatste punt heeft de echte WATCH REPLAY-balk. Tik op een eerdere stip om dat punt terug te kijken. (Idee: het lint zelf is nieuw.)</span></div>
-<div><i>5</i><b>De vouw is een scheiding</b><span>Dicht: het gewone live-scherm. Open: de studio. Half open (als een laptop): beeld en camera boven, score en GO LIVE onder. Er staat niets over de vouw heen.</span></div>
-<div><i>6</i><b>Spiegelen voor linkshandigen</b><span>Een schakelaar zet het dock links en de scorebank rechts. Alle regels blijven gelijk, alleen de zijde wisselt. Probeer het hieronder.</span></div>
+<div><i>5</i><b>Volgt het venster</b><span>Een iPad kan het venster verkleinen (Split View, Stage Manager). Is het venster minstens 900 pt breed, dan is het de studio, anders het gewone live-scherm. Kies op de venstermaat, niet op het type toestel.</span></div>
+<div><i>6</i><b>Eén modal, één taak</b><span>In rust staan er 20 knoppen, waarvan 3 om een modal te openen: CORRIGEREN, SCOREBOARD en KLOK. Elke modal doet één ding, heeft maximaal 7 knoppen, en sluit met KLAAR. Het dock blijft vrij, dus GO LIVE blijft altijd bereikbaar.</span></div>
+<div><i>7</i><b>Spiegelen voor linkshandigen</b><span>Een schakelaar zet het dock links en de scorebank rechts, en de modal klapt mee naar de andere kant. Probeer het hieronder.</span></div>
 </div>
 
 <div class="rt-sel" id="sdsel"></div>
+<div class="rt-sel" id="sdmodals" style="margin-top:8px"></div>
 <div class="rt-cap" style="margin-top:10px"><b id="sdtitle">Studio</b><span id="sdcap"></span></div>
 <div id="sdview"></div>
 <div class="rt-read" id="sdread"></div>
 
+<h4 class="rt-h">Welke knop zit waar</h4>
+<p class="sub">In rust staan alleen de knoppen die je tijdens een punt gebruikt. Al het andere zit achter een van de drie knoppen onder de teams, elk met een eigen modal. De modal ligt over het podium en laat het dock vrij.</p>
+<table class="tb"><tr><th>Waar</th><th>Wanneer nodig</th><th>Knoppen</th><th>Aantal</th></tr>
+<tr><td>In rust, altijd zichtbaar</td><td>Elk punt en elke uitzending</td><td>+ voor team A en B, drie modal-knoppen, camera-paneel, GO LIVE, STOP, PAUZE, instellingen, kijk mee, replay</td><td>20</td></tr>
+<tr><td>Modal Corrigeren</td><td>Een punt te veel of te weinig</td><td>- en + voor beide teams, sets aanpassen, punten aanpassen, KLAAR</td><td>7</td></tr>
+<tr><td>Modal Scoreboard</td><td>Begin van de wedstrijd, of een nieuwe set</td><td>Scoreboard aanpassen, score resetten, KLAAR</td><td>3</td></tr>
+<tr><td>Modal Klok</td><td>Alleen sporten met een klok</td><td>Start, pauzeer, min 1 minuut, plus 1 minuut, KLAAR</td><td>5</td></tr>
+<tr><td>Modal Instellingen</td><td>Voor de uitzending</td><td>Het echte instellingen-scherm uit het ontwerp</td><td>-</td></tr>
+</table>
+<p class="sub rt-note">Score resetten wist alles, dus dat hoort een bevestiging te vragen. Die staat nog niet in het ontwerp en is hier ook niet getekend.</p>
+
 <h4 class="rt-h">Welke indeling wanneer</h4>
 <p class="sub">De drempels zijn een voorstel. Kies op de grootte van het venster, niet op het type toestel: een iPad in Split View of Stage Manager heeft soms maar een smal venster.</p>
 <table class="tb"><tr><th>Toestand</th><th>Indeling</th><th>Podium</th><th>Scorebank</th><th>Dock</th></tr>
-<tr><td>Venster smaller dan 900 pt, of lager dan 500 pt (telefoon, Duo dicht, kleine Split View)</td><td>Gewoon live-scherm</td><td colspan="3">Zoals bij Verhoudingen: beeld met bediening in de hoeken</td></tr>
-<tr><td>Liggend, minstens 900 pt breed (iPad, Duo open)</td><td>Studio, naast elkaar</td><td>Links, rest van de breedte, 16:9</td><td>Links onder het beeld, met het punten-lint</td><td>Rechts, 350 pt breed: topbalk, camera-paneel, GO LIVE</td></tr>
-<tr><td>Staand, minstens 700 pt breed (iPad)</td><td>Studio, boven elkaar</td><td>Bovenaan, volle breedte</td><td>Links onder het beeld, met een replay-venster</td><td>Rechts onder het beeld, 280 pt breed</td></tr>
-<tr><td>Duo half open (naad horizontaal)</td><td>Studio, laptop</td><td>Bovenste helft, met het camera-paneel rechts</td><td>Onderste helft links</td><td>Onderste helft rechts: topbalk en GO LIVE</td></tr></table>
+<tr><td>Venster smaller dan 900 pt, of lager dan 500 pt (telefoon, Split View)</td><td>Gewoon live-scherm</td><td colspan="3">Zoals bij Verhoudingen: beeld met bediening in de hoeken</td></tr>
+<tr><td>Liggend, minstens 900 pt breed (iPad, Android-tablet)</td><td>Studio, naast elkaar</td><td>Links, rest van de breedte, 16:9</td><td>Links onder het beeld, met het punten-lint</td><td>Rechts, 350 pt breed: topbalk, camera-paneel, GO LIVE</td></tr>
+<tr><td>Staand, minstens 700 pt breed (iPad)</td><td>Studio, boven elkaar</td><td>Bovenaan, volle breedte</td><td>Links onder het beeld, met punten-lint en replay-venster</td><td>Rechts onder het beeld, 360 pt breed</td></tr>
+</table>
 
 <h4 class="rt-h">Wat blijft altijd gelijk</h4>
 <div class="rt-bad" style="--c:rgba(100,253,172,.4)">
 <div style="border-color:rgba(100,253,172,.45);background:rgba(100,253,172,.06)"><b style="color:#64fdac">GO LIVE rechtsonder</b>In elke indeling en elke stand van het toestel, dus je vinger weet waar hij zit.</div>
 <div style="border-color:rgba(100,253,172,.45);background:rgba(100,253,172,.06)"><b style="color:#64fdac">Camera altijd open</b>Nooit een tweede tik om bij zoom of de tegels te komen.</div>
 <div style="border-color:rgba(100,253,172,.45);background:rgba(100,253,172,.06)"><b style="color:#64fdac">Beeld 16:9, nooit bijgesneden</b>Wat de streamer ziet is wat de kijker ziet.</div>
-<div style="border-color:rgba(100,253,172,.45);background:rgba(100,253,172,.06)"><b style="color:#64fdac">Veilige zone en 44 pt</b>Dezelfde regels als bij Verhoudingen: marge, tapdoel en niets over de vouw.</div>
+<div style="border-color:rgba(100,253,172,.45);background:rgba(100,253,172,.06)"><b style="color:#64fdac">Veilige zone en 44 pt</b>Dezelfde regels als bij Verhoudingen: marge en tapdoel.</div>
 </div>
 <style>
 .sd-lab{position:absolute;z-index:6;font:900 10px Niveau;letter-spacing:.08em;text-transform:uppercase;background:#64fdac;color:#060228;padding:2px 8px;border-radius:99px;pointer-events:none;white-space:nowrap}
 .sd-r>.glass{width:66px;height:66px;justify-content:center;flex:none}
+.rt-sel .lbl{font:900 11px Niveau;letter-spacing:.14em;text-transform:uppercase;color:rgba(244,246,255,.6);align-self:center;margin-right:2px}
+.dund{pointer-events:none}
 .sd-frame{position:relative;border-radius:16px;overflow:hidden;background:#02010f;box-shadow:0 0 0 3px rgba(244,246,255,.35)}
 </style>
 <h3 class="gh">Schermstroom</h3>
@@ -1078,7 +1093,7 @@ $('#phlegend').innerHTML=Zp.map(z=>`<div><i>${z[0]}</i><span><b>${z[1]}</b>${z[6
 const R=[['1 Inloggen',70,776,76,'Hoofd 60 + tweede 50'],['2 Scan de QR',81,805,47,'Alleen tweede knop (Ga terug)'],['3 Club herkend',79,811,41,'Hoofd 60 + tweede 50'],['4 Check voor live',81,821,31,'Hoofd 60'],['5 Wedstrijd instellen',63,821,31,'Hoofd 60'],['6 Scoredashboard padel',70,805,47,'Twee tweede knoppen naast elkaar'],['7 Scoredashboard voetbal',70,805,47,'Twee tweede knoppen naast elkaar'],['8 Extra instellingen',72,805,47,'Hoofd 53 (KLAAR), afwijkend']];
 $('#phtab').innerHTML='<table class="tb"><tr><th>Scherm</th><th>Eerste inhoud</th><th>Laatste inhoud</th><th>Ruimte onderaan</th><th>Knoppen</th></tr>'+R.map(r=>`<tr><td>${r[0]}</td><td>${r[1]} pt</td><td>${r[2]} pt</td><td class="${r[3]!==47?'bad':''}">${r[3]} pt</td><td class="${r[4].includes('afwijkend')?'bad':''}">${r[4]}</td></tr>`).join('')+'</table>';
 $('#flow').innerHTML=['Inloggen','Scan de QR','Club herkend','Check voor live','Wedstrijd instellen','Scoredashboard','Extra instellingen'].map(s=>`<span class="c">${s}</span>`).join(IC('arrow_forward'))+IC('arrow_forward')+'<span class="c s">Live-scherm (liggend)</span>';
-$('#todo').innerHTML=['Inloggen mislukt (fout bij veld en melding)','Wachtwoord vergeten en Account aanmaken: schermen ontbreken','QR scannen: toestanden zoeken en mislukt (alleen "zoeken" is getekend)','Camera-toegang geweigerd','Club niet gevonden','Geen netwerk of netwerk valt weg tijdens live','Veld met toetsenbord open (focusstaat)','Uitgeschakelde knop','Telefoonschermen op tablet en vouwtelefoon (nu alleen 393 x 852 ontworpen; de regels staan bij Verhoudingen)','STOP: bevestiging ("Weet je het zeker?")','Kijkerbeeld bij pauze: zwart met logo of "Stream is tijdelijk stopgezet"','Kijkerbeeld bij replay: het woord REPLAY (vorm, plek en animatie)','Na een replay: wat er gebeurt bij einde, en "geen replay beschikbaar"','Check voor live met rood (nu alleen goed en let op)'].map(s=>`<div>${s}</div>`).join('');
+$('#todo').innerHTML=['Inloggen mislukt (fout bij veld en melding)','Wachtwoord vergeten en Account aanmaken: schermen ontbreken','QR scannen: toestanden zoeken en mislukt (alleen "zoeken" is getekend)','Camera-toegang geweigerd','Club niet gevonden','Geen netwerk of netwerk valt weg tijdens live','Veld met toetsenbord open (focusstaat)','Uitgeschakelde knop','Telefoonschermen op tablet (nu alleen 393 x 852 ontworpen; de regels staan bij Verhoudingen en Studio-modus)','STOP: bevestiging ("Weet je het zeker?")','Kijkerbeeld bij pauze: zwart met logo of "Stream is tijdelijk stopgezet"','Kijkerbeeld bij replay: het woord REPLAY (vorm, plek en animatie)','Na een replay: wat er gebeurt bij einde, en "geen replay beschikbaar"','Check voor live met rood (nu alleen goed en let op)'].map(s=>`<div>${s}</div>`).join('');
 })();
 /* css */
 const CSSTXT=$('#cssdata').textContent;
@@ -1376,152 +1391,203 @@ window.__rt={D,liveHTML,scrHTML,measureLive,measureScr,renderAll,st};
 })();
 </script>
 <script>
-/* studio-modus voor iPad en iPhone Duo */
+/* studio-modus voor iPad en tablet: rust-scherm + losse modals */
 (()=>{
 const M=window.__M||{};
 const A='/designresources/files/jump/aanvullingen/';
 const PHOTO='background:url(/designresources/files/jump/viewfinder/Viewfinder.png) center/cover';
-const IM=(n,w2)=>`<img src="${A}${n}.png" alt="" style="display:block;width:${w2/2}px;height:68px;flex:none">`;
+const IM=(n,w2,attr='')=>`<img src="${A}${n}.png" alt="" ${attr} style="display:block;width:${w2/2}px;height:68px;flex:none;cursor:pointer">`;
 
 /* ---------- onderdelen op ontwerpmaat ---------- */
 const TOP=`<div style="position:relative;width:340px;height:44px"><div style="position:absolute;left:0;top:0;width:390px;height:66px;display:flex;align-items:center;gap:17px;transform:scale(.55);transform-origin:0 0">${M['pill-batterij']}${M['net-wifi']}</div><div class="sd-r" style="position:absolute;right:0;top:0;width:145px;height:66px;display:flex;gap:13px;transform:scale(.667);transform-origin:100% 0">${M['knop-instellingen']}${M['knop-kijk-mee']}</div></div>`;
-const STACK=`<div style="display:flex;flex-direction:column;gap:14px;width:508px;height:300px"><div style="display:flex;gap:16px">${M['pill-camera']}${M['pill-mic']}</div>${M['go-live-idle']}<div style="display:flex;gap:16px">${M['knop-stop']}${M['knop-pause']}</div></div>`;
+/* in de studio staat het camera-paneel altijd open: de CAMERA- en MIC-pill zijn dus niet meer nodig */
+const STACK=`<div style="display:flex;flex-direction:column;gap:14px;width:508px;height:218px">${M['go-live-idle']}<div style="display:flex;gap:16px">${M['knop-stop']}${M['knop-pause']}</div></div>`;
 const TEAM=(n,serve)=>`<div class="glass t dark" style="width:200px;height:68px;font-size:30px;justify-content:center;gap:12px;flex:none">${serve?'<i style="width:14px;height:14px;border-radius:50%;background:#ffd84a;display:block"></i>':''}${n}</div>`;
-const DECK=m=>{const row=(y,n,s)=>`<div style="position:absolute;${m?'right':'left'}:0;top:${y}px;display:flex;gap:10px;align-items:center;${m?'flex-direction:row-reverse':''}">${IM('cirkel-plus',136)}${IM('cirkel-min',136)}<span style="width:4px"></span>${TEAM(n,s)}</div>`;
-const tool=(y,nm,w)=>`<div style="position:absolute;${m?'left:0':'left:400px'};top:${y}px">${IM(nm,w)}</div>`;
-return `<div style="position:relative;width:660px;height:248px">${row(0,'TEAM A',1)}${row(90,'TEAM B',0)}<div style="position:absolute;${m?'right':'left'}:0;top:180px">${IM('cirkel-edit',136)}</div>${tool(0,'knop-edit-sets',488)}${tool(90,'knop-points',488)}${tool(180,'knop-reset-score',488)}</div>`;};
+const OPEN=(label,key)=>`<div class="glass t" data-open="${key}" style="width:200px;height:68px;font-size:22px;justify-content:center;flex:none;cursor:pointer">${label}</div>`;
+
+/* rust: een + per team en drie knoppen die elk een losse modal openen */
+const DECK=(m,col)=>{
+  if(col){
+    const row=(y,n,s)=>`<div style="position:absolute;${m?'right':'left'}:0;top:${y}px;display:flex;gap:14px;align-items:center;${m?'flex-direction:row-reverse':''}">${IM('cirkel-plus',136)}${TEAM(n,s)}</div>`;
+    const op=(y,l,k)=>`<div style="position:absolute;${m?'right':'left'}:310px;top:${y}px">${OPEN(l,k)}</div>`;
+    return `<div style="position:relative;width:510px;height:248px">${row(0,'TEAM A',1)}${row(90,'TEAM B',0)}${op(0,'CORRIGEREN','corr')}${op(90,'SCOREBOARD','sb')}${op(180,'KLOK','klok')}</div>`;
+  }
+  const row=(y,n,s)=>`<div style="position:absolute;${m?'right':'left'}:0;top:${y}px;display:flex;gap:14px;align-items:center;${m?'flex-direction:row-reverse':''}">${IM('cirkel-plus',136)}${TEAM(n,s)}</div>`;
+  return `<div style="position:relative;width:660px;height:248px">${row(0,'TEAM A',1)}${row(90,'TEAM B',0)}<div style="position:absolute;${m?'right':'left'}:0;top:180px;display:flex;gap:14px;${m?'flex-direction:row-reverse':''}">${OPEN('CORRIGEREN','corr')}${OPEN('SCOREBOARD','sb')}${OPEN('KLOK','klok')}</div></div>`;
+};
+
 function beeld(w){const h=w*9/16;return `<div style="width:${w}px;height:${h}px;border-radius:14px;overflow:hidden;position:relative;${PHOTO};box-shadow:0 0 0 2px rgba(244,246,255,.35)"><div style="position:absolute;left:0;top:0;width:1920px;height:1080px;transform:scale(${w/1920});transform-origin:0 0"><div style="position:absolute;left:90px;top:65px">${M['scoreboard-padel']}</div></div></div>`;}
 function ribbon(w){
   const dot=(p,last)=>`<span style="position:relative;display:block;width:22px;height:40px;flex:none"><i style="position:absolute;left:4px;${p==='A'?'top:6px':'bottom:6px'};width:14px;height:14px;border-radius:50%;background:${p==='A'?'#64fdac':'#7f95ff'};display:block;${last?'box-shadow:0 0 0 3px rgba(244,246,255,.85)':''}"></i></span>`;
-  const chipW=Math.round(1346/168*40);
-  const n=Math.max(4,Math.floor((w-28-86-chipW-24)/22));
+  const nar=w<520,ch=nar?30:40,lab=nar?0:86;
+  const chipW=Math.round(1346/168*ch);
+  const n=Math.max(3,Math.floor((w-28-lab-chipW-24)/22));
   const seq='ABAABBABAAABBAABABBA'.slice(-n).split('');
-  return `<div class="glass dark" style="width:${w}px;height:56px;padding:0 14px;gap:12px;box-sizing:border-box"><span class="t" style="font-size:15px;letter-spacing:.1em;opacity:.85;width:74px;flex:none">SET 2</span><div style="display:flex;align-items:center;position:relative"><i style="position:absolute;left:0;right:0;top:50%;height:2px;background:rgba(244,246,255,.22);display:block"></i>${seq.map((p,i)=>dot(p,i===seq.length-1)).join('')}</div><img src="${A}status-punt-watch-replay-team-a.png" alt="" style="height:40px;margin-left:auto;flex:none"></div>`;
+  return `<div class="glass dark" style="width:${w}px;height:56px;padding:0 14px;gap:12px;box-sizing:border-box">${nar?'':'<span class="t" style="font-size:15px;letter-spacing:.1em;opacity:.85;width:74px;flex:none">SET 2</span>'}<div style="display:flex;align-items:center;position:relative"><i style="position:absolute;left:0;right:0;top:50%;height:2px;background:rgba(244,246,255,.22);display:block"></i>${seq.map((p,i)=>dot(p,i===seq.length-1)).join('')}</div><img src="${A}status-punt-watch-replay-team-a.png" alt="" style="height:${ch}px;margin-left:auto;flex:none"></div>`;
 }
 function replay(w){const h=w*9/16;return `<div style="position:relative;width:${w}px;height:${h}px;border-radius:24px;overflow:hidden;${PHOTO};box-shadow:0 0 0 2.5px rgba(244,246,255,.4)"><div style="position:absolute;inset:0;background:rgba(6,2,40,.4)"></div><i style="position:absolute;left:50%;top:50%;margin:-30px 0 0 -18px;border-left:52px solid #f4f6ff;border-top:30px solid transparent;border-bottom:30px solid transparent;display:block"></i><div style="position:absolute;left:18px;bottom:14px;font:900 20px Niveau;letter-spacing:.1em">REPLAY</div></div>`;}
 
-/* ---------- indelingen ---------- */
+/* ---------- de losse modals ---------- */
+const CARD=(title,sub,body)=>`<div class="glass dark" style="display:flex;flex-direction:column;align-items:flex-start;gap:14px;width:560px;box-sizing:border-box;padding:26px 28px;border-radius:44px"><div><div class="t" style="font-size:26px;letter-spacing:.12em">${title}</div><div style="font:400 18px/1.35 system-ui,sans-serif;color:rgba(244,246,255,.7);text-transform:none;letter-spacing:0;margin-top:4px">${sub}</div></div>${body}${IM('knop-done',1016,'data-close="1"')}</div>`;
+const SCORER=(n,s)=>`<div style="display:flex;gap:10px;align-items:center">${IM('cirkel-min',136)}${IM('cirkel-plus',136)}${TEAM(n,s)}</div>`;
+const MODALS={
+  corr:{n:'Corrigeren',btns:7,html:CARD('SCORE CORRIGEREN','Een punt te veel of te weinig? Pas het hier aan.',`${SCORER('TEAM A',1)}${SCORER('TEAM B',0)}<div style="display:flex;gap:14px">${IM('knop-edit-sets',488)}${IM('knop-points',488)}</div>`)},
+  sb:{n:'Scoreboard',btns:3,html:CARD('SCOREBOARD','Teamnamen en de stand terugzetten. Reset vraagt om bevestiging.',`<div style="display:flex;gap:14px;align-items:center">${IM('knop-edit-scoreboard',1016)}</div><div style="display:flex;gap:14px;align-items:center">${IM('knop-reset-score',488)}<span style="font:400 18px/1.3 system-ui,sans-serif;color:#ff8c9a;text-transform:none;letter-spacing:0;width:230px">Zet alles terug naar 0 - 0</span></div>`)},
+  klok:{n:'Klok',btns:4,html:CARD('KLOK','Alleen voor sporten met een klok, zoals voetbal.',`<div style="display:flex;gap:14px">${IM('knop-start-klok',488)}${IM('knop-pauzeer-klok',488)}</div><div style="display:flex;gap:14px">${IM('knop-min-1-minuut',400)}${IM('knop-plus-1-minuut',400)}</div>`)},
+  inst:{n:'Instellingen',btns:null,html:M['instellingen-scherm']}
+};
+
+/* ---------- toestellen ---------- */
 const SD=[
  {k:'ipadL',n:'iPad liggend',W:1180,H:820,T:24,B:20,L:0,R:0,mm:248.6,mode:'split'},
+ {k:'mini',n:'iPad mini liggend',W:1133,H:744,T:24,B:20,L:0,R:0,mm:195.4,mode:'split'},
+ {k:'pro',n:'iPad Pro 13" liggend',W:1376,H:1032,T:24,B:20,L:0,R:0,mm:281.6,mode:'split'},
+ {k:'and',n:'Android-tablet liggend',W:1280,H:800,T:24,B:24,L:0,R:0,mm:258,mode:'split',ca:1},
  {k:'ipadP',n:'iPad staand',W:820,H:1180,T:24,B:20,L:0,R:0,mm:178.5,mode:'stack'},
- {k:'duoC',n:'iPhone Duo dicht',W:852,H:393,T:0,B:21,L:59,R:59,mm:147.6,mode:'closed'},
- {k:'duoO',n:'iPhone Duo open',W:1040,H:780,T:24,B:20,L:0,R:0,mm:164,mode:'split'},
- {k:'duoH',n:'iPhone Duo half open',W:1040,H:780,T:24,B:20,L:0,R:0,mm:164,mode:'laptop'}
+ {k:'split',n:'iPad Split View (smal venster)',W:694,H:820,T:24,B:20,L:0,R:0,mm:146.2,mode:'classic',ca:1}
 ];
 const blk=(label,html,w0,h0,x,y,s,extra={})=>({label,x,y,w:w0*s,h:h0*s,s,...extra,html:`<div style="width:${w0}px;height:${h0}px;transform:scale(${s});transform-origin:0 0">${html}</div>`});
 
 function layout(d,m){
   const ML=Math.max(24,d.L+12),MR=Math.max(24,d.R+12),MT=Math.max(24,d.T+12),MB=Math.max(20,d.B+12);
-  const W=d.W,H=d.H,B=[];let info={};
-  const TOPH=44;
+  const W=d.W,H=d.H,B=[];let region;
+  const TOPH=44,SH=218;
   if(d.mode==='split'){
     const dockW=350,dx=W-MR-dockW,stageW=dx-20-ML,bh=stageW*9/16;
-    B.push(blk('Podium: beeld 16:9',beeld(stageW),stageW,bh,ML,MT,1));
-    B.push(blk('Punten-lint',ribbon(stageW),stageW,56,ML,MT+bh+14,1));
+    B.push(blk('Podium: beeld 16:9',beeld(stageW),stageW,bh,ML,MT,1,{under:1}));
+    B.push(blk('Punten-lint',ribbon(stageW),stageW,56,ML,MT+bh+14,1,{under:1}));
     const dy=MT+bh+14+56+14,dh=H-MB-dy,ds=Math.min(1,stageW/660,dh/248);
-    B.push(blk('Scorebank (linkerduim)',DECK(m),660,248,ML,dy,ds,{deck:1}));
+    B.push(blk('Scorebank (linkerduim)',DECK(m),660,248,ML,H-MB-248*ds,ds,{deck:1,under:1}));
     const sP=dockW/508;
     B.push(blk('Topbalk',TOP,340,TOPH,dx+10,MT,1,{top:1,icon:.667}));
     B.push(blk('Camera-instellingen (altijd open)',M['paneel-camera-instellingen'],508,614,dx,MT+TOPH+12,sP,{cam:1}));
-    B.push(blk('Bediening (rechterduim)',STACK,508,300,dx,H-MB-300*sP,sP,{stack:1}));
+    B.push(blk('Bediening (rechterduim)',STACK,508,SH,dx,H-MB-SH*sP,sP,{stack:1}));
+    region={x:ML,y:MT,w:stageW,h:H-MT-MB};
   }else if(d.mode==='stack'){
-    const dockW=280,dx=W-MR-dockW,sw=W-ML-MR,bh=sw*9/16;
+    const dockW=360,dx=W-MR-dockW,sw=W-ML-MR,bh=sw*9/16,lw=dx-20-ML,sP=dockW/508;
     B.push(blk('Topbalk',TOP,340,TOPH,W-MR-340,MT,1,{top:1,icon:.667}));
     const by=MT+TOPH+12;
-    B.push(blk('Podium: beeld 16:9',beeld(sw),sw,bh,ML,by,1));
-    B.push(blk('Punten-lint',ribbon(sw),sw,56,ML,by+bh+14,1));
-    const ly=by+bh+14+56+14,lw=dx-20-ML,ds=Math.min(1,lw/660),sP=dockW/508;
-    B.push(blk('Scorebank (linkerduim)',DECK(m),660,248,ML,H-MB-248*ds,ds,{deck:1}));
-    B.push(blk('Replay-venster',replay(lw),lw,lw*9/16,ML,ly,1));
+    B.push(blk('Podium: beeld 16:9',beeld(sw),sw,bh,ML,by,1,{under:1}));
+    const ry=by+bh+14;
+    B.push(blk('Punten-lint',ribbon(lw),lw,56,ML,ry,1,{under:1}));
+    const ly=ry+56+14,ds=Math.min(1,lw/510);
+    B.push(blk('Scorebank (linkerduim)',DECK(m,1),510,248,ML,H-MB-248*ds,ds,{deck:1,under:1}));
+    B.push(blk('Replay-venster',replay(lw),lw,lw*9/16,ML,ly,1,{under:1}));
     const bs=lw/508,by2=ly+lw*9/16+14;
-    B.push(blk('Terug naar live',M['knop-back-to-live'],508,68,ML,by2,bs));
-    B.push(blk('Camera-instellingen (altijd open)',M['paneel-camera-instellingen'],508,614,dx,ly,sP,{cam:1}));
-    B.push(blk('Bediening (rechterduim)',STACK,508,300,dx,H-MB-300*sP,sP,{stack:1}));
-  }else if(d.mode==='laptop'){
-    const hy=H/2,hb=14,top0=MT,top1=hy-hb/2-12,bot0=hy+hb/2+12,bot1=H-MB,dockW=350,dx=W-MR-dockW;
-    info={hinge:[hy-hb/2,hy+hb/2]};
-    const th=top1-top0,sc=Math.min(.689,th/614),pw=508*sc,px=W-MR-pw;
-    B.push(blk('Camera-instellingen (altijd open)',M['paneel-camera-instellingen'],508,614,px,top0,sc,{cam:1}));
-    const aw=px-20-ML,bw=Math.min(aw,th*16/9);
-    B.push(blk('Podium: beeld 16:9',beeld(bw),bw,bw*9/16,ML+(aw-bw)/2,top0,1));
-    const sP=dockW/508;
-    B.push(blk('Topbalk',TOP,340,TOPH,dx+10,bot0,1,{top:1,icon:.667}));
-    const lw=dx-20-ML;
-    B.push(blk('Punten-lint',ribbon(lw),lw,56,ML,bot0,1));
-    const dy=bot0+56+14,ds=Math.min(1,lw/660,(bot1-dy)/248);
-    B.push(blk('Scorebank (linkerduim)',DECK(m),660,248,ML,dy,ds,{deck:1}));
-    B.push(blk('Bediening (rechterduim)',STACK,508,300,dx,bot1-300*sP,sP,{stack:1}));
+    B.push(blk('Terug naar live',M['knop-back-to-live'],508,68,ML,by2,bs,{under:1}));
+    B.push(blk('Camera-instellingen (altijd open)',M['paneel-camera-instellingen'],508,614,dx,ry,sP,{cam:1}));
+    B.push(blk('Bediening (rechterduim)',STACK,508,SH,dx,H-MB-SH*sP,sP,{stack:1}));
+    region={x:ML,y:ly,w:lw,h:H-MB-ly};
   }
-  return {B,info,ML,MR,MT,MB};
+  return {B,region,ML,MR,MT,MB,W,H};
 }
-function flip(L,W){return L.B.map(b=>({...b,x:W-b.x-b.w}));}
+const flipX=(x,w,W)=>W-x-w;
 
-let st={i:0,mirror:false,names:false};
+let st={i:0,mirror:false,names:false,modal:null};
 const sd=i=>SD[i];
 const f1=(n,d=1)=>(+n).toFixed(d).replace('.',',');
 const inter=(a,b)=>Math.min(a.right,b.right)-Math.max(a.left,b.left)>1&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1;
+let dd=1;
+
+function modalBlock(d,L){
+  const k=st.modal;if(!k)return null;
+  const m=MODALS[k];let rg={...L.region};
+  if(k==='inst'){
+    rg={x:L.ML,y:L.MT,w:L.W-L.ML-L.MR,h:L.H-L.MT-L.MB-68-14};
+    const s=Math.min(rg.w/1600,rg.h/920);
+    const w=1600*s,h=920*s,x=rg.x+(rg.w-w)/2,y=rg.y;
+    return {scrim:{x:0,y:0,w:L.W,h:L.H},card:{label:'Modal: Instellingen',x,y,w,h,s:1,html:`<div style="width:1600px;height:920px;transform:scale(${s});transform-origin:0 0">${m.html}</div>`}};
+  }
+  const NW=560,NH=k==='corr'?420:k==='sb'?348:352;
+  const s=Math.min(1,rg.w/NW,rg.h/NH);
+  const w=NW*s,h=NH*s;
+  let x=rg.x,y=rg.y+rg.h-h;
+  if(st.mirror){x=flipX(rg.x,rg.w,L.W)+rg.w-w;}
+  return {scrim:{x:st.mirror?flipX(rg.x,rg.w,L.W):rg.x,y:rg.y,w:rg.w,h:rg.h,r:14},card:{label:'Modal: '+m.n,x,y,w,h,s,html:`<div style="width:${NW}px;height:${NH}px;transform:scale(${s});transform-origin:0 0;display:flex;align-items:flex-end">${m.html}</div>`}};
+}
 
 function html(d){
-  const L=layout(d,st.mirror);let B=L.B;if(st.mirror)B=flip(L,d.W);
-  let h=B.map(b=>`<div class="dchk" data-n="${b.label}" style="position:absolute;left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px">${b.html}</div>`).join('');
-  if(L.info.hinge){const [a,b2]=L.info.hinge;h+=`<div style="position:absolute;left:0;top:${a}px;width:100%;height:${b2-a}px;background:linear-gradient(180deg,#000,#1a1a22 50%,#000);box-shadow:0 0 18px 4px rgba(0,0,0,.9);pointer-events:none;z-index:4"></div><div class="sd-lab" style="left:50%;top:${a+(b2-a)/2}px;transform:translate(-50%,-50%);background:#444;color:#ddd;font-size:${Math.max(9,10/dd)}px;padding:0 8px">vouw</div>`;}
-  if(st.names)h+=B.map(b=>`<div class="sd-lab" style="left:${b.x+6}px;top:${b.y+6}px;font-size:${Math.max(9,12/dd)}px">${b.label}</div>`).join('');
-  if(d.T)h+=`<div style="position:absolute;left:0;top:0;width:100%;height:${d.T}px;background:rgba(100,253,172,.12);pointer-events:none"></div>`;
-  if(d.B)h+=`<div style="position:absolute;left:0;bottom:0;width:100%;height:${d.B}px;background:rgba(100,253,172,.12);pointer-events:none"></div>`;
-  return {h,B,L};
+  const L=layout(d,st.mirror);let B=L.B.map(b=>({...b}));
+  if(st.mirror)B.forEach(b=>{b.x=flipX(b.x,b.w,d.W);});
+  const md=modalBlock(d,L);
+  let h=B.map(b=>`<div class="${md&&b.under?'dund':'dchk'}" data-n="${b.label}" style="position:absolute;left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px">${b.html}</div>`).join('');
+  if(md){
+    const sc=md.scrim;
+    h+=`<div data-close="1" style="position:absolute;left:${sc.x}px;top:${sc.y}px;width:${sc.w}px;height:${sc.h}px;background:rgba(2,1,15,.66);${sc.r?'border-radius:'+sc.r+'px;':''}z-index:7;cursor:pointer"></div>`;
+    h+=`<div class="dchk" data-n="${md.card.label}" style="position:absolute;z-index:8;left:${md.card.x}px;top:${md.card.y}px;width:${md.card.w}px;height:${md.card.h}px">${md.card.html}</div>`;
+  }
+  if(st.names)h+=B.filter(b=>!(md&&b.under)).map(b=>`<div class="sd-lab" style="left:${b.x+6}px;top:${b.y+6}px;font-size:${Math.max(9,12/dd)}px">${b.label}</div>`).join('');
+  if(d.T)h+=`<div style="position:absolute;left:0;top:0;width:100%;height:${d.T}px;background:rgba(100,253,172,.12);pointer-events:none;z-index:9"></div>`;
+  if(d.B)h+=`<div style="position:absolute;left:0;bottom:0;width:100%;height:${d.B}px;background:rgba(100,253,172,.12);pointer-events:none;z-index:9"></div>`;
+  return {h,B,L,md};
 }
-let dd=1;
-function measure(root,d,B,L,dscale){
-  const fr=root.querySelector('.sd-in'),fr0=fr.getBoundingClientRect();
+function measure(root,d,B,L,dscale,md){
+  const fr0=root.querySelector('.sd-in').getBoundingClientRect();
   const sf={l:fr0.left+d.L*dscale,r:fr0.right-d.R*dscale,t:fr0.top+d.T*dscale,b:fr0.bottom-d.B*dscale};
   const it=[...root.querySelectorAll('.dchk')].map(e=>({n:e.dataset.n,r:e.getBoundingClientRect()}));
   const out=it.filter(i=>i.r.left<sf.l-1||i.r.right>sf.r+1||i.r.top<sf.t-1||i.r.bottom>sf.b+1).map(i=>i.n);
-  const over=[];for(let a=0;a<it.length;a++)for(let b=a+1;b<it.length;b++)if(inter(it[a].r,it[b].r))over.push(it[a].n+' + '+it[b].n);
-  let hinge=null;if(L.info.hinge){const y0=fr0.top+L.info.hinge[0]*dscale,y1=fr0.top+L.info.hinge[1]*dscale;hinge=it.filter(i=>i.r.bottom>y0+1&&i.r.top<y1-1).map(i=>i.n);}
+  const over=[];for(let a=0;a<it.length;a++)for(let b=a+1;b<it.length;b++){
+    if(st.modal==='inst'&&(it[a].n.startsWith('Modal')||it[b].n.startsWith('Modal'))&&!(it[a].n.startsWith('Modal')&&it[b].n.startsWith('Modal')))continue;
+    if(inter(it[a].r,it[b].r))over.push(it[a].n+' + '+it[b].n);}
   const get=k=>B.find(b=>b[k]);
   const stack=get('stack'),cam=get('cam'),deck=get('deck'),top=get('top');
   const minBtn=Math.min(66*top.icon,66*stack.s,68*stack.s,68*deck.s,64*cam.s);
-  const goc={x:stack.x+254*stack.s,y:stack.y+(68+14+68)*stack.s};
+  const goc={x:stack.x+(st.mirror?(508-254):254)*stack.s*(st.mirror?1:1),y:stack.y+(136/2)*stack.s};
   const thumbR=55*(d.W/d.mm);
   const corner=st.mirror?{x:0,y:d.H}:{x:d.W,y:d.H};
-  const goOK=Math.hypot(goc.x-corner.x,goc.y-corner.y)<=thumbR;
+  const goX=st.mirror?stack.x+254*stack.s:stack.x+254*stack.s;
+  const goOK=Math.hypot(goX-corner.x,goc.y-corner.y)<=thumbR;
   const oc=st.mirror?{x:d.W,y:d.H}:{x:0,y:d.H};
-  const px=st.mirror?(660-34):34;
-  const plus=[34,124].map(o=>({x:deck.x+px*deck.s,y:deck.y+o*deck.s}));
+  const plus=[34,124].map(o=>({x:deck.x+(st.mirror?deck.w-34*deck.s:34*deck.s),y:deck.y+o*deck.s}));
   const plusOK=plus.every(p=>Math.hypot(p.x-oc.x,p.y-oc.y)<=thumbR);
-  return {out,over,hinge,minBtn,goOK,plusOK,go:[508*stack.s,136*stack.s],camS:cam.s,deckS:deck.s,camW:508*cam.s};
+  /* modal: blijft het dock vrij? */
+  let dockFree=null,modalTap=null;
+  if(md&&st.modal!=='inst'){
+    const mr=it.find(i=>i.n.startsWith('Modal'));
+    const dock=it.filter(i=>/Camera|Bediening|Topbalk/.test(i.n));
+    dockFree=!dock.some(i=>inter(i.r,mr.r));
+    modalTap=68*md.card.s;
+  }
+  return {out,over,minBtn,goOK,plusOK,go:[508*stack.s,136*stack.s],camS:cam.s,deckS:deck.s,camW:508*cam.s,dockFree,modalTap};
 }
 function render(){
   const d=sd(st.i),host=document.getElementById('sdview'),rd=document.getElementById('sdread');
   document.getElementById('sdtitle').textContent=d.n+(st.mirror?' (gespiegeld)':'');
-  document.getElementById('sdcap').textContent=`${d.W} x ${d.H} pt`+(d.k.startsWith('duo')?' (aanname)':'');
+  document.getElementById('sdcap').textContent=`${d.W} x ${d.H} pt`+(d.ca?' (ca.)':'')+(st.modal&&d.mode!=='classic'?', modal: '+MODALS[st.modal].n:'');
   const maxW=Math.max(420,Math.min(host.parentNode.clientWidth,1000)),maxH=d.H>d.W?560:430;
   dd=Math.min(maxW/d.W,maxH/d.H);
-  if(d.mode==='closed'){
+  const box=(l,v,ok)=>`<div class="${ok===true?'ok':ok===false?'no':''}"><small>${l}</small><b>${v}</b></div>`;
+  document.getElementById('sdmodals').style.display=d.mode==='classic'?'none':'';
+  if(d.mode==='classic'){
     const rt=window.__rt;if(!rt){host.textContent='';return;}
     const dev={n:d.n,W:d.W,H:d.H,L:d.L,R:d.R,T:d.T,B:d.B,mm:d.mm};
     host.innerHTML=`<div class="sd-frame" style="width:${d.W*dd}px;height:${d.H*dd}px"><div class="sd-in" style="width:${d.W}px;height:${d.H}px;transform:scale(${dd});transform-origin:0 0;position:relative">${rt.liveHTML(dev,'regels')}</div></div>`;
     const m=rt.measureLive(host,dev,dd);
-    const box=(l,v,ok)=>`<div class="${ok===true?'ok':ok===false?'no':''}"><small>${l}</small><b>${v}</b></div>`;
-    rd.innerHTML=[box('Indeling','Gewoon live-scherm (smaller dan 900 pt)'),box('Camera-instellingen','in het dock zodra het toestel opengaat'),
+    rd.innerHTML=[box('Indeling','Gewoon live-scherm (venster smaller dan 900 pt)'),box('Camera-instellingen','in het dock zodra het venster groter wordt'),
       box('Binnen de veilige zone',m.out.length?m.out.join(', '):'ja',m.out.length===0),box('Elementen over elkaar',m.over.length?m.over.join('; '):'geen',m.over.length===0),box('Kleinste tapdoel',f1(m.tapMin,0)+' pt',m.tapMin>=43.5)].join('');
     return;
   }
   const r=html(d);
   host.innerHTML=`<div class="sd-frame" style="width:${d.W*dd}px;height:${d.H*dd}px"><div class="sd-in" style="width:${d.W}px;height:${d.H}px;transform:scale(${dd});transform-origin:0 0;position:relative;background:#070f33">${r.h}</div></div>`;
-  const m=measure(host,d,r.B,r.L,dd);
-  const box=(l,v,ok)=>`<div class="${ok===true?'ok':ok===false?'no':''}"><small>${l}</small><b>${v}</b></div>`;
+  host.querySelectorAll('[data-open]').forEach(e=>e.onclick=()=>{st.modal=e.dataset.open;sel();render();});
+  const gear=host.querySelector('[data-n="Topbalk"] .sett');if(gear){gear.style.cursor='pointer';gear.onclick=()=>{st.modal='inst';sel();render();};}
+  host.querySelectorAll('[data-close]').forEach(e=>e.onclick=()=>{st.modal=null;sel();render();});
+  const ic=host.querySelector('[data-n="Modal: Instellingen"]');
+  if(ic)ic.addEventListener('click',ev=>{const t=ev.target.closest('.glass,button,div');if(t&&/^\s*close\s*$/i.test(t.textContent)){st.modal=null;sel();render();}});
+  const m=measure(host,d,r.B,r.L,dd,r.md);
   const side=st.mirror?'links':'rechts';
   rd.innerHTML=[
+    box('Knoppen in rust','20 (camera-paneel 9, bediening 3, topbalk 2, scoren 5, replay 1)'),
+    st.modal&&MODALS[st.modal].btns?box('Knoppen in deze modal',MODALS[st.modal].btns+' (één taak)',MODALS[st.modal].btns<=7):'',
+    st.modal&&m.dockFree!==null?box('Modal laat het dock vrij',m.dockFree?'ja: GO LIVE blijft bereikbaar':'nee',m.dockFree):'',
     box('Camera-instellingen','altijd open, '+side+', '+f1(m.camW,0)+' pt breed',true),
     box('Binnen de veilige zone',m.out.length?m.out.join(', '):'ja',m.out.length===0),
     box('Elementen over elkaar',m.over.length?m.over.join('; '):'geen',m.over.length===0),
-    m.hinge?box('Iets over de vouw',m.hinge.length?m.hinge.join(', '):'nee, niets',m.hinge.length===0):'',
     box('GO LIVE',`${f1(m.go[0],0)} x ${f1(m.go[1],0)} pt`,m.go[1]>=44),
-    box('Kleinste knop (zichtbaar)',f1(m.minBtn,0)+' pt'+(m.minBtn>=43.5?'':' (hit-ruimte tot 44 pt nodig)'),m.minBtn>=43.5),
+    box('Kleinste knop in rust (zichtbaar)',f1(m.minBtn,0)+' pt'+(m.minBtn>=43.5?'':' (hit-ruimte tot 44 pt nodig)'),m.minBtn>=43.5),
+    m.modalTap?box('Knoppen in de modal',f1(m.modalTap,0)+' pt hoog',m.modalTap>=43.5):'',
     box('GO LIVE binnen duimbereik (55 mm, aanname)',m.goOK?'ja':'nee',m.goOK),
-    box('+ van beide teams binnen duimbereik',m.plusOK?'ja':'nee',m.plusOK),
-    box('Schaal camera-paneel / scorebank',f1(m.camS,2)+' / '+f1(m.deckS,2))
+    box('+ van beide teams binnen duimbereik',m.plusOK?'ja':'nee',m.plusOK)
   ].join('');
 }
 function sel(){
@@ -1530,11 +1596,14 @@ function sel(){
   e.querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>{st.i=+b.dataset.i;sel();render();});
   document.getElementById('sdmir').onchange=ev=>{st.mirror=ev.target.checked;render();};
   document.getElementById('sdnam').onchange=ev=>{st.names=ev.target.checked;render();};
+  const mo=document.getElementById('sdmodals');
+  mo.innerHTML='<span class="lbl">Modal</span>'+[[null,'Geen (rust)'],['corr','Corrigeren'],['sb','Scoreboard'],['klok','Klok'],['inst','Instellingen']].map(([k,l])=>`<button data-m="${k||''}" class="${(st.modal||'')===(k||'')?'on':''}">${l}</button>`).join('')+'<span class="lbl" style="margin-left:6px;text-transform:none;letter-spacing:0">of tik op een knop in het voorbeeld</span>';
+  mo.querySelectorAll('button').forEach(b=>b.onclick=()=>{st.modal=b.dataset.m||null;sel();render();});
 }
 const go=()=>{sel();render();};
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(go,60));
 let rz;new ResizeObserver(()=>{clearTimeout(rz);rz=setTimeout(render,150)}).observe(document.getElementById('sdview').parentNode);
-window.__sd={SD,layout,st,render,measure};
+window.__sd={SD,layout,st,render,measure,MODALS};
 })();
 </script>
 </body></html>
