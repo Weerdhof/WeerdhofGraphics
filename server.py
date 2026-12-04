@@ -2034,7 +2034,7 @@ def spa_rewrite(raw_path):
         if not rest:
             return "/designresources/index.html"
         if len(rest) == 1 and "." not in rest[0]:
-            return "/designresources/" + rest[0] + ".html"
+            return "/designresources/" + ("jump" if rest[0] == "jump-go-live" else rest[0]) + ".html"   # /designresources/jump-go-live (and /jump) is jump.html
         return "/designresources/" + "/".join(rest)               # relative files of those pages (files/byt/logos/...)
     if segs and segs[0] == "narrowcasting" and len(segs) <= 2 and (len(segs) == 1 or segs[1] == "beheer"):
         return ("/narrowcasting.html" if len(segs) == 1 else "/narrowcasting-beheer.html") + (("?" + u.query) if u.query else "")
