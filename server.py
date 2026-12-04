@@ -2029,6 +2029,13 @@ def spa_rewrite(raw_path):
         return "/login.html" + (("?" + u.query) if u.query else "")
     if segs == ["gebruikers"]:
         return "/users.html"
+    if segs and segs[0] == "designresources":                      # admin-only design resources: /designresources, /designresources/jump, /designresources/bytomorrow
+        rest = segs[1:]
+        if not rest:
+            return "/designresources/index.html"
+        if len(rest) == 1 and "." not in rest[0]:
+            return "/designresources/" + rest[0] + ".html"
+        return "/designresources/" + "/".join(rest)               # relative files of those pages (files/byt/logos/...)
     if segs and segs[0] == "narrowcasting" and len(segs) <= 2 and (len(segs) == 1 or segs[1] == "beheer"):
         return ("/narrowcasting.html" if len(segs) == 1 else "/narrowcasting-beheer.html") + (("?" + u.query) if u.query else "")
     if not segs or segs[0] not in SPA_ROOTS:

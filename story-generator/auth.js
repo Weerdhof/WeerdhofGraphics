@@ -74,7 +74,7 @@
     var bar = document.querySelector('.bt-bar.sb'); if (!bar || document.getElementById('btUser')) return;
     var u = state.user, box = document.createElement('div');
     box.id = 'btUser'; box.className = 'bt-user';
-    box.innerHTML = '<div class="bt-user-who"><b></b><small></small></div><div class="bt-user-acts">' + (u.role === 'admin' ? '<a href="/gebruikers">Gebruikers</a>' : '') + '<button type="button" data-a="pw">Wachtwoord</button><button type="button" data-a="out">Uitloggen</button></div>';
+    box.innerHTML = '<div class="bt-user-who"><b></b><small></small></div><div class="bt-user-acts">' + (u.role === 'admin' ? '<a href="/designresources">Design resources</a><a href="/gebruikers">Gebruikers</a>' : '') + '<button type="button" data-a="pw">Wachtwoord</button><button type="button" data-a="out">Uitloggen</button></div>';
     box.querySelector('b').textContent = u.name; box.querySelector('small').textContent = u.role === 'admin' ? 'Admin · ' + u.email : u.email;
     (bar.querySelector('.bt-bar-in') || bar).appendChild(box);          // inside the sidebar column, at the bottom
     box.querySelector('[data-a="out"]').addEventListener('click', function () { fetch('/api/auth/logout', { method: 'POST' }).then(function () { location.href = '/login'; }); });

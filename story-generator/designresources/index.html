@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design resources · ByTomorrow Graphics</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico">
+<style>
+  :root{--bg:#060228;--surface:#0b0736;--surface2:#120d4a;--line:rgba(255,255,255,.14);--dim:#9da2d4;--blue:#3D5AFE}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:#fff;font:15px/1.5 "Open Sans",system-ui,-apple-system,Arial,sans-serif}
+  a{color:#9fb0ff}
+  main{max-width:1100px;margin:0 auto;padding:28px 20px 80px}
+  header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+  .brand{display:flex;align-items:center;gap:12px;flex:1;min-width:240px}
+  .brand img{width:36px;height:36px;border-radius:8px;flex:none}
+  h1{margin:0;font:700 26px/1.15 "Open Sans",system-ui,Arial,sans-serif;letter-spacing:-.4px}
+  .brand small{display:block;font:600 11px "Open Sans",system-ui,sans-serif;letter-spacing:.8px;text-transform:uppercase;color:var(--dim);margin-top:2px}
+  .btn{background:transparent;border:1px solid var(--line);color:#fff;border-radius:8px;padding:9px 14px;font:700 13px "Open Sans",system-ui,Arial,sans-serif;text-decoration:none;display:inline-block}
+  .btn:hover{border-color:#fff}
+  .lead{color:#cdd2f3;max-width:720px;margin:14px 0 26px;font-size:14px}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media (max-width:760px){.cards{grid-template-columns:1fr}}
+  .card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:#fff;transition:border-color .15s,transform .15s}
+  .card:hover{border-color:#fff;transform:translateY(-2px)}
+  .art{height:170px;display:grid;place-items:center;position:relative;overflow:hidden}
+  .art.jump{background:#0b1850}
+  .art.byt{background:#060228;border-bottom:3px solid #3D5AFE}
+  .art .go{width:230px;height:62px;border-radius:999px;background:linear-gradient(180deg,#7fe0b4,#2e8d6a);border:2.5px solid #64fdac;display:flex;align-items:center;justify-content:center;font:900 30px "Niveau","Arial Black",system-ui,sans-serif;color:#060228;letter-spacing:.02em}
+  .art .row{display:flex;gap:8px;position:absolute;left:18px;right:18px;bottom:16px}
+  .art .row i{flex:1;height:8px;border-radius:2px}
+  .art .logo{height:34px;filter:brightness(0) invert(1)}
+  .art .sw{display:flex;gap:8px;margin-top:16px}
+  .art .sw i{width:34px;height:34px;border-radius:6px;display:block}
+  .art.byt>div{display:flex;flex-direction:column;align-items:center}
+  .body{padding:18px 20px 22px}
+  .body h2{margin:0 0 6px;font-size:18px}
+  .body p{margin:0 0 12px;color:#cdd2f3;font-size:14px}
+  .body ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+  .body li{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--dim);background:var(--surface2)}
+  .note{margin-top:26px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--dim);font-size:13px}
+</style></head><body><main>
+  <header>
+    <div class="brand"><img src="/assets/bt-icon-48.png" alt=""><div><h1>Design resources</h1><small>Alleen voor admins</small></div></div>
+    <a class="btn" href="/gebruikers">Gebruikers</a><a class="btn" href="/">&larr; Dashboard</a>
+  </header>
+  <p class="lead">Bouwpakketten en huisstijlen om mee te ontwerpen en te bouwen. Per merk een eigen pagina met kleuren, lettertypes, componenten en kant-en-klare code.</p>
+  <div class="cards">
+    <a class="card" href="/designresources/jump">
+      <div class="art jump"><div class="go">GO LIVE</div><div class="row"><i style="background:#64fdac"></i><i style="background:#323c8c"></i><i style="background:#3D5AFE"></i><i style="background:#f4f6ff"></i></div></div>
+      <div class="body"><h2>JUMP GO LIVE bouwpakket</h2><p>De live-knop, het scoreboard en de schermen van de JUMP-app, in vier stappen: fundament, componenten, animaties en CSS.</p><ul><li>Lettertype Niveau</li><li>Kleuren</li><li>Icons</li><li>Componenten</li><li>Animaties</li><li>CSS</li></ul></div>
+    </a>
+    <a class="card" href="/designresources/bytomorrow">
+      <div class="art byt"><div><img class="logo" src="/designresources/files/byt/logos/ByTlogo.svg" alt="ByTomorrow"><div class="sw"><i style="background:#3D5AFE"></i><i style="background:#FFCC00"></i><i style="background:#00FFE6"></i><i style="background:#FC06E5"></i><i style="background:#49FF9F"></i></div></div></div>
+      <div class="body"><h2>ByTomorrow huisstijl</h2><p>Merk, kleuren, lettertypes, logo's en componenten voor rapporten, presentaties en social, met schrijfregels en downloads.</p><ul><li>Merk en schrijfstijl</li><li>Kleuren en pijlers</li><li>Logo's</li><li>Componenten</li><li>Social</li><li>Downloads</li></ul></div>
+    </a>
+  </div>
+  <p class="note">Deze pagina's zijn alleen zichtbaar voor admins. De lettertypes Niveau en Niveau Grotesk zijn betaald: controleer de licentie voordat je ze buiten ByTomorrow gebruikt.</p>
+</main></body></html>

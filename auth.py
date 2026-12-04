@@ -421,8 +421,8 @@ def rule(method, path):
         return "login"
     if p.startswith("/exports/"):
         return None
-    if p == "/users.html":
-        return "admin"
+    if p == "/users.html" or p.startswith("/designresources"):
+        return "admin"                                                   # users page and the design resources (pages and their files)
     if p in _PAGE_RIGHT:
         return ("right", _PAGE_RIGHT[p])
     if p in _APP_PAGES:

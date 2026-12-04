@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ByTomorrow huisstijl · Design resources · ByTomorrow Graphics</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico">
+<!-- Dit blok is ook de CSS van de componenten (sectie 4). Het wordt hieronder 1 op 1 getoond. -->
+<style id="bytcss">
+@font-face{font-family:'Niveau Grotesk';font-weight:300;src:url(/designresources/files/byt/fonts/NiveauGroteskLight.otf) format('opentype')}
+@font-face{font-family:'Niveau Grotesk';font-weight:400;src:url(/designresources/files/byt/fonts/NiveauGroteskRegular.otf) format('opentype')}
+@font-face{font-family:'Niveau Grotesk';font-weight:500;src:url(/designresources/files/byt/fonts/NiveauGroteskMedium.otf) format('opentype')}
+@font-face{font-family:'Niveau Grotesk';font-weight:700;src:url(/designresources/files/byt/fonts/NiveauGroteskBold.otf) format('opentype')}
+@font-face{font-family:'Niveau Grotesk';font-weight:900;src:url(/designresources/files/byt/fonts/NiveauGroteskBlack.otf) format('opentype')}
+@font-face{font-family:'Open Sans';font-weight:400;src:url(/designresources/files/byt/fonts/OpenSans-Regular.ttf) format('truetype')}
+@font-face{font-family:'Open Sans';font-weight:600;src:url(/designresources/files/byt/fonts/OpenSans-SemiBold.ttf) format('truetype')}
+@font-face{font-family:'Open Sans';font-weight:700;src:url(/designresources/files/byt/fonts/OpenSans-Bold.ttf) format('truetype')}
+
+:root{
+  --byt-navy:#060228;--byt-blue:#3D5AFE;--byt-blue-medium:#748FFF;--byt-blue-light:#A5B4FF;
+  --byt-navy-medium:#1A2460;--byt-navy-warm:#2D43A8;
+  --byt-card:#F7F7FB;--byt-border:#E2E2EE;--byt-track:#EAEAF5;
+  --byt-ink:#1a1a2e;--byt-body:#444;--byt-sub:#888;--byt-muted:#bbb;
+  --byt-marketing-dark:#C25100;--byt-marketing-light:#FFCC00;
+  --byt-content-dark:#008B8B;--byt-content-light:#00FFE6;
+  --byt-productie-dark:#7B1FA2;--byt-productie-light:#FC06E5;
+  --byt-jump-dark:#2F7E4D;--byt-jump-light:#49FF9F;
+  --font-display:'Niveau Grotesk','Arial Black',sans-serif;
+  --font-body:'Open Sans',Arial,sans-serif;
+}
+
+/* Pill: kleine categorielabel. Standaard voor op navy. */
+.byt-pill{display:inline-block;font:600 11px/1.3 var(--font-body);letter-spacing:.7px;text-transform:uppercase;padding:3px 10px;border-radius:20px;border:1px solid rgba(61,90,254,.55);background:rgba(61,90,254,.35);color:#fff}
+.byt-pill--outline{background:rgba(61,90,254,.12);color:var(--byt-blue);border-color:rgba(61,90,254,.4)}
+.byt-pill--solid{background:var(--byt-blue);border-color:var(--byt-blue);color:#fff}
+.byt-pill--marketing{background:var(--byt-marketing-dark);border-color:var(--byt-marketing-dark);color:var(--byt-marketing-light)}
+.byt-pill--content{background:var(--byt-content-dark);border-color:var(--byt-content-dark);color:var(--byt-content-light)}
+.byt-pill--productie{background:var(--byt-productie-dark);border-color:var(--byt-productie-dark);color:var(--byt-productie-light)}
+.byt-pill--jump{background:var(--byt-jump-dark);border-color:var(--byt-jump-dark);color:var(--byt-jump-light)}
+
+/* Knop */
+.byt-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 14px/1.2 var(--font-body);padding:9px 20px;border-radius:20px;border:1px solid var(--byt-blue);background:var(--byt-blue);color:#fff;cursor:pointer;white-space:nowrap;text-decoration:none;transition:filter .14s ease-out,transform .12s ease-out}
+.byt-btn:hover{filter:brightness(.93)}.byt-btn:active{transform:scale(.97)}
+.byt-btn--sm{padding:5px 14px;font-size:13px}.byt-btn--lg{padding:12px 26px;font-size:16px}
+.byt-btn--secondary{background:transparent;color:var(--byt-navy);border-color:var(--byt-navy)}
+.byt-btn--ghost{background:transparent;color:var(--byt-blue);border-color:transparent}
+.byt-btn--jump{background:var(--byt-jump-dark);border-color:var(--byt-jump-dark);color:var(--byt-jump-light)}
+.byt-btn[disabled]{opacity:.45;cursor:not-allowed}
+
+/* KPI-kaart: Niveau-waarde boven een label. Reeks van 4: navy, navy-medium, navy-warm, blauw. */
+.byt-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.byt-kpi{background:var(--byt-card);border:1px solid var(--byt-border);border-radius:4px;padding:9px 11px}
+.byt-kpi b{display:block;font:700 24px/1 var(--font-display);color:var(--byt-ink)}
+.byt-kpi span{display:block;margin-top:4px;font:600 11px var(--font-body);text-transform:uppercase;letter-spacing:.4px;color:#999}
+.byt-kpi em{display:block;margin-top:3px;font:600 11px var(--font-body);font-style:normal;color:var(--byt-blue)}
+.byt-kpi--navy,.byt-kpi--navy-medium,.byt-kpi--navy-warm,.byt-kpi--accent{border-color:transparent}
+.byt-kpi--navy{background:var(--byt-navy)}.byt-kpi--navy-medium{background:var(--byt-navy-medium)}
+.byt-kpi--navy-warm{background:var(--byt-navy-warm)}.byt-kpi--accent{background:var(--byt-blue)}
+.byt-kpi--navy b,.byt-kpi--navy-medium b,.byt-kpi--navy-warm b,.byt-kpi--accent b{color:#fff}
+.byt-kpi--navy span,.byt-kpi--navy-medium span,.byt-kpi--navy-warm span,.byt-kpi--accent span{color:rgba(255,255,255,.72)}
+.byt-kpi--navy em,.byt-kpi--navy-medium em,.byt-kpi--navy-warm em,.byt-kpi--accent em{color:rgba(255,255,255,.75)}
+
+/* Stat met icoon */
+.byt-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.byt-stat{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--byt-card);border:1px solid var(--byt-border);border-radius:5px}
+.byt-stat svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--byt-blue);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.byt-stat b{display:block;font:700 16px/1 var(--font-display);color:var(--byt-ink)}
+.byt-stat span{display:block;margin-top:1px;font:400 11px var(--font-body);text-transform:uppercase;letter-spacing:.3px;color:var(--byt-muted)}
+
+/* Ranglijst: nummer, naam, balk, waarde. Nummer 1 is gevuld, de rest vervaagt. */
+.byt-rank{display:grid;gap:6px}
+.byt-rank>div{display:grid;grid-template-columns:22px 130px 1fr 54px;align-items:center;gap:10px;font:400 13px var(--font-body);color:var(--byt-body)}
+.byt-rank i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 11px var(--font-body);font-style:normal;border:1px solid var(--byt-blue);color:var(--byt-blue)}
+.byt-rank>div:first-child i{background:var(--byt-blue);color:#fff}
+.byt-rank u{display:block;height:8px;border-radius:2px;background:var(--byt-track);position:relative;text-decoration:none}
+.byt-rank u::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w);border-radius:2px;background:var(--byt-blue);opacity:var(--o,1)}
+.byt-rank b{text-align:right;font:700 13px var(--font-display);color:var(--byt-ink)}
+
+/* Tabel: navy kopregel, dunne lijnen */
+.byt-table{border:1px solid var(--byt-border);border-radius:5px;overflow:hidden;background:#fff}
+.byt-table>div{display:grid;grid-template-columns:2fr 1fr 1fr 1fr}
+.byt-table>div>*{padding:7px 10px;font:400 13px var(--font-body);color:var(--byt-body);border-bottom:1px solid var(--byt-border)}
+.byt-table>div:last-child>*{border-bottom:0}
+.byt-table>div:first-child>*{background:var(--byt-navy);color:rgba(255,255,255,.65);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.6px;border-bottom:0}
+.byt-table .hl>*{background:rgba(61,90,254,.04)}
+.byt-table .num{text-align:right}
+.byt-tag{font:600 11px var(--font-body);font-style:normal;padding:2px 8px;border-radius:10px;text-transform:uppercase;letter-spacing:.3px;background:#EEF1FF;color:var(--byt-blue)}
+.byt-tag--pilot{background:rgba(6,2,40,.08);color:var(--byt-navy)}
+
+/* Highlight: navy blok met boodschap links en groot cijfer rechts */
+.byt-hl{background:var(--byt-navy);border-radius:6px;padding:16px 20px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
+.byt-hl h4{margin:0 0 6px;font:700 20px/1.2 var(--font-display);color:#fff}
+.byt-hl p{margin:0;font:400 13px/1.6 var(--font-body);color:rgba(255,255,255,.65)}
+.byt-hl .stat{text-align:right}
+.byt-hl .stat b{display:block;font:900 40px/1 var(--font-display);color:var(--byt-blue)}
+.byt-hl .stat span{display:block;margin-top:2px;font:400 11px var(--font-body);text-transform:uppercase;letter-spacing:.5px;color:rgba(255,255,255,.5)}
+
+/* Documentkader: kop, hero, voet */
+.byt-hdr{background:var(--byt-navy);padding:10px 22px;display:flex;align-items:center;justify-content:space-between;border-left:4px solid var(--byt-blue)}
+.byt-hdr img{height:17px;filter:brightness(0) invert(1)}
+.byt-hero{background:var(--byt-navy);padding:16px 22px 14px;border-bottom:3px solid var(--byt-blue)}
+.byt-hero small{display:block;font:300 11px var(--font-display);letter-spacing:2px;text-transform:uppercase;color:var(--byt-blue)}
+.byt-hero h3{margin:6px 0 0;font:700 22px/1.15 var(--font-display);color:#fff}
+.byt-hero p{margin:6px 0 0;font:400 13px var(--font-body);color:rgba(255,255,255,.72)}
+.byt-ftr{background:var(--byt-navy);padding:9px 22px;display:flex;align-items:center;justify-content:space-between;font:400 11px var(--font-body);color:rgba(255,255,255,.55)}
+.byt-ftr img{height:21px;filter:brightness(0) invert(1)}
+
+/* Accentbalk: dun gradient, altijd donker naar licht binnen 1 pijler */
+.byt-bar{height:5px;border-radius:2px;background:linear-gradient(90deg,var(--byt-navy-warm),var(--byt-blue))}
+.byt-bar--marketing{background:linear-gradient(90deg,var(--byt-marketing-dark),var(--byt-marketing-light))}
+.byt-bar--content{background:linear-gradient(90deg,var(--byt-content-dark),var(--byt-content-light))}
+.byt-bar--productie{background:linear-gradient(90deg,var(--byt-productie-dark),var(--byt-productie-light))}
+.byt-bar--jump{background:linear-gradient(90deg,var(--byt-jump-dark),var(--byt-jump-light))}
+</style>
+<style>
+/* ===== Site-schil (zelfde look als Gebruikers) ===== */
+:root{--bg:#060228;--surface:#0b0736;--surface2:#120d4a;--line:rgba(255,255,255,.14);--dim:#9da2d4}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:#fff;font:15px/1.5 "Open Sans",system-ui,-apple-system,Arial,sans-serif}
+a{color:#9fb0ff}
+.site{max-width:1180px;margin:0 auto;padding:28px 20px 0}
+.site header{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;flex:1;min-width:240px}
+.brand img{width:36px;height:36px;border-radius:8px;flex:none}
+.brand h1{margin:0;font:700 26px/1.15 "Open Sans",system-ui,Arial,sans-serif;letter-spacing:-.4px}
+.brand small{display:block;font:600 11px "Open Sans",system-ui,sans-serif;letter-spacing:.8px;text-transform:uppercase;color:var(--dim);margin-top:2px}
+.btn{background:transparent;border:1px solid var(--line);color:#fff;border-radius:8px;padding:9px 14px;font:700 13px "Open Sans",system-ui,Arial,sans-serif;text-decoration:none;display:inline-block;cursor:pointer}
+.btn:hover{border-color:#fff}
+.btn.small{padding:6px 10px;font-size:12px}
+.tabs{display:flex;gap:8px;margin:18px 0 0;flex-wrap:wrap}
+.tabs a{font:700 12px "Open Sans",system-ui,sans-serif;letter-spacing:.5px;text-transform:uppercase;color:#cfd6ff;text-decoration:none;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.tabs a.on{background:#3D5AFE;border-color:#3D5AFE;color:#fff}
+main{max-width:1180px;margin:22px auto 60px;padding:0 20px}
+.idx{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 6px}
+.idx a{font:700 12px "Open Sans",system-ui,sans-serif;text-decoration:none;color:#cfd6ff;border:1px solid var(--line);border-radius:8px;padding:7px 12px;background:var(--surface)}
+.idx a:hover{border-color:#fff}
+section.chap>h2{margin:46px 0 6px;font:700 22px/1.2 "Open Sans",system-ui,sans-serif;padding-top:20px;border-top:1px solid var(--line)}
+section.chap>h2 span{color:#3D5AFE;margin-right:8px}
+h3{margin:34px 0 4px;font:700 11px "Open Sans",system-ui,sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--dim)}
+.sub{color:#cdd2f3;max-width:780px;margin:0 0 16px;font-size:14px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px}
+.stage{border-radius:10px;padding:22px;border:1px solid var(--line)}
+.stage.light{background:#fff;border-color:#E2E2EE}
+.stage.navy{background:#060228}
+.stage.mid{background:#0b1850}
+.tit{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 10px}
+.tit b{font:700 15px "Open Sans",system-ui,sans-serif}
+.tit span{color:var(--dim);font-size:13px}
+.comp{margin:0 0 26px}
+.comp .code{display:none;margin:8px 0 0;background:#000;border:1px solid var(--line);border-radius:10px;padding:14px;font:12px/1.55 ui-monospace,Menlo,Consolas,monospace;color:#e4e8ff;white-space:pre-wrap;word-break:break-word;max-height:380px;overflow:auto}
+.comp.open .code{display:block}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:820px){.grid2,.grid3{grid-template-columns:1fr}.byt-kpis{grid-template-columns:1fr 1fr}.byt-stats{grid-template-columns:1fr}}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.sw>div{cursor:pointer;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.sw>div:hover{border-color:#fff}
+.sw i{display:block;height:64px}
+.sw p{margin:0;padding:8px 10px}
+.sw b{display:block;font-size:13px}.sw code{font-size:12px;color:var(--dim)}.sw small{display:block;color:var(--dim);font-size:11px;margin-top:2px}
+.pil{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media (max-width:820px){.pil{grid-template-columns:1fr 1fr}}
+.pil>div{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface);cursor:pointer}
+.pil>div:hover{border-color:#fff}
+.pil .g{height:92px;display:flex;align-items:flex-end;padding:10px;font:700 18px "Niveau Grotesk",sans-serif}
+.pil p{margin:0;padding:10px}
+.pil p b{display:block}.pil p code{display:block;font-size:12px;color:var(--dim);line-height:1.6}
+.ty{display:grid;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ty>div{display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:baseline;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--surface)}
+.ty>div:last-child{border-bottom:0}
+.ty small{color:var(--dim);font-size:12px}.ty small b{display:block;color:#fff;font-size:13px}
+@media (max-width:700px){.ty>div{grid-template-columns:1fr;gap:4px}}
+.logos{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.logos>div{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+.logos .lg{height:120px;display:grid;place-items:center;padding:16px}
+.logos .lg img{max-width:100%;max-height:78px}
+.logos p{margin:0;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px}
+.logos p a{font-weight:700;font-size:12px}
+.ico{display:flex;flex-wrap:wrap;gap:14px}
+.ico div{width:92px;text-align:center;font-size:11px;color:var(--dim)}
+.ico svg{display:block;margin:0 auto 6px;width:34px;height:34px;fill:none;stroke:#748FFF;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bgs{display:flex;gap:14px;flex-wrap:wrap}
+.bgs figure{margin:0;width:150px}
+.bgs img{display:block;width:150px;aspect-ratio:9/16;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.bgs figcaption{font-size:12px;margin-top:6px;color:var(--dim)}.bgs figcaption b{display:block;color:#fff;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--surface2);border-radius:999px;padding:6px 12px;font-size:13px}
+.chip small{color:var(--dim)}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th{text-align:left;font-size:11px;letter-spacing:.4px;text-transform:uppercase;color:var(--dim);padding:8px 10px;border-bottom:1px solid var(--line)}
+table.t td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+.rules{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.rules li{padding:10px 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;font-size:14px}
+.rules li b{color:#fff}
+.rules li.no{border-color:rgba(255,107,139,.45)}
+.rules li.no b{color:#ff8fa8}
+
+/* ===== Animatie-voorbeelden ===== */
+.anim-wrap{display:grid;grid-template-columns:minmax(0,540px) 1fr;gap:26px;align-items:start}
+@media (max-width:900px){.anim-wrap{grid-template-columns:1fr}}
+.anim-ctl{display:flex;align-items:center;gap:12px}
+.anim-ctl input{flex:1;accent-color:#3D5AFE}
+.anim-ctl code{width:58px;text-align:right;color:#cdd2f3;font-size:13px}
+.post{position:relative;width:100%;aspect-ratio:4/5;overflow:hidden;border-radius:10px;border:1px solid var(--line);background:var(--bg0,#49FF9F);container-type:inline-size}
+.post .in{position:absolute;left:0;top:0;width:1080px;height:1350px;transform-origin:0 0}
+.post .in>*,.post .design>*{position:absolute}.post .design{overflow:visible}
+.post .ap{left:0;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap;border-radius:999px;background:var(--pillc);color:var(--pillt);font:700 28px/1 "Open Sans",sans-serif;letter-spacing:1.5px;text-transform:uppercase}
+.post .ap.ring{background:transparent;box-shadow:inset 0 0 0 3px var(--pillc);color:var(--pillc)}
+.post .ap.live{background:#fff;color:#060228;box-shadow:0 8px 24px rgba(6,2,40,.22)}
+.post .ap span{display:block}
+.post .ttl{left:60px;top:176px;width:900px;font:900 138px/.94 "Niveau Grotesk",sans-serif;color:var(--tit);letter-spacing:-1px;text-transform:none}
+.post .ph{left:0;top:660px;width:1080px;height:690px;background:linear-gradient(160deg,#1A2460,#060228 70%);overflow:hidden}
+.post .ph::after{content:"FOTO";position:absolute;right:40px;top:30px;font:300 28px "Niveau Grotesk",sans-serif;letter-spacing:6px;color:rgba(255,255,255,.35)}
+.post .ph i{position:absolute;left:300px;top:90px;width:700px;height:790px;opacity:.12;background:#fff;-webkit-mask:url(/designresources/files/byt/logos/ByT-bug.svg) center/contain no-repeat;mask:url(/designresources/files/byt/logos/ByT-bug.svg) center/contain no-repeat}
+.post .ico2{width:120px;height:120px;border-radius:50%;background:var(--pillc);display:grid;place-items:center}
+.post .ico2 svg{width:70px;height:70px;fill:none;stroke:var(--pillt);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.post .lg2{left:60px;top:1262px;width:230px;filter:brightness(0) invert(1)}
+.post .badge{border-radius:50%;overflow:hidden}
+.post .badge i{position:absolute;inset:0;border-radius:50%;background:#fff}
+.post .badge i::after{content:"";position:absolute;inset:26%;background:var(--bg0);-webkit-mask:url(/designresources/files/byt/logos/ByT-bug.svg) center/contain no-repeat;mask:url(/designresources/files/byt/logos/ByT-bug.svg) center/contain no-repeat}
+.post .big{-webkit-mask:url(/designresources/files/byt/logos/ByT-bug.svg) center/contain no-repeat;mask:url(/designresources/files/byt/logos/ByT-bug.svg) center/contain no-repeat}
+.mini{position:relative;height:150px;border-radius:10px;border:1px solid var(--line);background:var(--bg0,#49FF9F);overflow:hidden;container-type:inline-size}
+.mini .in{position:absolute;left:0;top:0;width:900px;height:150px;transform-origin:0 0}
+.mini .in>*{position:absolute}
+.mini .tag{position:absolute;right:10px;bottom:8px;font:600 11px "Open Sans",sans-serif;color:rgba(6,2,40,.55);letter-spacing:.5px}
+.mini .ap{display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap;border-radius:999px;background:var(--pillc);color:var(--pillt);font:700 28px/1 "Open Sans",sans-serif;letter-spacing:1.5px;text-transform:uppercase}
+.mini .badge{border-radius:50%;overflow:hidden}
+.mini .badge i{position:absolute;inset:0;border-radius:50%;background:#fff}
+.mini .badge i::after{content:"";position:absolute;inset:26%;background:var(--bg0);-webkit-mask:url(/designresources/files/byt/logos/ByT-bug.svg) center/contain no-repeat;mask:url(/designresources/files/byt/logos/ByT-bug.svg) center/contain no-repeat}
+.mini .ttl2{font:900 96px/1 "Niveau Grotesk",sans-serif;color:var(--tit);white-space:nowrap}
+.mini .lg2{filter:brightness(0) invert(1)}
+.mini .big{-webkit-mask:url(/designresources/files/byt/logos/ByT-bug.svg) center/contain no-repeat;mask:url(/designresources/files/byt/logos/ByT-bug.svg) center/contain no-repeat}
+.mini .ph2{background:linear-gradient(160deg,#1A2460,#060228 70%)}
+.schemebtn{cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.schemebtn i{width:16px;height:16px;border-radius:50%;display:block}
+.schemebtn.on{border-color:#fff;background:rgba(255,255,255,.12)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:#3D5AFE;color:#fff;font:700 13px "Open Sans",sans-serif;padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.2s}
+.toast.on{opacity:1;transform:translateX(-50%)}
+pre.big{background:#000;border:1px solid var(--line);border-radius:10px;padding:14px;font:12px/1.55 ui-monospace,Menlo,Consolas,monospace;color:#e4e8ff;white-space:pre-wrap;word-break:break-word;max-height:520px;overflow:auto;margin:10px 0 0}
+</style></head><body>
+
+<div class="site"><header>
+  <div class="brand"><img src="/assets/bt-icon-48.png" alt=""><div><h1>ByTomorrow huisstijl</h1><small>Design resources</small></div></div>
+  <a class="btn" href="/designresources">&larr; Design resources</a><a class="btn" href="/">&larr; Dashboard</a>
+</header>
+<nav class="tabs"><a href="/designresources">Overzicht</a><a href="/designresources/jump">JUMP</a><a class="on" href="/designresources/bytomorrow">ByTomorrow</a></nav></div>
+
+<main>
+<p class="sub">De huisstijl van ByTomorrow in vijf delen: eerst het fundament (merk, kleuren, lettertypes, logo's, iconen), dan de componenten die je in rapporten, presentaties en pagina's gebruikt, dan social en documenten, dan de animaties, dan alle CSS. Alles hier is HTML en CSS en werkt zonder extra bibliotheek. Klik op een kleur om de hexcode te kopieren, tik op "HTML" bij een component om de code te kopieren.</p>
+<div class="idx"><a href="#fund">1 Fundament</a><a href="#comp">2 Componenten</a><a href="#social">3 Social en documenten</a><a href="#anim">4 Animaties</a><a href="#css">5 CSS</a><a href="#dl">Downloads</a></div>
+
+<section class="chap" id="fund"><h2><span>1</span>Fundament</h2>
+
+<h3>Merk</h3>
+<div class="grid2">
+  <div class="panel"><p style="margin:0 0 10px"><b>Alle sporters zijn helden.</b></p>
+  <p class="dim" style="margin:0;color:#cdd2f3;font-size:14px">ByTomorrow is het sportmedia- en marketingbureau uit Veenendaal, opgericht in 2020 door Patrick van Mil. De missie: sporters en hun sporten de zichtbaarheid geven die ze verdienen.</p></div>
+  <div class="panel"><p style="margin:0 0 10px"><b>Vier pijlers</b></p>
+  <div class="chips"><span class="byt-pill byt-pill--marketing">Marketing</span><span class="byt-pill byt-pill--content">Content</span><span class="byt-pill byt-pill--productie">Productie</span><span class="byt-pill byt-pill--jump">JUMP</span></div>
+  <p style="margin:12px 0 0;color:#cdd2f3;font-size:14px">JUMP is het eigen OTT-videoplatform. Clubs, bonden en organisaties lanceren er hun eigen videokanaal in eigen huisstijl, met eigenaarschap van content, data en inkomsten.</p></div>
+</div>
+
+<h3>Kleuren: basis</h3>
+<p class="sub">Altijd beschikbaar. Navy is altijd <code>#060228</code>. De oude kleur <code>#05054C</code> is fout, vervang hem waar je hem tegenkomt.</p>
+<div class="sw" id="swBase"></div>
+
+<h3>Kleuren: blauwe schaal</h3>
+<p class="sub">Voor grafieken, heatmaps en KPI-reeksen als je waarden wilt onderscheiden zonder pijlerkleuren. Reeks van vier KPI-kaarten: Navy, Navy medium, Navy warm, Blauw.</p>
+<div class="sw" id="swBlue"></div>
+
+<h3>Kleuren: pijlers</h3>
+<p class="sub">Alleen bij content die echt over die pijler gaat, nooit als versiering. Een verloop loopt altijd van donker naar licht binnen dezelfde pijler. Gebruik nooit twee pijlerkleuren in een document en meng geen lichtblauw met een pijlerkleur.</p>
+<div class="pil" id="swPil"></div>
+
+<h3>Lettertypes</h3>
+<p class="sub">Twee families. Niveau Grotesk voor titels en grote cijfers, Open Sans voor alles wat je leest. Eyebrows en labels in hoofdletters met 1 tot 2 px letterafstand.</p>
+<div class="ty">
+  <div><small><b>Hero-titel</b>Niveau Grotesk Black, 900</small><span style="font:900 46px/1 'Niveau Grotesk',sans-serif">Gaan voor goud</span></div>
+  <div><small><b>Titel</b>Niveau Grotesk Bold, 700</small><span style="font:700 28px/1.1 'Niveau Grotesk',sans-serif">Seizoen 2025/2026 in cijfers</span></div>
+  <div><small><b>KPI-waarde</b>Niveau Grotesk Bold, 24 px</small><span style="font:700 24px 'Niveau Grotesk',sans-serif;color:#748FFF">1,24 miljoen kijkers</span></div>
+  <div><small><b>Eyebrow</b>Niveau Grotesk Light, 300</small><span style="font:300 12px 'Niveau Grotesk',sans-serif;letter-spacing:2px;text-transform:uppercase;color:#3D5AFE">Categorie label</span></div>
+  <div><small><b>Lead</b>Open Sans Regular, 16 px</small><span style="font:400 16px 'Open Sans',sans-serif">Vul hier je inhoud in. Gebruik korte alinea's en energieke taal.</span></div>
+  <div><small><b>Body en tabel</b>Open Sans Regular, 14 en 13 px</small><span style="font:400 14px 'Open Sans',sans-serif">Sporters zijn helden, schrijf over hen alsof ze dat zijn.</span></div>
+  <div><small><b>Label en pill</b>Open Sans SemiBold, 11 px, hoofdletters</small><span style="font:600 11px 'Open Sans',sans-serif;letter-spacing:.7px;text-transform:uppercase">Super Handball League</span></div>
+</div>
+
+<h3>Logo's</h3>
+<p class="sub">Het wordmark en de B-monogram staan als SVG klaar. Op navy gebruik je het wit omgezette logo, op wit het navy logo. Zet het logo in een omhulsel met <code>line-height:0</code>, anders komt er witruimte onder.</p>
+<div class="logos">
+  <div><div class="lg" style="background:#fff"><img src="/designresources/files/byt/logos/ByTlogo.svg" alt="ByTomorrow wordmark navy"></div><p><span>Wordmark, navy</span><a href="/designresources/files/byt/logos/ByTlogo.svg" download>SVG</a></p></div>
+  <div><div class="lg" style="background:#060228"><img src="/designresources/files/byt/logos/ByTlogo.svg" style="filter:brightness(0) invert(1)" alt="ByTomorrow wordmark wit"></div><p><span>Wordmark, wit op navy</span><a href="/designresources/files/byt/logos/ByTlogo.svg" download>SVG</a></p></div>
+  <div><div class="lg" style="background:#fff"><img src="/designresources/files/byt/logos/ByT-bug.svg" style="max-height:92px" alt="B monogram"></div><p><span>B-monogram (bug)</span><a href="/designresources/files/byt/logos/ByT-bug.svg" download>SVG</a></p></div>
+  <div><div class="lg" style="background:#fff"><img src="/designresources/files/byt/logos/JUMP.svg" alt="JUMP"></div><p><span>JUMP, navy met groene druppel</span><a href="/designresources/files/byt/logos/JUMP.svg" download>SVG</a></p></div>
+  <div><div class="lg" style="background:#060228"><img src="/designresources/files/byt/logos/JUMP-white.svg" alt="JUMP wit"></div><p><span>JUMP, wit voor donker</span><a href="/designresources/files/byt/logos/JUMP-white.svg" download>SVG</a></p></div>
+  <div><div class="lg" style="background:#060228"><img src="/designresources/files/byt/logos/JUMP-pijl.svg" style="max-height:92px" alt="JUMP pijl"></div><p><span>JUMP-pijl</span><a href="/designresources/files/byt/logos/JUMP-pijl.svg" download>SVG</a></p></div>
+</div>
+<p class="sub" style="margin-top:12px">Standaardmaten van het wordmark in documenten: kop 88 x 17, voet 108 x 21, voorblad rechtsonder 170 x 33, slotpagina 200 x 39.</p>
+
+<h3>Iconen</h3>
+<p class="sub">Lijniconen op een raster van 24 x 24: alleen lijn, geen vulling, 2 px lijndikte, ronde uiteinden en hoeken, in het blauwe accent <code>#3D5AFE</code>. De bibliotheek Lucide (lucide.dev) heeft dezelfde stijl. Voor beoordelingen gebruik je het teken ★.</p>
+<div class="ico" id="icons"></div>
+
+<h3>Schrijfstijl</h3>
+<div class="grid2">
+  <ul class="rules">
+    <li><b>Heldhaftig.</b> Spreek over sporters in verheffende termen.</li>
+    <li><b>Ambitieus.</b> "Gaan voor goud", "de opstelling voor een strategie die scoort".</li>
+    <li><b>Direct.</b> Geen jargon, actieve zinnen, korte alinea's.</li>
+    <li><b>Vooruitkijkend.</b> Altijd gericht op wat volgt.</li>
+    <li><b>Teamgericht.</b> "Samen", nooit alleen ByTomorrow, altijd met de klant.</li>
+  </ul>
+  <ul class="rules">
+    <li><b>Nederlands</b> met Nederlandse getallen: 1.234 en € 8.900 en 4,9 ★.</li>
+    <li><b>Slotregel</b> van elk document: "Alle Sporters zijn Helden."</li>
+    <li><b>Hoofdletters</b> voor eyebrows, sectielabels en pills, met letterafstand.</li>
+    <li><b>Emoji</b> mogen in social posts, niet in formele documenten.</li>
+    <li class="no"><b>Geen streepje (—)</b> in lopende tekst. Gebruik een punt of komma.</li>
+    <li class="no"><b>Geen KPI-cijfers</b> op een voorblad. Alleen titel, ondertitel en naam.</li>
+  </ul>
+</div>
+</section>
+
+<section class="chap" id="comp"><h2><span>2</span>Componenten</h2>
+<p class="sub">Klaar om te kopieren. Vormen zijn bewust strak: hoeken van 2 tot 6 px, alleen pills en knoppen zijn rond (20 px), ranglijstnummers zijn cirkels. Op scherm: hover is een lichte verdonkering, indrukken is een lichte verkleining, overgangen duren 120 tot 180 ms. Geen veerkracht-animaties.</p>
+<div id="comps"></div>
+</section>
+
+<section class="chap" id="social"><h2><span>3</span>Social en documenten</h2>
+
+<h3>Social-opbouw</h3>
+<div class="grid2">
+  <ul class="rules">
+    <li><b>Achtergrond:</b> een volledig verzadigde lichte pijlerkleur (geel, groen, cyaan, magenta), of het basisblauw of navy.</li>
+    <li><b>Titel:</b> enorm in Niveau Grotesk, navy op lichte pijlerkleuren en wit op blauw of navy, strakke regelafstand.</li>
+    <li><b>Pills:</b> pijlerlabel als omlijnde pill, competitie en datum als halfdoorzichtige pill, een witte capsule voor "Live op ...".</li>
+    <li><b>B-monogram:</b> reusachtig op de achtergrond, achter een uitgesneden portret of als watermerk.</li>
+  </ul>
+  <ul class="rules">
+    <li><b>Foto's:</b> echte sportfoto's, spontaan, vol actie. Vaak over de volle breedte onder of op de helft van de post.</li>
+    <li><b>Story:</b> effen pijlerkleur met het wordmark 90 graden gedraaid langs de rechterrand, in een donkerdere tint van dezelfde kleur.</li>
+    <li class="no"><b>Nooit</b> twee pijlerkleuren in een post.</li>
+    <li class="no"><b>Niet gebruiken als huisstijl:</b> de gescheurde-tape foto-look van 3x3 Bar-le-Duc, die hoort bij die klant.</li>
+  </ul>
+</div>
+
+<h3>Formaten</h3>
+<div class="panel" style="padding:6px 14px"><table class="t">
+<tr><th>Gebruik</th><th>Formaat</th></tr>
+<tr><td>Instagram post</td><td>1080 x 1350 (4:5)</td></tr>
+<tr><td>Story</td><td>1080 x 1920 (9:16)</td></tr>
+<tr><td>Rapport en document</td><td>A4, geen marge, kop en voet in navy</td></tr>
+<tr><td>Presentatie</td><td>16:9</td></tr>
+</table></div>
+
+<h3>Story-achtergronden</h3>
+<p class="sub">Effen pijlerkleur met het gedraaide wordmark langs de rechterrand, 1080 x 1920. Klik om te downloaden.</p>
+<div class="bgs">
+  <figure><a href="/designresources/files/byt/backgrounds/story-standaard.png" download><img src="/designresources/files/byt/backgrounds/story-standaard.png" alt="" loading="lazy"></a><figcaption><b>Standaard</b>Blauw of navy</figcaption></figure>
+  <figure><a href="/designresources/files/byt/backgrounds/story-marketing.png" download><img src="/designresources/files/byt/backgrounds/story-marketing.png" alt="" loading="lazy"></a><figcaption><b>Marketing</b>Geel</figcaption></figure>
+  <figure><a href="/designresources/files/byt/backgrounds/story-content.png" download><img src="/designresources/files/byt/backgrounds/story-content.png" alt="" loading="lazy"></a><figcaption><b>Content</b>Cyaan</figcaption></figure>
+  <figure><a href="/designresources/files/byt/backgrounds/story-productie.png" download><img src="/designresources/files/byt/backgrounds/story-productie.png" alt="" loading="lazy"></a><figcaption><b>Productie</b>Magenta</figcaption></figure>
+  <figure><a href="/designresources/files/byt/backgrounds/story-jump.png" download><img src="/designresources/files/byt/backgrounds/story-jump.png" alt="" loading="lazy"></a><figcaption><b>JUMP</b>Groen</figcaption></figure>
+</div>
+
+<h3>Documentopbouw</h3>
+<p class="sub">Een A4-document is een kolom van boven naar beneden: navy kop (logo links, pill rechts, 4 px accentrand links), navy hero met een eyebrow en een grote Niveau-titel (3 px accentlijn onder), de inhoud die de ruimte vult, en een navy voet met logo links en paginanummer rechts. Elke pagina heeft <code>overflow:hidden</code>, een pagina-einde zet je op de paginawrapper en nooit op een element erin. Het voorblad is navy met dunne accentlijnen boven en onder, met alleen titel, ondertitel en naam. Gebruik op voorbladen de felle accentkleuren, niet de gedimde.</p>
+
+<h3>Sjablonen in het pakket</h3>
+<p class="sub">Het ByTomorrow-pakket bevat kant-en-klare sjablonen. De bestanden zitten in de handoff (ByT-Claudehandoff.zip), niet op deze pagina. Alle social-sjablonen kunnen op een pijler worden omgezet.</p>
+<div class="chips">
+  <span class="chip">Rapport <small>A4</small></span><span class="chip">Presentatie <small>16:9</small></span><span class="chip">Case study</span><span class="chip">Mediakit</span><span class="chip">E-mailnieuwsbrief</span><span class="chip">Video-thumbnail</span>
+  <span class="chip">Social: wedstrijd</span><span class="chip">Social: wedstrijd, story</span><span class="chip">Social: eindstand</span><span class="chip">Social: quote</span><span class="chip">Social: teamlid</span><span class="chip">Social: artikel</span><span class="chip">Social: functies</span><span class="chip">Social: story</span>
+  <span class="chip">JUMP-update</span><span class="chip">JUMP-update, LinkedIn</span><span class="chip">JUMP-update, story</span><span class="chip">Wedstrijd, LinkedIn</span>
+</div>
+</section>
+
+<section class="chap" id="anim"><h2><span>4</span>Animaties</h2>
+<p class="sub">De bewegingsregels voor de social-animaties (de optie "Animeer" bij het exporteren, als MP4 of GIF). Het merkboek kent zelf geen beweging, dit zijn de regels die erbij horen. Alles hieronder speelt echt af met dezelfde tijden en dezelfde easing als de export. Kies hier een pijlerkleur, dan volgen alle voorbeelden.</p>
+<div class="chips" id="animScheme" style="margin-bottom:6px"></div>
+
+<h3>Alles samen</h3>
+<p class="sub">Een heel social-bericht, 1080 x 1350, in de volgorde van de export: eerst de twee pills bovenin, dan titel, foto en label samen, dan "Live op" en het sportpictogram samen. Daarna blijft het ontwerp even staan en neemt een groot B-monogram alles mee naar rechts. Wat overblijft is de effen kleur met het logo, hetzelfde als beeld 1, dus de lus heeft geen knip. Sleep de tijdlijn om elk moment te bekijken.</p>
+<div class="anim-wrap"><div class="anim-main" id="aMain"></div>
+<div class="anim-side">
+  <div class="anim-ctl"><button class="btn small" id="aPlay" type="button">&#10074;&#10074; Pauze</button><input type="range" id="aSeek" min="0" max="7300" value="0" step="10" aria-label="Tijdlijn"><code id="aTime">0,0 s</code></div>
+  <ul class="rules" style="margin-top:14px">
+    <li><b>0,0 tot 2,0 s</b> De twee pills bovenin, de een na de ander.</li>
+    <li><b>2,1 tot 2,9 s</b> Titel, foto en label samen.</li>
+    <li><b>2,9 tot 3,6 s</b> "Live op" en sportpictogram samen.</li>
+    <li><b>4,5 tot 6,3 s</b> Het ontwerp staat stil.</li>
+    <li><b>6,3 tot 7,3 s</b> Het monogram neemt alles mee. Terug bij het begin.</li>
+  </ul>
+  <p class="sub" style="margin:12px 0 0;font-size:13px">De video is 15 seconden: de beweging duurt ongeveer 4,5 s, daarna blijft het ontwerp staan. De GIF loopt eindeloos met 33 beelden per seconde en is maximaal 800 px aan de lange kant.</p>
+</div></div>
+
+<h3>Regels</h3>
+<div class="grid2">
+  <ul class="rules">
+    <li><b>Pill- en balkvormen:</b> eerst een cirkel die naar zijn plek reist, dan rekt hij links verankerd uit tot de balk die hij is. Alleen voor elementen die echt een pill zijn.</li>
+    <li><b>Al het andere</b> (titel, foto, logo): vervagen plus horizontaal bewegen. De foto komt van links naar rechts open.</li>
+    <li><b>Nooit halve teksten.</b> De balk rekt leeg uit en de tekst vervaagt er net voor de balk landt in. Geen tekst die door een groeiend masker wordt afgeknipt.</li>
+    <li><b>Een echte cirkel</b> (het sportpictogram) schuift gewoon als cirkel binnen.</li>
+  </ul>
+  <ul class="rules">
+    <li><b>Rustig:</b> groepeer in een paar gelijktijdige momenten, niet alles een voor een.</li>
+    <li><b>Gevoel:</b> sportieve snelheidsverlopen. Harde start, lange afremming, veel ease. Geen veerkracht.</li>
+    <li><b>Het ByTomorrow-logo</b> staat vanaf het eerste beeld in beeld, bovenop de foto.</li>
+    <li class="no"><b>Geen blok of sleep</b> achter het monogram bij de uitloop. Dat is afgekeurd.</li>
+  </ul>
+</div>
+
+<h3>Cirkel naar balk</h3>
+<p class="sub">De basis van alle pills. De cirkel komt van links, rekt uit, en de tekst vervaagt er net voor het einde in.</p>
+<div class="mini" id="m1"></div>
+
+<h3>Openingsbadge</h3>
+<p class="sub">Op de eerste cirkel staat een witte cirkel met het B-monogram in de achtergrondkleur. Hij reist samen met de cirkel mee en schuift naar rechts weg, afgeknipt door de cirkel eronder, zodat hij nooit over de pagina reist. Daarna rekt de cirkel uit tot de balk.</p>
+<div class="mini" id="m2"></div>
+
+<h3>Vervagen en horizontaal bewegen</h3>
+<p class="sub">Voor titel, label en logo. Het element schuift van links binnen terwijl het vervaagt, met een harde start en een lange afremming.</p>
+<div class="mini" id="m3"></div>
+
+<h3>Foto-wipe</h3>
+<p class="sub">De foto komt van links naar rechts open, met een zachte start en een zachte afremming.</p>
+<div class="mini" id="m4"></div>
+
+<h3>Uitloop</h3>
+<p class="sub">Het grote monogram gaat langzaam naar het midden en dan steeds sneller weg naar rechts. Zijn kleur gaat van de pillkleur naar de achtergrondkleur terwijl het ontwerp in die kleur oplost. Ongeveer 1 seconde.</p>
+<div class="mini" id="m5"></div>
+
+<h3>Tijden en easing</h3>
+<div class="grid2">
+  <div class="panel" style="padding:6px 14px"><table class="t">
+  <tr><th>Moment</th><th>Start (ms)</th><th>Duur (ms)</th></tr>
+  <tr><td>Pill 1: cirkel reist</td><td>270</td><td>600</td></tr>
+  <tr><td>Pill 1: rekt uit</td><td>1000</td><td>650</td></tr>
+  <tr><td>Pill 2: cirkel reist</td><td>150</td><td>600</td></tr>
+  <tr><td>Pill 2: rekt uit</td><td>1400</td><td>650</td></tr>
+  <tr><td>Tekst in de balk</td><td>40% in het uitrekken</td><td>250</td></tr>
+  <tr><td>Badge schuift weg</td><td>900</td><td>450</td></tr>
+  <tr><td>Titel, foto en label</td><td>2050</td><td>800</td></tr>
+  <tr><td>Live op en pictogram</td><td>2900</td><td>700</td></tr>
+  <tr><td>Beweging klaar</td><td>4500</td><td></td></tr>
+  <tr><td>Stilstand, dan uitloop</td><td>1800 en 1000</td><td></td></tr>
+  </table></div>
+  <div class="panel" style="padding:6px 14px"><table class="t">
+  <tr><th>Verloop</th><th>Gebruik</th><th>CSS</th></tr>
+  <tr><td>Expo uit</td><td>Reizen, binnenschuiven</td><td><code>cubic-bezier(.16,1,.3,1)</code></td></tr>
+  <tr><td>Expo in en uit</td><td>Uitrekken, foto-wipe</td><td><code>cubic-bezier(.87,0,.13,1)</code></td></tr>
+  <tr><td>Sinus in en uit</td><td>Monogram naar het midden</td><td><code>cubic-bezier(.37,0,.63,1)</code></td></tr>
+  <tr><td>Derde macht</td><td>Monogram weg naar rechts</td><td><code>cubic-bezier(.32,0,.67,0)</code></td></tr>
+  </table></div>
+</div>
+
+<h3>Bewegingscode</h3>
+<p class="sub">Dit is de code die de voorbeelden hierboven aandrijft: de easing, de tijden en een functie per soort beweging. Je geeft de tijd in milliseconden en krijgt terug waar het element staat. Teken het dan in je eigen canvas of DOM.</p>
+<button class="btn" id="copyMotion" type="button">Kopieer bewegingscode</button><pre class="big" id="motionView"></pre>
+</section>
+
+<section class="chap" id="css"><h2><span>5</span>CSS</h2>
+<p class="sub">Alle CSS van de componenten, klaar om te kopieren. De lettertypes laden vanaf <code>/designresources/files/byt/fonts/</code>, pas dat pad aan naar de plek waar je ze neerzet.</p>
+<button class="btn" id="copyCss" type="button">Kopieer alle CSS</button><pre class="big" id="cssView"></pre>
+</section>
+
+<section class="chap" id="dl"><h2>Downloads</h2>
+<p class="sub">Bronbestanden voor intern gebruik. Niveau Grotesk is een betaald lettertype: controleer de licentie voordat je het buiten ByTomorrow doorgeeft. Open Sans is vrij te gebruiken (Apache 2.0).</p>
+<div class="chips">
+  <a class="chip" href="/designresources/files/byt/fonts/NiveauGroteskLight.otf" download>Niveau Grotesk Light</a><a class="chip" href="/designresources/files/byt/fonts/NiveauGroteskRegular.otf" download>Niveau Grotesk Regular</a><a class="chip" href="/designresources/files/byt/fonts/NiveauGroteskMedium.otf" download>Niveau Grotesk Medium</a><a class="chip" href="/designresources/files/byt/fonts/NiveauGroteskBold.otf" download>Niveau Grotesk Bold</a><a class="chip" href="/designresources/files/byt/fonts/NiveauGroteskBlack.otf" download>Niveau Grotesk Black</a>
+  <a class="chip" href="/designresources/files/byt/fonts/OpenSans-Regular.ttf" download>Open Sans Regular</a><a class="chip" href="/designresources/files/byt/fonts/OpenSans-SemiBold.ttf" download>Open Sans SemiBold</a><a class="chip" href="/designresources/files/byt/fonts/OpenSans-Bold.ttf" download>Open Sans Bold</a>
+</div>
+</section>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)};
+  var toast=$('#toast'),tt;
+  function say(m){toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on')},1500)}
+  function copy(txt,msg){
+    var done=function(){say(msg||'Gekopieerd')};
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(done,function(){fallback()})}else fallback();
+    function fallback(){var t=document.createElement('textarea');t.value=txt;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}t.remove();done()}
+  }
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+
+  // ---- kleuren ----
+  function swatches(el,list){
+    el.innerHTML=list.map(function(c){
+      return '<div data-hex="'+c[1]+'"><i style="background:'+c[1]+(c[3]?';box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)':'')+'"></i><p><b>'+c[0]+'</b><code>'+c[1]+'</code><small>'+c[2]+'</small></p></div>';
+    }).join('');
+    el.addEventListener('click',function(e){var d=e.target.closest('[data-hex]');if(d)copy(d.dataset.hex,d.dataset.hex+' gekopieerd')});
+  }
+  swatches($('#swBase'),[
+    ['Navy','#060228','Kop, voet, hero, rug van elk document',1],
+    ['Blauw accent','#3D5AFE','KPI-kaarten, balken, highlights, pills'],
+    ['Lichtgrijs','#F7F7FB','Neutrale kaartachtergrond'],
+    ['Rand','#E2E2EE','Kaart- en sectieranden'],
+    ['Balkspoor','#EAEAF5','Achtergrond van grafiekbalken'],
+    ['Hoofdtekst','#1a1a2e','Leestekst, donkerblauwe tint'],
+    ['Subtekst','#888888','Labels, metadata, noten'],
+    ['Zwak','#bbbbbb','Bijschriften, assen']
+  ]);
+  swatches($('#swBlue'),[
+    ['Blauw sterk','#3D5AFE','Hoogste of belangrijkste waarde'],
+    ['Blauw medium','#748FFF','Tweede waarde'],
+    ['Blauw licht','#A5B4FF','Derde waarde, minder prominent'],
+    ['Navy','#060228','Diepste contrast in een reeks'],
+    ['Navy medium','#1A2460','Tussenstap navy naar blauw'],
+    ['Navy warm','#2D43A8','Tussenstap navy naar blauw']
+  ]);
+  var P=[['Marketing','#C25100','#FFCC00'],['Content','#008B8B','#00FFE6'],['Productie','#7B1FA2','#FC06E5'],['JUMP','#2F7E4D','#49FF9F']];
+  $('#swPil').innerHTML=P.map(function(p){
+    return '<div data-hex="'+p[1]+'"><div class="g" style="background:linear-gradient(90deg,'+p[1]+','+p[2]+');color:#060228;text-shadow:0 0 0">'+p[0]+'</div><p><b>'+p[0]+'</b><code>donker '+p[1]+'</code><code>licht '+p[2]+'</code></p></div>';
+  }).join('');
+  $('#swPil').addEventListener('click',function(e){
+    var d=e.target.closest('.pil>div');if(!d)return;
+    var c=d.querySelectorAll('code');copy(d.dataset.hex+' '+c[1].textContent.replace('licht ',''),'Donker en licht gekopieerd');
+  });
+
+  // ---- iconen ----
+  var IC=[['play','M5 3l14 9-14 9V3z'],['users','M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75'],['star','M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'],['trend-up','M23 6l-9.5 9.5-5-5L1 18M17 6h6v6'],['eye','M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z'],['calendar','M3 4h18v18H3zM16 2v4M8 2v4M3 10h18'],['trophy','M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2z'],['arrow-right','M5 12h14M12 5l7 7-7 7']];
+  $('#icons').innerHTML=IC.map(function(i){return '<div><svg viewBox="0 0 24 24"><path d="'+i[1]+'"/></svg>'+i[0]+'</div>'}).join('');
+  var iconPath=function(n){return IC.filter(function(i){return i[0]===n})[0][1]};
+  var stat=function(n,v,l){return '<div class="byt-stat"><svg viewBox="0 0 24 24"><path d="'+iconPath(n)+'"/></svg><div><b>'+v+'</b><span>'+l+'</span></div></div>'};
+
+  // ---- componenten ----
+  var C=[
+    {t:'Pill',n:'Categorielabel in hoofdletters. Standaard voor op navy, "outline" en "solid" voor op licht, en een pijlervariant voor content over die pijler.',s:'navy',
+     h:'<span class="byt-pill">Categorie</span>\n<span class="byt-pill byt-pill--outline">Outline</span>\n<span class="byt-pill byt-pill--solid">Solid</span>\n<span class="byt-pill byt-pill--marketing">Marketing</span>\n<span class="byt-pill byt-pill--content">Content</span>\n<span class="byt-pill byt-pill--productie">Productie</span>\n<span class="byt-pill byt-pill--jump">JUMP</span>'},
+    {t:'Knop',n:'Primair is blauw gevuld, secundair is een navy omlijning, ghost is alleen tekst. Voor een pijler gebruik je de donkere kleur als vulling en de lichte voor de tekst.',s:'light',
+     h:'<button class="byt-btn">Primair</button>\n<button class="byt-btn byt-btn--secondary">Secundair</button>\n<button class="byt-btn byt-btn--ghost">Ghost</button>\n<button class="byt-btn byt-btn--jump">JUMP</button>\n<button class="byt-btn byt-btn--sm">Klein</button>\n<button class="byt-btn byt-btn--lg">Groot</button>\n<button class="byt-btn" disabled>Uitgezet</button>'},
+    {t:'KPI-kaarten',n:'Een grote Niveau-waarde boven een label. De reeks van vier loopt van navy naar blauw. Een lichte kaart past voor een enkele waarde.',s:'light',
+     h:'<div class="byt-kpis">\n  <div class="byt-kpi byt-kpi--navy"><b>1,24 mln</b><span>Kijkers</span><em>+18%</em></div>\n  <div class="byt-kpi byt-kpi--navy-medium"><b>320</b><span>Wedstrijden</span><em>+12%</em></div>\n  <div class="byt-kpi byt-kpi--navy-warm"><b>4,9 ★</b><span>Waardering</span></div>\n  <div class="byt-kpi byt-kpi--accent"><b>5</b><span>Klanten</span></div>\n</div>\n<div class="byt-kpis" style="margin-top:8px">\n  <div class="byt-kpi"><b>€ 8.900</b><span>Opbrengst</span><em>+6%</em></div>\n</div>'},
+    {t:'Stat met icoon',n:'Compacte samenvatting: lijnicoon, waarde en label. Meerdere naast elkaar vormen een samenvattingsstrook.',s:'light',
+     h:'<div class="byt-stats">\n'+stat('play','48.200','Weergaven')+'\n'+stat('users','12.400','Volgers')+'\n'+stat('star','4,9','Waardering')+'\n</div>'},
+    {t:'Ranglijst',n:'Nummer, naam, balk en waarde. Nummer 1 is gevuld, de rest wordt steeds lichter. De breedte van de balk zet je met --w, de doorzichtigheid met --o.',s:'light',
+     h:'<div class="byt-rank">\n  <div><i>1</i>Super Handball League<u style="--w:100%"></u><b>1,24 mln</b></div>\n  <div><i>2</i>Lotto Volley League<u style="--w:72%;--o:.6"></u><b>0,89 mln</b></div>\n  <div><i>3</i>KNLTB<u style="--w:55%;--o:.45"></u><b>0,68 mln</b></div>\n  <div><i>4</i>Zwemsport.tv<u style="--w:30%;--o:.28"></u><b>0,37 mln</b></div>\n</div>'},
+    {t:'Tabel',n:'Navy kopregel in hoofdletters, dunne lijnen, een uitgelichte rij en statuspills.',s:'light',
+     h:'<div class="byt-table">\n  <div><span>Klant</span><span>Platform</span><span class="num">Kijkers</span><span>Status</span></div>\n  <div class="hl"><span>Super Handball League</span><span>JUMP</span><span class="num">1.240.000</span><span><i class="byt-tag">actief</i></span></div>\n  <div><span>Lotto Volley League</span><span>JUMP</span><span class="num">890.000</span><span><i class="byt-tag">actief</i></span></div>\n  <div><span>Vitesse</span><span>JUMP</span><span class="num">120.000</span><span><i class="byt-tag byt-tag--pilot">pilot</i></span></div>\n</div>'},
+    {t:'Highlight',n:'Navy blok voor de belangrijkste boodschap, met een groot cijfer rechts. Alleen bij een echt resultaat gebruiken.',s:'light',
+     h:'<div class="byt-hl">\n  <div><h4>Super Handball League groeit door</h4><p>Meer kijkers, meer wedstrijden live en een eigen kanaal waar de club zelf de inkomsten van houdt.</p></div>\n  <div class="stat"><b>+18%</b><span>Kijkers t.o.v. vorig seizoen</span></div>\n</div>'},
+    {t:'Documentkader',n:'Kop, hero en voet van een document. In een pijlerdocument nemen de accentrand en de pill de kleuren van die pijler over.',s:'light',
+     h:'<div class="byt-hdr"><img src="/designresources/files/byt/logos/ByTlogo.svg" alt="ByTomorrow"><span class="byt-pill">Jaarrapport</span></div>\n<div class="byt-hero"><small>ByTomorrow 2026</small><h3>Alle Sporters zijn Helden</h3><p>Het jaar in cijfers en verhalen</p></div>\n<div style="padding:18px 22px;background:#fff;font:400 13px var(--font-body);color:#444">Hier komt de inhoud van de pagina.</div>\n<div class="byt-ftr"><img src="/designresources/files/byt/logos/ByTlogo.svg" alt="ByTomorrow"><span>1</span></div>'},
+    {t:'Accentbalk',n:'Dun verloop, altijd van donker naar licht binnen dezelfde pijler. De standaardbalk loopt van navy warm naar blauw.',s:'light',
+     h:'<div class="byt-bar"></div>\n<div class="byt-bar byt-bar--marketing" style="margin-top:8px"></div>\n<div class="byt-bar byt-bar--content" style="margin-top:8px"></div>\n<div class="byt-bar byt-bar--productie" style="margin-top:8px"></div>\n<div class="byt-bar byt-bar--jump" style="margin-top:8px"></div>'}
+  ];
+  var host=$('#comps');
+  host.innerHTML=C.map(function(c,i){
+    return '<div class="comp" id="c'+i+'"><div class="tit"><b>'+c.t+'</b><button class="btn small" type="button" data-i="'+i+'">HTML</button></div><p class="sub" style="margin-bottom:10px">'+c.n+'</p><div class="stage '+c.s+'">'+c.h+'</div><pre class="code">'+esc(c.h)+'</pre></div>';
+  }).join('');
+  host.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-i]');if(!b)return;
+    var c=C[+b.dataset.i],box=b.closest('.comp');
+    if(box.classList.toggle('open')){copy(c.h,'HTML gekopieerd')}
+  });
+
+  // ---- css ----
+  var css=$('#bytcss').textContent.trim();
+  $('#cssView').textContent=css;
+  $('#copyCss').addEventListener('click',function(){copy(css,'CSS gekopieerd')});
+})();
+</script>
+
+<script type="text/plain" id="motionjs">/* ByTomorrow motion: tijden in milliseconden, easing met een harde start en een lange afremming. */
+const BYT_MOTION = (function () {
+  const clamp = (v) => Math.max(0, Math.min(1, v));
+  const seg = (ms, start, dur) => clamp((ms - start) / dur);      // 0 tot 1 binnen een tijdvak
+  const lerp = (a, b, p) => a + (b - a) * p;
+
+  // verlopen
+  const outExpo = (p) => (p >= 1 ? 1 : 1 - Math.pow(2, -10 * p));
+  const inOutExpo = (p) => (p <= 0 ? 0 : p >= 1 ? 1 : p < .5 ? Math.pow(2, 20 * p - 10) / 2 : (2 - Math.pow(2, -20 * p + 10)) / 2);
+  const sineInOut = (p) => -(Math.cos(Math.PI * p) - 1) / 2;
+  const smooth = (p) => p * p * (3 - 2 * p);
+
+  // tijden
+  const T = { move: 4500, hold: 1800, out: 1000, title: 2050, live: 2900, icon: 2900 };
+
+  // Een pill of balk. r = { x, w, h }: de plek en maat waar hij uiteindelijk staat.
+  // o.t0 = start van de reis, o.s0 = start van het uitrekken, o.landX = waar de cirkel landt (alleen voor de tweede pill).
+  // Geeft terug: { show, x, w, text }  (x en w in pixels, text = doorzichtigheid van de tekst, 0 tot 1)
+  function pill(ms, r, o) {
+    const mv = outExpo(seg(ms, o.t0, 600));
+    const str = inOutExpo(seg(ms, o.s0, 650));
+    const text = outExpo(seg(ms, o.s0 + 450, 250));               // net voor de balk landt
+    const w = lerp(r.h, r.w, str);
+    const from = -r.h * 1.3;                                      // de cirkel komt van links buiten beeld
+    const x = o.landX != null ? lerp(from, o.landX, mv) : (str > 0 ? r.x : lerp(from, r.x, mv));
+    return { show: mv > 0, x, w, text };
+  }
+
+  // Twee pills naast elkaar: de tweede komt iets eerder, de eerste duwt hem bij het uitrekken opzij.
+  function pillRow(ms, a, b) {
+    const gap = b.x - (a.x + a.w);
+    const p1 = pill(ms, a, { t0: 270, s0: 1000 });
+    const p2 = pill(ms, b, { t0: 150, s0: 1400, landX: p1.x + p1.w + gap });
+    return [p1, p2];
+  }
+
+  // Een los label of capsule (bv. "Live op"): reis en uitrekken in een keer, vanaf `start`.
+  const single = (ms, r, start) => pill(ms, r, { t0: start, s0: start + 450 });
+
+  // Openingsbadge op de eerste cirkel: dx = hoeveel hij naar rechts is geschoven. Knip hem af met de cirkel eronder.
+  const badge = (ms, h) => { const e = inOutExpo(seg(ms, 900, 450)); return { show: e < 1, dx: e * h * 1.15 }; };
+
+  // Vervagen en van links binnenschuiven (titel, label, logo).
+  function slideIn(ms, start, dur, dist) {
+    const p = outExpo(seg(ms, start, dur));
+    return { opacity: Math.min(1, p * 2.5), dx: -(1 - p) * dist };
+  }
+
+  // Foto-wipe van links naar rechts: geeft het aandeel van de breedte dat al zichtbaar is.
+  const wipe = (ms, start, dur) => inOutExpo(seg(ms, start, dur));
+
+  // Een echt rondje (sportpictogram) schuift van rechts binnen.
+  const slideCircle = (ms, start, distToEdge) => (1 - outExpo(seg(ms, start, 700))) * distToEdge;
+
+  // Uitloop: p = 0 (ontwerp staat) tot 1 (terug bij het begin). W en H = maat van het bericht.
+  function exit(p, W, H) {
+    const h = H * 1.3, w = 988 * h / 1121, mid = (W - w) / 2, T50 = .5;   // het monogram is 988 x 1121
+    const x = p < T50 ? lerp(-w, mid, sineInOut(p / T50)) : lerp(mid, W + 20, Math.pow((p - T50) / (1 - T50), 3));
+    return {
+      designOpacity: 1 - smooth(clamp((p - .1) / .6)),            // het ontwerp lost op in de achtergrondkleur
+      mono: { x, y: (H - h) / 2, w, h },
+      colorMix: smooth(clamp(p / .85))                            // 0 = pillkleur, 1 = achtergrondkleur
+    };
+  }
+
+  return { clamp, seg, lerp, outExpo, inOutExpo, sineInOut, smooth, T, pill, pillRow, single, badge, slideIn, wipe, slideCircle, exit };
+})();</script>
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)};
+  var esc=function(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')};
+  var code=$('#motionjs').textContent;
+  var M=new Function(code+';return BYT_MOTION;')();
+  var T=M.T, W=1080, H=1350, LOOP=T.move+T.hold+T.out;
+  $('#motionView').textContent=code;
+  $('#copyMotion').addEventListener('click',function(){
+    var t=document.createElement('textarea');t.value=code;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();
+    try{document.execCommand('copy')}catch(e){} t.remove();
+    var el=$('#toast');el.textContent='Bewegingscode gekopieerd';el.classList.add('on');setTimeout(function(){el.classList.remove('on')},1500);
+  });
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---- kleurschema (volgt de gekozen pijler) ----
+  var SCH=[['JUMP','#49FF9F','#2F7E4D','#49FF9F','#060228',0],['Marketing','#FFCC00','#C25100','#FFCC00','#060228',0],['Content','#00FFE6','#008B8B','#00FFE6','#060228',0],['Productie','#FC06E5','#7B1FA2','#FC06E5','#060228',0],['Blauw','#3D5AFE','#060228','#ffffff','#ffffff',1]];
+  var sec=$('#anim'), cur=SCH[0];
+  var hex=function(h){return [1,3,5].map(function(i){return parseInt(h.slice(i,i+2),16)})};
+  function applyScheme(i){
+    cur=SCH[i];
+    sec.style.setProperty('--bg0',cur[1]);sec.style.setProperty('--pillc',cur[2]);sec.style.setProperty('--pillt',cur[3]);sec.style.setProperty('--tit',cur[4]);
+    sec.style.setProperty('--logof',cur[5]?'brightness(0) invert(1)':'none');
+    Array.prototype.forEach.call($('#animScheme').children,function(b,k){b.classList.toggle('on',k===i)});
+    stages.forEach(function(s){s.update(s.t)});
+  }
+  $('#animScheme').innerHTML=SCH.map(function(c,i){return '<span class="chip schemebtn" role="button" tabindex="0" data-i="'+i+'"><i style="background:'+c[1]+'"></i>'+c[0]+'</span>'}).join('');
+  $('#animScheme').addEventListener('click',function(e){var b=e.target.closest('[data-i]');if(b)applyScheme(+b.dataset.i)});
+  $('#animScheme').addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){var b=e.target.closest('[data-i]');if(b){e.preventDefault();applyScheme(+b.dataset.i)}}});
+
+  var stages=[];
+  function setPill(el,st){
+    el.style.display=st.show?'flex':'none';
+    el.style.transform='translateX('+st.x+'px)';el.style.width=st.w+'px';
+    el.firstElementChild.style.opacity=st.text;
+  }
+
+  // ---- het hele bericht ----
+  var R={p1:{x:60,w:400,h:64},p2:{x:476,w:360,h:64},tag:{x:60,w:200,h:58},live:{x:60,w:440,h:76},icon:{x:900,h:120}};
+  var ball='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M2 12h20M5 4.5c3 2.5 4.5 5 4.5 7.5S8 17 5 19.5M19 4.5c-3 2.5-4.5 5-4.5 7.5s1.5 5 4.5 7.5"/></svg>';
+  var main=$('#aMain');
+  main.className='post';
+  main.innerHTML='<div class="in"><div class="design" style="left:0;top:0;width:'+W+'px;height:'+H+'px">'+
+    '<div class="ap" id="p1" style="top:70px;height:'+R.p1.h+'px"><span>Kwalificatie WK</span></div>'+
+    '<div class="ap" id="p2" style="top:70px;height:'+R.p2.h+'px"><span>14 maart &middot; 20:00</span></div>'+
+    '<div class="badge" id="bd" style="top:70px;width:'+R.p1.h+'px;height:'+R.p1.h+'px"><i></i></div>'+
+    '<div class="ttl" id="ttl">Alle<br>sporters zijn<br>helden</div>'+
+    '<div class="ap ring" id="tg" style="top:592px;height:'+R.tag.h+'px"><span>JUMP</span></div>'+
+    '<div class="ph" id="ph"><i></i></div>'+
+    '<div class="ap live" id="lv" style="top:1110px;height:'+R.live.h+'px"><span>Live op JUMP</span></div>'+
+    '<div class="ico2" id="ic" style="left:'+R.icon.x+'px;top:1090px">'+ball+'</div>'+
+    '</div><div class="big" id="big" style="display:none"></div><img class="lg2" src="/designresources/files/byt/logos/ByTlogo.svg" alt="ByTomorrow"></div>';
+  var E={}; ['p1','p2','bd','ttl','tg','ph','lv','ic','big'].forEach(function(k){E[k]=$('#'+k,main)});
+  var design=$('.design',main), inner=$('.in',main);
+  function mainUpdate(ms){
+    var m=Math.min(ms,T.move), row=M.pillRow(m,R.p1,R.p2);
+    setPill(E.p1,row[0]);setPill(E.p2,row[1]);
+    var b=M.badge(m,R.p1.h);
+    E.bd.style.display=(b.show&&row[0].show)?'block':'none';E.bd.style.left=row[0].x+'px';E.bd.firstElementChild.style.transform='translateX('+b.dx+'px)';
+    var s=M.slideIn(m,T.title,800,170);E.ttl.style.opacity=s.opacity;E.ttl.style.transform='translateX('+s.dx+'px)';
+    var tg=M.single(m,R.tag,T.title);setPill(E.tg,tg);
+    E.ph.style.clipPath='inset(0 '+((1-M.wipe(m,T.title,800))*100)+'% 0 0)';
+    setPill(E.lv,M.single(m,R.live,T.live));
+    E.ic.style.transform='translateX('+M.slideCircle(m,T.icon,W-R.icon.x+20)+'px)';
+    var p=M.clamp((ms-T.move-T.hold)/T.out), ex=M.exit(p,W,H);
+    design.style.opacity=ex.designOpacity;
+    if(p>0){var a=hex(cur[2]),c=hex(cur[1]);
+      E.big.style.display='block';E.big.style.left=ex.mono.x+'px';E.big.style.top=ex.mono.y+'px';E.big.style.width=ex.mono.w+'px';E.big.style.height=ex.mono.h+'px';
+      E.big.style.background='rgb('+a.map(function(v,i){return Math.round(M.lerp(v,c[i],ex.colorMix))}).join(',')+')';
+    }else E.big.style.display='none';
+    var sk=$('#aSeek');if(+sk.value!==Math.round(ms/10)*10)sk.value=ms;$('#aTime').textContent=(ms/1000).toFixed(1).replace('.',',')+' s';
+  }
+  stages.push({el:main,loop:LOOP,t:reduce?T.move:0,playing:!reduce,vis:false,update:mainUpdate,main:true,fit:function(){inner.style.transform='scale('+(main.clientWidth/W)+')'}});
+
+  // ---- kleine voorbeelden ----
+  function mini(id,loop,build,upd,still,label){
+    var el=$(id);el.innerHTML='<div class="in"></div><span class="tag">'+label+'</span>';
+    var inn=$('.in',el);inn.innerHTML=build;
+    stages.push({el:el,loop:loop,t:reduce?still:0,playing:!reduce,vis:false,update:function(ms){upd(ms,inn)},fit:function(){}});
+  }
+  var pillHtml=function(idn,top,h,txt,cls){return '<div class="ap'+(cls?' '+cls:'')+'" id="'+idn+'" style="left:0;top:'+top+'px;height:'+h+'px"><span>'+txt+'</span></div>'};
+  var fade=function(ms,l){return 1-M.smooth(M.seg(ms,l-350,300))};   // alleen in dit voorbeeld: kort vervagen voor de herhaling
+
+  var r1={x:40,w:420,h:64};
+  mini('#m1',3600,pillHtml('a',43,64,'Kwalificatie WK'),function(ms,e){
+    setPill($('#a',e),M.pill(ms,r1,{t0:0,s0:450}));e.style.opacity=fade(ms,3600);
+  },3000,'cirkel reist 0,6 s · rekt uit 0,65 s');
+
+  mini('#m2',3600,pillHtml('a',43,64,'Kwalificatie WK')+'<div class="badge" id="b" style="top:43px;width:64px;height:64px"><i></i></div>',function(ms,e){
+    var st=M.pill(ms,r1,{t0:270,s0:1000}),b=M.badge(ms,64);setPill($('#a',e),st);
+    var bd=$('#b',e);bd.style.display=(b.show&&st.show)?'block':'none';bd.style.left=st.x+'px';bd.firstElementChild.style.transform='translateX('+b.dx+'px)';
+    e.style.opacity=fade(ms,3600);
+  },3000,'badge schuift weg 0,9 s · 0,45 s');
+
+  mini('#m3',3600,'<div class="ttl2" id="t" style="left:40px;top:22px">Alle sporters</div><img class="lg2" id="l" src="/designresources/files/byt/logos/ByTlogo.svg" alt="" style="left:620px;top:55px;width:230px;filter:var(--logof)">',function(ms,e){
+    var a=M.slideIn(ms,300,800,170),b=M.slideIn(ms,700,800,170),t=$('#t',e),l=$('#l',e);
+    t.style.opacity=a.opacity;t.style.transform='translateX('+a.dx+'px)';l.style.opacity=b.opacity;l.style.transform='translateX('+b.dx+'px)';
+    e.style.opacity=fade(ms,3600);
+  },3000,'0,8 s · harde start, lange afremming');
+
+  mini('#m4',3600,'<div class="ph2" id="f" style="left:40px;top:12px;width:520px;height:126px;border-radius:6px"></div>',function(ms,e){
+    $('#f',e).style.clipPath='inset(0 '+((1-M.wipe(ms,300,800))*100)+'% 0 0)';e.style.opacity=fade(ms,3600);
+  },3000,'0,8 s · zachte start, zachte afremming');
+
+  var MW=900,MH=150;
+  mini('#m5',4000,'<div class="ttl2" id="t" style="left:40px;top:22px">Alle sporters</div>'+pillHtml('a',96,40,'Live op JUMP')+'<div class="big" id="g" style="display:none"></div><img class="lg2" src="/designresources/files/byt/logos/ByTlogo.svg" alt="" style="left:620px;top:55px;width:230px;filter:var(--logof)">',function(ms,e){
+    var pa=$('#a',e);pa.style.width='300px';pa.style.fontSize='18px';
+    var p=M.clamp((ms-800)/T.out),ex=M.exit(p,MW,MH),back=M.smooth(M.seg(ms,3500,500));
+    var op=p>0?ex.designOpacity:1;if(ms>=1800)op=Math.max(op,back);
+    $('#t',e).style.opacity=op;pa.style.opacity=op;
+    var g=$('#g',e);
+    if(p>0&&p<1){var a=hex(cur[2]),c=hex(cur[1]);g.style.display='block';g.style.left=ex.mono.x+'px';g.style.top=ex.mono.y+'px';g.style.width=ex.mono.w+'px';g.style.height=ex.mono.h+'px';
+      g.style.background='rgb('+a.map(function(v,i){return Math.round(M.lerp(v,c[i],ex.colorMix))}).join(',')+')';}else g.style.display='none';
+  },0,'ongeveer 1 s · het monogram neemt alles mee');
+
+  // ---- afspelen, alleen zichtbare voorbeelden ----
+  var io=('IntersectionObserver' in window)?new IntersectionObserver(function(en){en.forEach(function(x){stages.forEach(function(s){if(s.el===x.target)s.vis=x.isIntersecting})})},{rootMargin:'80px'}):null;
+  stages.forEach(function(s){if(io)io.observe(s.el);else s.vis=true;s.update(s.t)});
+  var fitAll=function(){stages.forEach(function(s){s.fit()})};
+  window.addEventListener('resize',fitAll);fitAll();
+  setTimeout(fitAll,300);
+  var last=0;
+  function tick(ts){
+    var dt=last?Math.min(80,ts-last):0;last=ts;
+    stages.forEach(function(s){if(s.vis&&s.playing&&dt){s.t=(s.t+dt)%s.loop;s.update(s.t)}});
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+
+  var ms0=stages[0], btn=$('#aPlay'), seek=$('#aSeek');
+  function label(){btn.innerHTML=ms0.playing?'&#10074;&#10074; Pauze':'&#9654; Afspelen'}
+  btn.addEventListener('click',function(){ms0.playing=!ms0.playing;label()});
+  seek.addEventListener('input',function(){ms0.playing=false;ms0.t=+seek.value;label();ms0.update(ms0.t)});
+  label();
+  applyScheme(0);
+})();
+</script>
+</body></html>
