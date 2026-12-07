@@ -2623,7 +2623,7 @@ class Handler(SimpleHTTPRequestHandler):
                 return self._send_json_cookie(200, {"users": auth.list_users(), "rights": list(auth.RIGHTS), "me": me.get("id")})
             if parts == ["users"] and self.command == "POST":
                 b = self._read_json()
-                u, token = auth.create_user(b.get("email"), b.get("name"), b.get("access"), b.get("role", "user"))
+                u, token = auth.create_user(b.get("email"), b.get("name"), b.get("access"), b.get("role", "user"), b.get("expires", 0))
                 return self._send_json_cookie(200, {"user": auth.public_user(u), "inviteUrl": invite_url(token)})
             if len(parts) == 2 and parts[0] == "users" and self.command == "POST":
                 b = self._read_json()

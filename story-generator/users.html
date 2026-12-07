@@ -19,7 +19,7 @@
   .panel { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:20px; margin-bottom:22px; }
   h2 { margin:0 0 14px; font-size:16px; }
   label.f { display:block; font-size:11px; font-weight:700; letter-spacing:.4px; text-transform:uppercase; color:var(--dim); margin:0 0 5px; }
-  input[type=text], input[type=email] { width:100%; background:var(--bg); color:#fff; border:1px solid var(--line); border-radius:8px; padding:10px 12px; font:inherit; }
+  input[type=text], input[type=email], input[type=date] { width:100%; background:var(--bg); color:#fff; border:1px solid var(--line); border-radius:8px; padding:10px 12px; font:inherit; }
   input:focus { outline:none; border-color:var(--blue); box-shadow:0 0 0 3px rgba(61,90,254,.3); }
   .grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
   .rights { display:flex; flex-wrap:wrap; gap:8px; margin-top:6px; }
@@ -52,6 +52,7 @@
     <label class="f" style="margin-top:14px">Toegang tot</label>
     <div class="rights" id="nRights"></div>
     <label class="chip" style="margin-top:12px"><input type="checkbox" id="nAdmin"> Admin (alles, en beheert de gebruikers)</label>
+    <div style="margin-top:14px;max-width:260px"><label class="f" for="nExp">Account werkt tot en met (optioneel)</label><input type="date" id="nExp"></div>
     <div style="margin-top:16px"><button class="btn primary" id="nCreate" type="button">Uitnodiging maken</button></div>
     <div class="msg" id="nMsg"></div>
     <div class="invite" id="nInvite" hidden>
@@ -88,9 +89,12 @@
   function checked(container) { return Array.prototype.map.call(container.querySelectorAll('input:checked'), function (i) { return i.dataset.k; }); }
   chips($('nRights'), ['men'], function () {});
 
+  function dateVal(ts) { if (!ts) return ''; var d = new Date((ts - 1) * 1000), m = d.getMonth() + 1, dd = d.getDate(); return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (dd < 10 ? '0' : '') + dd; }
+  function endOf(v) { if (!v) return 0; var p = v.split('-'); return Math.floor(new Date(+p[0], +p[1] - 1, +p[2] + 1, 0, 0, 0).getTime() / 1000); }
   function fmt(ts) { if (!ts) return 'nog niet'; var d = new Date(ts * 1000); return d.toLocaleDateString('nl-NL', { day: 'numeric', month: 'short', year: 'numeric' }) + ' ' + d.toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' }); }
   function status(u) {
     if (u.disabled) return '<span class="tag bad">Uitgezet</span>';
+    if (u.expired) return '<span class="tag bad">Verlopen</span>';
     if (u.pending) return '<span class="tag warn">' + (u.inviteExpired ? 'Uitnodiging verlopen' : 'Uitnodiging open') + '</span>';
     return '<span class="tag ok">Actief</span>';
   }
@@ -98,7 +102,8 @@
     $('rows').innerHTML = users.map(function (u) {
       return '<tr data-id="' + u.id + '"><td class="who"><b>' + esc(u.name) + (u.role === 'admin' ? ' <span class="tag adm">Admin</span>' : '') + '</b><small>' + esc(u.email) + '</small></td>' +
         '<td><div class="rights" data-rights></div></td>' +
-        '<td>' + status(u) + '<div class="dim" style="margin-top:6px">Laatst ingelogd: ' + fmt(u.lastLogin) + '</div></td>' +
+        '<td>' + status(u) + '<div class="dim" style="margin-top:6px">Laatst ingelogd: ' + fmt(u.lastLogin) + '</div>' +
+        (u.role === 'admin' ? '' : '<div style="margin-top:8px"><label class="f">Werkt tot en met</label><input type="date" data-exp value="' + dateVal(u.expires) + '" style="padding:6px 8px"></div>') + '</td>' +
         '<td><div class="acts"><button class="btn small" data-act="link">' + (u.pending ? 'Nieuwe link' : 'Wachtwoord opnieuw instellen') + '</button>' +
         (u.id === meId ? '' : '<button class="btn small" data-act="toggle">' + (u.disabled ? 'Aanzetten' : 'Uitzetten') + '</button><button class="btn small danger" data-act="delete">Verwijderen</button>') + '</div></td></tr>';
     }).join('');
@@ -108,6 +113,10 @@
         var acc = checked(row.querySelector('[data-rights]'));
         api('POST', '/api/admin/users/' + u.id, { access: acc }).then(function (j) { users = j.users; $('tMsg').className = 'msg ok'; $('tMsg').textContent = 'Opgeslagen.'; }).catch(showT);
       }, u.role === 'admin');
+      var ex = row.querySelector('[data-exp]');
+      if (ex) ex.addEventListener('change', function () {
+        api('POST', '/api/admin/users/' + u.id, { expires: endOf(ex.value) }).then(function (j) { users = j.users; $('tMsg').className = 'msg ok'; $('tMsg').textContent = ex.value ? 'Account werkt tot en met ' + ex.value + '.' : 'Einddatum verwijderd.'; render(); }).catch(showT);
+      });
       row.querySelectorAll('[data-act]').forEach(function (b) { b.addEventListener('click', function () { act(u, b.dataset.act); }); });
     });
   }
@@ -131,8 +140,8 @@
   $('nCreate').addEventListener('click', function () {
     $('nMsg').className = 'msg'; $('nMsg').textContent = '';
     var email = $('nEmail').value;
-    api('POST', '/api/admin/users', { name: $('nName').value, email: email, access: checked($('nRights')), role: $('nAdmin').checked ? 'admin' : 'user' })
-      .then(function (j) { showInvite(j.inviteUrl, email); $('nName').value = ''; $('nEmail').value = ''; $('nAdmin').checked = false; load(); })
+    api('POST', '/api/admin/users', { name: $('nName').value, email: email, access: checked($('nRights')), role: $('nAdmin').checked ? 'admin' : 'user', expires: $('nAdmin').checked ? 0 : endOf($('nExp').value) })
+      .then(function (j) { showInvite(j.inviteUrl, email); $('nName').value = ''; $('nEmail').value = ''; $('nAdmin').checked = false; $('nExp').value = ''; load(); })
       .catch(function (e) { $('nMsg').className = 'msg err'; $('nMsg').textContent = e.message; });
   });
   function load() { api('GET', '/api/admin/users').then(function (j) { users = j.users; meId = j.me; render(); }).catch(showT); }

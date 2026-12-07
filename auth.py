@@ -163,6 +163,22 @@ def parse_cookie(header):
     return ""
 
 
+def _expired(u):
+    """An account can have an end date ("expires", epoch seconds); admins never expire."""
+    e = u.get("expires") or 0
+    return bool(e) and u.get("role") != "admin" and e < time.time()
+
+
+def _clean_expires(v):
+    try:
+        v = int(v or 0)
+    except (TypeError, ValueError):
+        raise ValueError("Dat is geen geldige einddatum.")
+    if v < 0:
+        raise ValueError("Dat is geen geldige einddatum.")
+    return v
+
+
 def user_from_token(token):
     if not token:
         return None
@@ -171,7 +187,7 @@ def user_from_token(token):
         if not s or s["exp"] < time.time():
             return None
         u = _state["users"].get(s["uid"])
-        return u if u and not u.get("disabled") else None
+        return u if u and not u.get("disabled") and not _expired(u) else None
 
 
 def cookie_header(token, secure, clear=False):
@@ -222,6 +238,8 @@ def login(email, password, ip):
         note_fail(key)
         raise ValueError("E-mailadres of wachtwoord klopt niet.")
     clear_fails(key)
+    if _expired(u):
+        raise ValueError("Dit account is verlopen. Vraag de admin om het te verlengen.")
     return new_session(u["id"]), u
 
 
@@ -235,7 +253,7 @@ def _new_invite(u):
     return token
 
 
-def create_user(email, name, access, role="user"):
+def create_user(email, name, access, role="user", expires=0):
     email = (email or "").strip().lower()
     if not re.match(r"^[^@\s]+@[^@\s]+\.[^@\s]+$", email):
         raise ValueError("Dat is geen geldig e-mailadres.")
@@ -244,7 +262,8 @@ def create_user(email, name, access, role="user"):
             raise ValueError("Er is al een account met dit e-mailadres.")
         uid = secrets.token_hex(6)
         u = {"id": uid, "email": email, "name": (name or "").strip()[:80] or email.split("@")[0], "role": "admin" if role == "admin" else "user",
-             "access": _clean_access(access), "salt": "", "hash": "", "created": int(time.time()), "lastLogin": 0, "disabled": False, "invite": None}
+             "access": _clean_access(access), "salt": "", "hash": "", "created": int(time.time()), "lastLogin": 0, "disabled": False, "invite": None,
+             "expires": 0 if role == "admin" else _clean_expires(expires)}
         token = _new_invite(u)
         _state["users"][uid] = u
         _save()
@@ -279,6 +298,10 @@ def update_user(uid, patch, acting_id):
             if role != "admin" and u["role"] == "admin" and not _admins_left(uid):
                 raise ValueError("Er moet minstens één admin overblijven.")
             u["role"] = role
+        if "expires" in patch:
+            if u["role"] == "admin":
+                raise ValueError("Een admin-account kan niet verlopen.")
+            u["expires"] = _clean_expires(patch["expires"])
         if "disabled" in patch:
             dis = bool(patch["disabled"])
             if dis and u["role"] == "admin" and not _admins_left(uid):
@@ -313,7 +336,8 @@ def list_users():
         for u in sorted(_state["users"].values(), key=lambda x: (x["role"] != "admin", x["email"])):
             inv = u.get("invite")
             out.append({**public_user(u), "disabled": bool(u.get("disabled")), "lastLogin": u.get("lastLogin", 0), "created": u.get("created", 0),
-                        "pending": bool(inv) and not u.get("hash"), "inviteExpired": bool(inv) and inv["exp"] < now})
+                        "pending": bool(inv) and not u.get("hash"), "inviteExpired": bool(inv) and inv["exp"] < now,
+                        "expires": u.get("expires", 0), "expired": _expired(u)})
         return out
 
 
