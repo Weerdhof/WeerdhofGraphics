@@ -993,7 +993,20 @@
       dyn.DATUM = async (c) => { text(c, d.date || '', 61.16, 852, '400 53px "MeticulaR"', col); };
       dyn.TIJD = async (c) => { text(c, d.time || '', 61.16, 1004, '800 175px "MeticulaXB"', col); };
     }
-    await ThumbScene.renderScene(ctx, scene, SCENES[kind], { dynamic: dyn, groups });
+    // "Algemeen" (Next kinds): the whole right side is one cream surface with only the HandbalNL logo (no swoosh, stripes or MEN/WOMEN)
+    let visible;
+    if (K.next && d.general) {
+      const SIDE = K.men ? ['Vorm 8', 'Rechthoek 1 kopie 2', 'Vorm 4', 'MEN'] : ['Vorm 5', 'Rechthoek 1 kopie 2', 'Vorm 4', 'WOMEN'];
+      visible = { 'HandbalNL - Logo RGB - Secundair - SuperCup - Zwart': false };
+      SIDE.forEach(n => { visible[n] = false; });
+      ctx.fillStyle = K.men ? 'rgb(247,222,218)' : 'rgb(240,231,253)';
+      ctx.fillRect(1700, 0, W - 1700, H);
+    }
+    await ThumbScene.renderScene(ctx, scene, SCENES[kind], { dynamic: dyn, groups, visible });
+    if (visible) {
+      const lg = await ThumbScene.loadImg(SCENES[kind] + '/10_HandbalNL___Logo_RGB___Secunda.png');
+      if (lg) { const lw = 520, lh = lw * 124 / 455; ctx.drawImage(lg, 1154 + (W - 1154 - lw) / 2, (H - lh) / 2, lw, lh); }
+    }
   }
 
   // ---------- State ----------
@@ -1178,7 +1191,8 @@
         <div class="field"><label for="thAwayName">Naam uit</label><input type="text" id="thAwayName" value="${esc(d.awayName)}"></div>
         <div class="field"><label for="thDate">Datum</label><input type="text" id="thDate" value="${esc(d.date)}"></div>
         <div class="field"><label for="thTime">Aanvang</label><input type="text" id="thTime" value="${esc(d.time)}"></div>
-        <button class="btn btn-link" id="thSwap" type="button">⇄ Thuis en uit omdraaien</button></div>`;
+        <button class="btn btn-link" id="thSwap" type="button">⇄ Thuis en uit omdraaien</button>
+        <label class="hnl-check" style="margin-top:10px"><input type="checkbox" id="thGeneral"${d.general ? ' checked' : ''}> Algemeen: rechterkant helemaal crèmewit met alleen het HandbalNL-logo</label></div>`;
     } else {
       const cfg = cur.kind === 'shl' ? MEN : WOMEN;
       const dayOpts = cur.days.map(x => `<option value="${x.key}"${String(d.dayKey) === String(x.key) ? ' selected' : ''}>${esc(dayLabel(x))}</option>`).join('');
@@ -1228,6 +1242,7 @@
     on('thTime', 'input', (e) => set({ time: e.target.value }));
     on('thTitle', 'input', (e) => set({ title: e.target.value }));
     on('thLabel', 'input', (e) => set({ label: e.target.value }));
+    on('thGeneral', 'change', (e) => set({ general: e.target.checked }));
     on('thSwap', 'click', () => set({ home: d.away, away: d.home, homeName: d.awayName, awayName: d.homeName }, true));
     on('thDay', 'change', (e) => { const day = cur.days.find(x => String(x.key) === e.target.value); if (day) { d.dayKey = day.key; pickFixture(day.items[0]); scheduleRender(); scheduleSave(); buildControls(); } });
     on('thMatch', 'change', (e) => { const day = cur.days.find(x => String(x.key) === String(d.dayKey)); const f = day && day.items.find(x => `${x.month * 100 + x.day}|${x.hc}-${x.ac}` === e.target.value); if (f) { pickFixture(f); scheduleRender(); scheduleSave(); buildControls(); } });
@@ -1633,11 +1648,11 @@
         clubs: clubs(WOMEN), example: '/api/thumbnail?kind=shlw&home=FOR&away=VEN&date=2026-11-14&time=19:00&json=1' },
       nextmen: { title: 'HandbalNL Next men thumbnail', size: '1920x1080',
         required: { home: 'home club: id or name (see clubs)', away: 'away club: id or name' },
-        optional: { date: 'YYYY-MM-DD or DD-MM, written as "zaterdag 14 november"', dateText: 'own date text instead of date', time: 'HH:MM, default 20:00', homeName: 'name on the image, default the club name', awayName: 'name on the image' },
+        optional: { date: 'YYYY-MM-DD or DD-MM, written as "zaterdag 14 november"', dateText: 'own date text instead of date', time: 'HH:MM, default 20:00', homeName: 'name on the image, default the club name', awayName: 'name on the image', general: '1 = general version: the whole right side is plain cream with only the HandbalNL logo' },
         clubs: nextClubs.map(c => ({ code: c.id, name: SETTINGS.label('hnl:' + c.id, c.label || c.name || c.id) })), example: '/api/thumbnail?kind=nextmen&home=artemis&away=dws&date=2026-11-14&time=20:00&json=1' },
       nextwomen: { title: 'HandbalNL Next women thumbnail', size: '1920x1080',
         required: { home: 'home club: id or name', away: 'away club: id or name' },
-        optional: { date: 'YYYY-MM-DD or DD-MM', dateText: 'own date text', time: 'HH:MM, default 20:15', homeName: 'name on the image', awayName: 'name on the image' },
+        optional: { date: 'YYYY-MM-DD or DD-MM', dateText: 'own date text', time: 'HH:MM, default 20:15', homeName: 'name on the image', awayName: 'name on the image', general: '1 = general version: the whole right side is plain cream with only the HandbalNL logo' },
         clubs: nextClubs.map(c => ({ code: c.id, name: SETTINGS.label('hnl:' + c.id, c.label || c.name || c.id) })), example: '/api/thumbnail?kind=nextwomen&home=dalfsen&away=bfc&date=2026-11-14&time=20:15&json=1' },
       lvlm: { title: 'Lotto Volley League men thumbnail', size: '1920x1080',
         required: { home: 'home club: crest code or full club name', away: 'away club: crest code or full club name', 'dt  or  date + time': 'dt = "16/10 - 20:30", or date (YYYY-MM-DD or DD-MM) and time (HH:MM). Without them the match is looked up in the programme' },
@@ -1731,7 +1746,7 @@
         if (!home || !away) throw apiErr(`onbekende club (home=${p.home}, away=${p.away}); beschikbaar: ${nextClubs.map(c => c.id).join(', ')}`);
         d = nextDefaults(kind);
         const dateText = dm ? (() => { const dt = seasonDate(dm.day, dm.month); return `${DAYS_NL_LOWER[dt.getDay()]} ${dm.day} ${MONTHS_NL_LOWER[dm.month - 1]}`; })() : (p.dateText || d.date);
-        Object.assign(d, { home, away, homeName: p.homeName || SETTINGS.name('hnl:' + home, (nextById[home] || {}).name || home), awayName: p.awayName || SETTINGS.name('hnl:' + away, (nextById[away] || {}).name || away), date: dateText, time: p.time || d.time });
+        Object.assign(d, { home, away, homeName: p.homeName || SETTINGS.name('hnl:' + home, (nextById[home] || {}).name || home), awayName: p.awayName || SETTINGS.name('hnl:' + away, (nextById[away] || {}).name || away), date: dateText, time: p.time || d.time, general: /^(1|true|yes|ja)$/i.test(String(p.general || '')) });
         if (dm) { d.day = dm.day; d.month = dm.month; }
       } else {
         const cfg = kind === 'shl' ? MEN : WOMEN;
