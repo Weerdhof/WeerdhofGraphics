@@ -1004,8 +1004,14 @@
     }
     await ThumbScene.renderScene(ctx, scene, SCENES[kind], { dynamic: dyn, groups, visible });
     if (visible) {
-      const lg = await ThumbScene.loadImg(SCENES[kind] + '/10_HandbalNL___Logo_RGB___Secunda.png');
-      if (lg) { const lw = 520, lh = lw * 124 / 455; ctx.drawImage(lg, 1154 + (W - 1154 - lw) / 2, (H - lh) / 2, lw, lh); }
+      const lg = await ThumbScene.loadImg('assets/hnl/logo-plain.png');      // just "HandbalNL", without "next handball league"
+      if (lg) {
+        const lw = 600, lh = lw * lg.height / lg.width;
+        const tmp = document.createElement('canvas'); tmp.width = lg.width; tmp.height = lg.height;
+        const t = tmp.getContext('2d'); t.drawImage(lg, 0, 0);
+        t.globalCompositeOperation = 'source-in'; t.fillStyle = K.men ? 'rgb(255,91,26)' : 'rgb(184,124,255)'; t.fillRect(0, 0, tmp.width, tmp.height);
+        ctx.drawImage(tmp, 1154 + (W - 1154 - lw) / 2, (H - lh) / 2, lw, lh);
+      }
     }
   }
 
