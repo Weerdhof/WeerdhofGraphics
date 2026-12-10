@@ -288,6 +288,7 @@
       cur.data.kind = 'h2h';
       if (!PLAYERS.loaded) await loadPlayers();
       if (k !== keyOf()) return;
+      if (isDuo(cur.data)) cur.data.players.forEach(p => { const x = p.pid && PLAYERS.list.find(y => y.id === p.pid); if (x && p.rank === x.rank && p.result === x.result) Object.assign(p, statsFor(x, true)); });   // untouched single numbers -> double numbers
       cur.loaded = true; lastSaved = data ? snapshot() : ''; setSave(data ? 'saved' : 'idle');
       buildControls(); scheduleRender(); if (modalOpen) buildModal();
       return;
@@ -310,10 +311,14 @@
     PLAYERS.loaded = true;
   }
   const playerSelect = (i, p) => `<select class="nk-libsel" data-i="${i}"><option value="">Zelf invullen</option>${PLAYERS.list.map(x => `<option value="${esc(x.id)}"${p.pid === x.id ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select>`;
+  // a double shows the double ranking and double result of the player, a single the single ones
+  const statsFor = (x, duo) => (duo ? { rank: x.drank || '–', result: x.dresult || '–' } : { rank: x.rank, result: x.result });
+  // after switching between single and double: refill the players that were picked from the list
+  function syncPlayers(d) { d.players.forEach(p => { const x = p.pid && PLAYERS.list.find(y => y.id === p.pid); if (x) Object.assign(p, { age: x.age }, statsFor(x, isDuo(d))); }); }
   function pickPlayer(i, id) {
     const d = cur.data; if (!d) return;
     const x = id && PLAYERS.list.find(y => y.id === id), p = d.players[i];
-    if (x) Object.assign(p, { pid: x.id, name: x.name, age: x.age, rank: x.rank, result: x.result }); else p.pid = '';
+    if (x) Object.assign(p, { pid: x.id, name: x.name, age: x.age }, statsFor(x, isDuo(d))); else p.pid = '';
     scheduleRender(); scheduleSave(); refreshSummary(); if (modalOpen) buildModalH2h();
   }
 
@@ -394,7 +399,7 @@
     bindRoundChips();
     on('nkOpenForm', 'click', openModal);
     on('nkHoldFix', 'click', holdFix); on('nkHoldOther', 'click', () => { const s = $('nkSlot'); if (s) s.focus(); });
-    document.querySelectorAll('#nkFormat [data-f]').forEach(b => b.addEventListener('click', () => { d.format = b.dataset.f; ensurePlayers(d); scheduleRender(); scheduleSave(); buildControlsH2h(); if (modalOpen) buildModal(); }));
+    document.querySelectorAll('#nkFormat [data-f]').forEach(b => b.addEventListener('click', () => { d.format = b.dataset.f; ensurePlayers(d); syncPlayers(d); scheduleRender(); scheduleSave(); buildControlsH2h(); if (modalOpen) buildModal(); }));
     document.querySelectorAll('#nkControls .nk-libsel').forEach(el => el.addEventListener('change', () => pickPlayer(+el.dataset.i, el.value)));
     document.querySelectorAll('#nkBg [data-b]').forEach(b => b.addEventListener('click', () => set({ bg: b.dataset.b }, true)));
     document.querySelectorAll('#nkFmt [data-f]').forEach(b => b.addEventListener('click', () => { exportFmt = b.dataset.f; if (exportFmt === 'jpeg' && d.bg !== 'scherm') set({ bg: 'scherm' }, true); else buildControlsH2h(); }));
