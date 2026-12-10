@@ -102,14 +102,8 @@ body.nk-open #nkApp { display: flex; }
 #nkApp .nk-hold { margin: 0 0 14px; padding: 12px 14px; border: 1px solid rgba(255,179,71,.6); background: rgba(255,179,71,.1); border-radius: 10px; }
 #nkApp .nk-hold p { margin: 6px 0 10px; font-size: 13px; color: var(--text-dim); }
 
-/* player library */
-.nk-liblist { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; max-height: 260px; overflow-y: auto; }
-.nk-librow { display: flex; gap: 6px; }
-.nk-librow input { flex: 1; }
-.nk-libdel { width: 34px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: #fff; cursor: pointer; }
-.nk-libdel:hover { border-color: #ff6b8b; color: #ff6b8b; }
-.nk-file { display: inline-block; cursor: pointer; }
-#nkApp .nk-libsel, .nk-modal .nk-libsel { width: 100%; }
+/* player select */
+.nk-libsel { width: 100%; }
 
 /* round quick-picks */
 .nk-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
