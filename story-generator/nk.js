@@ -182,7 +182,7 @@
   // a long result ("Kwalificatie kwartfinale + Hoofd Halve finale") goes on two lines at a slightly smaller size instead of being squeezed flat
   function resultLines(ctx, v, maxW) {
     const one = textWidth(ctx, v, H2H.statSize, 500, H2H.valSx);
-    if (one <= maxW * 1.12) return { size: H2H.statSize, lines: [v] };
+    if (one <= maxW * 1.22) return { size: H2H.statSize, lines: [v] };
     const words = v.split(/\s+/); let best = null;
     for (let k = 1; k < words.length; k++) {
       const a = words.slice(0, k).join(' '), b = words.slice(k).join(' ');
