@@ -89,3 +89,15 @@ body.nk-open #nkApp { display: flex; }
 .nk-rng { display: grid; grid-template-columns: 110px 1fr; align-items: center; gap: 10px; margin: 0; font-size: 12px; font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--text-dim); }
 .nk-rng input { width: 100%; accent-color: var(--accent); }
 .nk-modal .hnl-check { text-transform: none; letter-spacing: 0; font-size: 13px; font-weight: 500; color: var(--text); display: flex; gap: 8px; align-items: flex-start; }
+
+/* several matches per programme: order buttons, the add button, the "other kind" notice */
+.nk-ord { display: inline-flex; gap: 4px; margin-left: auto; }
+.nk-ord button { width: 28px; height: 28px; border-radius: 6px; border: 1px solid var(--line); background: transparent; color: #fff; font: 700 13px "Open Sans", Arial, sans-serif; cursor: pointer; padding: 0; }
+.nk-ord button:hover:not(:disabled) { border-color: #fff; }
+.nk-ord button:disabled { opacity: .3; cursor: default; }
+.nk-ord .nk-del:hover:not(:disabled) { border-color: #ff6b8b; color: #ff6b8b; }
+.nk-mcard header { flex-wrap: wrap; }
+.nk-dform .nk-add { grid-column: 1 / -1; padding: 14px; border-style: dashed; }
+#nkApp .nk-sumrow.shown b { box-shadow: 0 0 0 3px rgba(255,80,0,.35); }
+#nkApp .nk-hold { margin: 0 0 14px; padding: 12px 14px; border: 1px solid rgba(255,179,71,.6); background: rgba(255,179,71,.1); border-radius: 10px; }
+#nkApp .nk-hold p { margin: 6px 0 10px; font-size: 13px; color: var(--text-dim); }

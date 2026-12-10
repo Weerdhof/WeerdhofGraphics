@@ -54,11 +54,11 @@
   const TOPS = [['aanvang', 'Aanvang om …'], ['gevolgd', 'Gevolgd door'], ['nietvoor', 'Niet voor … uur'], ['gevolgdniet', 'Gevolgd door (niet voor …)'], ['eigen', 'Eigen tekst'], ['geen', 'Geen tekst']];
   const CATS = ['HE', 'DE', 'HD', 'DD', 'GD', 'G-TENNIS', 'ROLSTOEL HE', 'ROLSTOEL DE', 'ROLSTOEL DD', 'QUAD'];
   const ROUNDS = ['POULE', '1/8 FINALE', 'KWARTFINALE', 'HALVE FINALE', 'TROOSTFINALE', 'FINALE'];
-  const topText = (c) => {
+  const topText = (c, asTop) => {
     const t = (c.time || '').trim();
     switch (c.top) {
       case 'aanvang': return `Aanvang om ${t}`;
-      case 'gevolgd': return 'Gevolgd door';
+      case 'gevolgd': return asTop ? 'Volgende wedstrijd' : 'Gevolgd door';   // the top card of a version has nothing before it: "Volgende wedstrijd" (display only)
       case 'nietvoor': return `Niet voor ${t} uur`;
       case 'gevolgdniet': return `Gevolgd door (Niet voor ${t})`;
       case 'eigen': return c.topText || '';
@@ -77,11 +77,14 @@
     Object.assign(cards[1], { a1: 'Botic v/d Zandschulp', b1: 'Tom v/d Weerdhof', title: 'Halve finale #2' });
     Object.assign(cards[2], { top: 'nietvoor', a1: 'Tallon Griekspoor', b1: 'Tom Enthoven', title: 'Halve finale #2' });
     Object.assign(cards[3], { cat: 'G-TENNIS', round: 'FINALE', a1: 'Johan Braber', b1: 'Herman v/d Brink', title: 'Halve finale #2' });
-    return { v: 1, title: 'PROGRAMMA', court: (SLOT_DEFS[(slot || 1) - 1] || SLOT_DEFS[0])[0], courtText: '', event: 'NK TENNIS 2026', bg: 'transparent', deco: true, tvLogo: true, cards };
+    return { v: 1, title: 'PROGRAMMA', day: '', court: (SLOT_DEFS[(slot || 1) - 1] || SLOT_DEFS[0])[0], courtText: '', event: 'NK TENNIS 2026', bg: 'transparent', deco: true, tvLogo: true, cards };
   }
 
-  // the matches that are switched on, in order: they fill the card positions from the top
-  const active = (d) => d.cards.filter(c => c.on !== false).slice(0, 4);
+  // the matches that are switched on, in order. The list is unlimited; one image shows at most 4 of them.
+  // Version N starts at match N and shows up to 4 matches, so a day of 6 matches gives 6 versions (4, 4, 4, 3, 2, 1 cards).
+  const active = (d) => d.cards.filter(c => c.on !== false);
+  const verCount = (d) => Math.max(1, active(d).length);
+  const verCards = (d, v) => active(d).slice(v - 1, v - 1 + 4);
 
   // ---------- Drawing ----------
   // text squeezed horizontally by `sx` (and further to fit maxW), anchored left / centre / right at x
@@ -103,7 +106,7 @@
   async function drawCard(ctx, d, c, i) {
     const top = CARD_TOPS[i], card = await loadImg(ART.card[0]), vs = await loadImg(ART.vs[0]);
     if (card) ctx.drawImage(card, CARD_X, top);
-    const tt = topText(c);
+    const tt = topText(c, i === 0);
     drawText(ctx, tt, CARD_CX, top + 41.5, { size: 29.1, weight: 700, sx: SCALE.bold, align: 'center', maxW: 590 });
     drawText(ctx, catLine(d, c), CARD_CX, top + 193, { size: 29.1, weight: 300, sx: SCALE.light, align: 'center', maxW: 590 });
     if (c.mode === 'titel') {
@@ -126,7 +129,7 @@
     drawText(ctx, str, right, baseline, { size, weight, sx, align: 'right', maxW, color: '#ffffff', shadow: { c: 'rgba(255,255,255,.35)', b: 14, x: 0, y: 0 } });
   }
 
-  async function renderProg(ctx, d) {
+  async function renderProg(ctx, d, ver) {
     await fontsReady;
     ctx.clearRect(0, 0, W, H);
     if (d.bg === 'scherm') { const bg = await loadImg(ART.bg[0]); if (bg) ctx.drawImage(bg, 0, 0, W, H); }
@@ -136,7 +139,7 @@
     else drawTitleText(ctx, (d.title || '').toUpperCase(), 846, 517, 131, 800, 0.9, 631);
     if (d.court === 'eigen') { if ((d.courtText || '').trim()) drawTitleText(ctx, d.courtText.trim().toUpperCase(), 844, 579, 57, 700, 0.9, 520); }
     else if (COURTS[d.court]) { const [f, x, y] = COURTS[d.court], im = await loadImg(f); if (im) ctx.drawImage(im, x, y); }
-    const act = active(d);
+    const act = verCards(d, ver || 1);
     for (let i = 0; i < act.length; i++) await drawCard(ctx, d, act[i], i);
     if (d.tvLogo) { const im = await loadImg(ART.logo[0]); if (im) ctx.drawImage(im, ART.logo[1], ART.logo[2]); }
   }
@@ -200,13 +203,14 @@
     const lg = await loadImg(H2H.logo[0]); if (lg) ctx.drawImage(lg, H2H.logo[1], H2H.logo[2]);
     drawH2hTitle(ctx, h2hTitle(d));
   }
-  const renderTo = (ctx, d) => (d.kind === 'h2h' ? renderH2h(ctx, d) : renderProg(ctx, d));
+  const renderTo = (ctx, d, ver) => (d.kind === 'h2h' ? renderH2h(ctx, d) : renderProg(ctx, d, ver));
 
   // ---------- State ----------
   // two storage places per court (e.g. the first and the second programme of a court); a new one starts on its own court
   const SLOT_DEFS = [['centrecourt', 1], ['centrecourt', 2], ['court1', 1], ['court1', 2], ['rolstoelarena', 1], ['rolstoelarena', 2]];
   const SLOTS = SLOT_DEFS.length, H2H_SLOTS = 4;
-  const cur = { kind: 'programma', slot: 1, data: null, loaded: false, photos: [null, null] };
+  const cur = { kind: 'programma', slot: 1, data: null, loaded: false, photos: [null, null], ver: 1, hold: null };
+  const curVer = () => (cur.data && !isH2h() ? Math.min(Math.max(1, cur.ver | 0), verCount(cur.data)) : 1);
   const isH2h = () => cur.kind === 'h2h';
   let renderTimer = 0, saveTimer = 0, lastSaved = '';
   const $ = (id) => document.getElementById(id);
@@ -223,7 +227,7 @@
     if (!cur.data) return;
     if (rendering) { again = true; return; }
     rendering = true;
-    try { await renderTo(canvas().getContext('2d'), cur.data); mirror(); } finally { rendering = false; }
+    try { await renderTo(canvas().getContext('2d'), cur.data, curVer()); mirror(); } finally { rendering = false; }
     if (again) { again = false; render(); }
   }
   const scheduleRender = () => { clearTimeout(renderTimer); renderTimer = setTimeout(render, 30); };
@@ -234,23 +238,28 @@
     el.dataset.state = state;
     el.textContent = { saving: 'Opslaan…', saved: '✓ Opgeslagen op de server', error: '✗ Opslaan mislukt', loading: 'Laden…', pending: 'Wijzigingen…', idle: '' }[state] || '';
   }
-  function scheduleSave() { if (!cur.loaded) return; setSave('pending'); clearTimeout(saveTimer); saveTimer = setTimeout(flushSave, 800); }
+  // never write the data of one kind under the key of the other, and never overwrite an item that is on hold (see the notice)
+  const saveable = () => cur.loaded && !cur.hold && cur.data && ((cur.data.kind === 'h2h') === isH2h());
+  function scheduleSave() { if (!saveable()) return; setSave('pending'); clearTimeout(saveTimer); saveTimer = setTimeout(flushSave, 800); }
   function flushSave() {
     clearTimeout(saveTimer); saveTimer = 0;
-    if (!cur.loaded) return Promise.resolve();
+    if (!saveable()) return Promise.resolve();
     const json = snapshot(); if (json === lastSaved) return Promise.resolve();
     const k = keyOf(); lastSaved = json; setSave('saving');
     return fetch('/api/item?key=' + enc(k), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: json })
       .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); if (k === keyOf()) setSave('saved'); })
       .catch(() => { lastSaved = ''; setSave('error'); });
   }
-  window.addEventListener('pagehide', () => { if (cur.loaded && snapshot() !== lastSaved) fetch('/api/item?key=' + enc(keyOf()), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: snapshot(), keepalive: true }).catch(() => {}); });
+  window.addEventListener('pagehide', () => { if (saveable() && snapshot() !== lastSaved) fetch('/api/item?key=' + enc(keyOf()), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: snapshot(), keepalive: true }).catch(() => {}); });
 
   async function loadItem() {
-    cur.loaded = false; cur.data = null; cur.photos = [null, null]; lastSaved = ''; setSave('loading');
+    cur.loaded = false; cur.data = null; cur.photos = [null, null]; lastSaved = ''; cur.hold = null; cur.ver = 1; setSave('loading');
     const k = keyOf(); let data = null;
     try { const r = await fetch('/api/item?key=' + enc(k), { cache: 'no-store' }); if (r.ok) { const j = await r.json(); if (j && j.data) data = j.data; } } catch (e) { /* offline: start fresh */ }
     if (k !== keyOf()) return;
+    // an item that holds the data of the other kind (an older bug): keep it untouched until the user decides (see holdHtml)
+    const alien = data && (isH2h() ? !Array.isArray(data.players) : (data.kind === 'h2h' || Array.isArray(data.players)));
+    if (alien) { cur.hold = { key: k, data }; data = null; }
     if (isH2h()) {
       const base = defaultsH2h();
       cur.data = Object.assign(base, data || {});
@@ -264,7 +273,9 @@
     }
     const base = defaults(cur.slot);
     cur.data = Object.assign(base, data || {});
-    cur.data.cards = base.cards.map((b, i) => Object.assign(b, ((data && data.cards) || [])[i] || {}));   // a saved item may have fewer fields
+    const saved = data && Array.isArray(data.cards) && data.cards.length ? data.cards : null;   // any number of matches; an older item has 4
+    cur.data.cards = saved ? saved.map((c, i) => Object.assign(base.cards[i] || newCard(i), c)) : base.cards;   // a saved item may have fewer fields
+    if (typeof cur.data.day !== 'string') cur.data.day = '';
     if (data && data.count != null) { cur.data.cards.forEach((c, i) => { if (!(data.cards && data.cards[i] && data.cards[i].on != null)) c.on = i < data.count; }); delete cur.data.count; }
     cur.loaded = true; lastSaved = data ? snapshot() : ''; setSave(data ? 'saved' : 'idle');
     buildControls(); scheduleRender(); if (modalOpen) buildModal();
@@ -343,13 +354,29 @@
   const cardSummary = (c) => (c.mode === 'titel' ? (c.title || '').toUpperCase() || '—' : (names(c.a1, c.a2) || '—') + '  vs  ' + (names(c.b1, c.b2) || '—'));
   const cardMeta = (d, c) => [topText(c), catLine(d, c).replace(/^.* - /, '')].filter(Boolean).join(' · ');
   function summaryHtml(d) {
-    return d.cards.map((c, i) => `<div class="nk-sumrow${c.on === false ? ' off' : ''}"><b>${i + 1}</b><span><em>${esc(cardSummary(c))}</em><small>${c.on === false ? 'Uit: staat niet op de afbeelding' : esc(cardMeta(d, c))}</small></span></div>`).join('');
+    const shown = verCards(d, curVer());
+    return d.cards.map((c, i) => `<div class="nk-sumrow${c.on === false ? ' off' : ''}${shown.includes(c) ? ' shown' : ''}"><b>${i + 1}</b><span><em>${esc(cardSummary(c))}</em><small>${c.on === false ? 'Uit: staat niet op de afbeelding' : esc(cardMeta(d, c))}${shown.includes(c) ? ' · in beeld' : ''}</small></span></div>`).join('');
+  }
+  const DAYS = ['Maandag', 'Dinsdag', 'Woensdag', 'Donderdag', 'Vrijdag', 'Zaterdag', 'Zondag'];
+  const verOptions = (d) => { const n = verCount(d); return Array.from({ length: n }, (_, i) => `<option value="${i + 1}"${i + 1 === curVer() ? ' selected' : ''}>Versie ${i + 1} van ${n} · ${verCards(d, i + 1).length} ${verCards(d, i + 1).length === 1 ? 'kaart' : 'kaarten'}</option>`).join(''); };
+  function fillVer() { ['nkVer', 'nkMVer'].forEach(id => { const el = $(id); if (el && cur.data && !isH2h()) { cur.ver = curVer(); el.innerHTML = verOptions(cur.data); } }); const b = $('nkExportAll'); if (b && cur.data && !isH2h()) b.textContent = `Exporteer alle versies (${verCount(cur.data)}, in één zip)`; }
+  // an item that holds the data of the other kind is left untouched until the user chooses (see loadItem)
+  function holdHtml() {
+    if (!cur.hold) return '';
+    return `<div class="nk-hold"><b>Let op: deze opslagplek bevat gegevens van het andere onderdeel</b><p>Op de server staat onder ${esc(cur.hold.key)} een ${isH2h() ? 'programma' : 'head to head'}. Er wordt niets overschreven en niets opgeslagen zolang je niet kiest. Je ziet nu een lege opzet.</p><button class="btn" id="nkHoldFix" type="button">Bewaar een kopie en begin leeg</button><button class="btn btn-link" id="nkHoldOther" type="button">Kies een andere opslagplek</button></div>`;
+  }
+  async function holdFix() {
+    const h = cur.hold; if (!h) return;
+    const bk = `nk:backup:${h.key.replace(/^nk:/, '')}:${Date.now()}`;
+    const r = await fetch('/api/item?key=' + enc(bk), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: 'nk-backup', v: 1, from: h.key, data: h.data }) });
+    if (!r.ok) { setSave('error'); return; }
+    cur.hold = null; lastSaved = ''; buildControls(); scheduleSave();
   }
   const h2hSummary = (d) => d.players.map((p, i) => `<div class="nk-sumrow"><b>${i + 1}</b><span><em>${esc((p.name || '').trim() || '—')}</em><small>${esc([p.age, p.rank, p.result].filter(x => x && x.trim()).join(' · ') || '—')} · ${p.hasPhoto ? 'foto ✓' : 'nog geen foto'}</small></span></div>`).join('');
   function buildControlsH2h() {
     const box = $('nkControls'); if (!box || !cur.data) return;
     const d = cur.data;
-    box.innerHTML = `<div class="panel-step"><div class="panel-step-title"><span class="step-num">1</span> Wedstrijd</div>
+    box.innerHTML = holdHtml() + `<div class="panel-step"><div class="panel-step-title"><span class="step-num">1</span> Wedstrijd</div>
       <div class="field"><label for="nkSlot">Opslagplek</label>${sel(Array.from({ length: H2H_SLOTS }, (_, i) => [String(i + 1), 'Head to head ' + (i + 1)]), String(cur.slot), 'id="nkSlot"')}</div>
       <div class="field"><label for="nkHeadP">Kop</label><input type="text" id="nkHeadP" value="${esc(d.head)}"></div>
       <div class="field"><label for="nkRoundP">Ronde</label><input type="text" id="nkRoundP" list="nkRounds" value="${esc(d.round)}" placeholder="KWARTFINALE"></div>
@@ -370,6 +397,7 @@
     on('nkHeadP', 'input', (e) => { d.head = e.target.value; const t = $('nkHHead'); if (t) t.value = e.target.value; scheduleRender(); scheduleSave(); });
     on('nkRoundP', 'input', (e) => { d.round = e.target.value; const t = $('nkHRound'); if (t) t.value = e.target.value; scheduleRender(); scheduleSave(); });
     on('nkOpenForm', 'click', openModal);
+    on('nkHoldFix', 'click', holdFix); on('nkHoldOther', 'click', () => { const s = $('nkSlot'); if (s) s.focus(); });
     document.querySelectorAll('#nkBg [data-b]').forEach(b => b.addEventListener('click', () => set({ bg: b.dataset.b }, true)));
     document.querySelectorAll('#nkFmt [data-f]').forEach(b => b.addEventListener('click', () => { exportFmt = b.dataset.f; if (exportFmt === 'jpeg' && d.bg !== 'scherm') set({ bg: 'scherm' }, true); else buildControlsH2h(); }));
     on('nkExport', 'click', exportImage);
@@ -379,14 +407,17 @@
     const box = $('nkControls'); if (!box || !cur.data) return;
     const d = cur.data;
     const courtOpts = COURT_OPTS();
-    box.innerHTML = `<div class="panel-step"><div class="panel-step-title"><span class="step-num">1</span> Programma</div>
+    box.innerHTML = holdHtml() + `<div class="panel-step"><div class="panel-step-title"><span class="step-num">1</span> Programma</div>
       <div class="field"><label for="nkSlot">Opslagplek (twee per baan)</label>${sel(Array.from({ length: SLOTS }, (_, i) => [String(i + 1), slotLabel(i + 1)]), String(cur.slot), 'id="nkSlot"')}</div>
       <div class="field"><label for="nkCourt">Baan</label>${sel(courtOpts, d.court, 'id="nkCourt"')}
         ${d.court === 'eigen' ? `<input type="text" id="nkCourtText" value="${esc(d.courtText)}" placeholder="bv. Court 2" style="margin-top:6px">` : ''}</div>
+      <div class="field"><label for="nkDay">Dag (voor de bestandsnamen)</label><input type="text" id="nkDay" list="nkDays" value="${esc(d.day)}" placeholder="bv. Donderdag"><datalist id="nkDays">${DAYS.map(x => `<option value="${x}"></option>`).join('')}</datalist></div>
       <div class="field"><label for="nkTitle">Titel links</label><input type="text" id="nkTitle" value="${esc(d.title)}"></div>
 </div>
       <div class="panel-step"><div class="panel-step-title"><span class="step-num">2</span> Wedstrijden</div>
       <button class="btn btn-primary nk-open" id="nkOpenForm" type="button">✎ Wedstrijden invullen</button>
+      <div class="field" style="margin-top:12px"><label for="nkVer">Voorbeeld: versie</label><select id="nkVer">${verOptions(d)}</select>
+      <p class="hint">Eén afbeelding toont maximaal 4 wedstrijden. Versie 2 begint bij wedstrijd 2, enzovoort, tot alleen de laatste over is.</p></div>
       <div class="nk-sumlist" id="nkSumList">${summaryHtml(d)}</div></div>
       <div class="panel-step"><div class="panel-step-title"><span class="step-num">3</span> Opmaak</div>
       <div class="field"><label>Achtergrond</label><div class="mode-tabs mode-tabs-compact" id="nkBg"><button type="button" class="mode-tab${d.bg === 'transparent' ? ' active' : ''}" data-b="transparent">Transparant (overlay)</button><button type="button" class="mode-tab${d.bg === 'scherm' ? ' active' : ''}" data-b="scherm">Blauw scherm</button></div></div>
@@ -396,10 +427,11 @@
       <div class="field"><label>Formaat</label><div class="mode-tabs mode-tabs-compact" id="nkFmt"><button type="button" class="mode-tab${exportFmt === 'png' ? ' active' : ''}" data-f="png">PNG</button><button type="button" class="mode-tab${exportFmt === 'jpeg' ? ' active' : ''}" data-f="jpeg">JPG</button></div>
       <p class="hint">PNG houdt de transparantie vast, voor over de livestream. JPG kan alleen met de blauwe achtergrond.</p></div>
       <button class="btn btn-primary" id="nkExport" type="button">Exporteer deze afbeelding</button>
+      <button class="btn nk-open" id="nkExportAll" type="button" style="margin-top:8px">Exporteer alle versies (${verCount(d)}, in één zip)</button>
       <p class="save-status" id="nkStatus" hidden></p></div>`;
     bind();
   }
-  function refreshSummary() { const el = $('nkSumList'); if (el && cur.data) el.innerHTML = isH2h() ? h2hSummary(cur.data) : summaryHtml(cur.data); }
+  function refreshSummary() { const el = $('nkSumList'); if (el && cur.data) { el.innerHTML = isH2h() ? h2hSummary(cur.data) : summaryHtml(cur.data); fillVer(); } }
   function bind() {
     const d = cur.data;
     const on = (id, ev, fn) => { const el = $(id); if (el) el.addEventListener(ev, fn); };
@@ -408,6 +440,10 @@
     on('nkCourt', 'change', (e) => set({ court: e.target.value }, true));
     on('nkCourtText', 'input', (e) => set({ courtText: e.target.value }));
     on('nkTitle', 'input', (e) => set({ title: e.target.value }));
+    on('nkDay', 'input', (e) => set({ day: e.target.value }));
+    on('nkVer', 'change', (e) => { cur.ver = parseInt(e.target.value, 10) || 1; fillVer(); refreshSummary(); scheduleRender(); });
+    on('nkHoldFix', 'click', holdFix); on('nkHoldOther', 'click', () => { const s = $('nkSlot'); if (s) s.focus(); });
+    on('nkExportAll', 'click', exportAll);
     on('nkOpenForm', 'click', openModal);
     document.querySelectorAll('#nkBg [data-b]').forEach(b => b.addEventListener('click', () => set({ bg: b.dataset.b }, true)));
     on('nkDeco', 'change', (e) => set({ deco: e.target.checked }));
@@ -422,7 +458,7 @@
     const spel = c.mode !== 'titel', timeNeeded = ['aanvang', 'nietvoor', 'gevolgdniet'].includes(c.top);
     const on = c.on !== false;
     return `<section class="nk-mcard${on ? '' : ' off'}" data-i="${i}">
-      <header><label class="nk-onoff"><input type="checkbox" class="nk-on" data-i="${i}"${on ? ' checked' : ''}><b>Wedstrijd ${i + 1}</b></label><div class="mode-tabs mode-tabs-compact nk-mode" data-i="${i}"><button type="button" class="mode-tab${spel ? ' active' : ''}" data-m="spelers">Met spelers</button><button type="button" class="mode-tab${spel ? '' : ' active'}" data-m="titel">Alleen titel</button></div></header>
+      <header><label class="nk-onoff"><input type="checkbox" class="nk-on" data-i="${i}"${on ? ' checked' : ''}><b>Wedstrijd ${i + 1}</b></label><span class="nk-ord"><button type="button" class="nk-mv" data-i="${i}" data-d="-1" title="Omhoog"${i === 0 ? ' disabled' : ''}>↑</button><button type="button" class="nk-mv" data-i="${i}" data-d="1" title="Omlaag"${i === d.cards.length - 1 ? ' disabled' : ''}>↓</button><button type="button" class="nk-del" data-i="${i}" title="Verwijder deze wedstrijd"${d.cards.length === 1 ? ' disabled' : ''}>✕</button></span><div class="mode-tabs mode-tabs-compact nk-mode" data-i="${i}"><button type="button" class="mode-tab${spel ? ' active' : ''}" data-m="spelers">Met spelers</button><button type="button" class="mode-tab${spel ? '' : ' active'}" data-m="titel">Alleen titel</button></div></header>
       <div class="nk-row"><label>Bovenste balk</label><div class="nk-two">${sel(TOPS, c.top, `class="nk-in" data-i="${i}" data-k="top"`)}<input type="text" class="nk-in" data-i="${i}" data-k="time" value="${esc(c.time)}" placeholder="16:00"${timeNeeded ? '' : ' disabled'}></div>
         ${c.top === 'eigen' ? `<input type="text" class="nk-in" data-i="${i}" data-k="topText" value="${esc(c.topText)}" placeholder="bv. Aanvang om 10:00 uur">` : ''}</div>
       ${spel ? `<div class="nk-row"><label>Links</label><div class="nk-two"><input type="text" class="nk-in" data-i="${i}" data-k="a1" value="${esc(c.a1)}" placeholder="Speler 1"><input type="text" class="nk-in" data-i="${i}" data-k="a2" value="${esc(c.a2)}" placeholder="Speler 2 (dubbel)"></div></div>
@@ -445,7 +481,8 @@
     $('nkClose').addEventListener('click', closeModal);
     return m;
   }
-  const sideProgHtml = () => `<div class="field"><label>Baan</label><select id="nkMCourt"></select><input type="text" id="nkMCourtText" placeholder="bv. Court 2" style="margin-top:8px"></div>
+  const sideProgHtml = () => `<div class="field"><label for="nkMVer">Voorbeeld: versie</label><select id="nkMVer"></select><p class="hint">Eén afbeelding toont maximaal 4 wedstrijden; versie 2 begint bij wedstrijd 2.</p></div>
+          <div class="field"><label>Baan</label><select id="nkMCourt"></select><input type="text" id="nkMCourtText" placeholder="bv. Court 2" style="margin-top:8px"></div>
           <div class="field"><label>Alle wedstrijden</label><div class="mode-tabs mode-tabs-compact" id="nkAllMode"><button type="button" class="mode-tab" data-m="spelers">Met spelers</button><button type="button" class="mode-tab" data-m="titel">Alleen titel</button></div></div>
           <div class="field"><label>Evenement (onderste regel)</label><input type="text" id="nkEvent"></div>
           <button class="btn btn-link" id="nkCopyCat" type="button">↧ Categorie en ronde van de eerste aangevinkte wedstrijd naar alle wedstrijden</button>
@@ -477,8 +514,8 @@
     const scroll = form.scrollTop;
     $('nkDTitle').textContent = 'Wedstrijden invullen'; form.dataset.n = '';
     $('nkSideBody').innerHTML = sideProgHtml();
-    form.innerHTML = d.cards.map((c, i) => cardHtml(d, c, i)).join('');
-    form.scrollTop = scroll;
+    form.innerHTML = d.cards.map((c, i) => cardHtml(d, c, i)).join('') + `<button class="btn nk-add" id="nkAdd" type="button">+ Wedstrijd toevoegen (nu ${d.cards.length})</button>`;
+    form.scrollTop = scroll; fillVer();
     $('nkEvent').value = d.event;
     const cs = $('nkMCourt'); cs.innerHTML = COURT_OPTS().map(([k, l]) => `<option value="${esc(k)}"${k === d.court ? ' selected' : ''}>${esc(l)}</option>`).join('');
     $('nkMCourtText').value = d.courtText || ''; $('nkMCourtText').hidden = d.court !== 'eigen';
@@ -529,6 +566,23 @@
     document.querySelectorAll('#nkDForm .nk-mode').forEach(box => box.querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => {
       d.cards[+box.dataset.i].mode = b.dataset.m; scheduleRender(); scheduleSave(); refreshSummary(); buildModal();
     })));
+    $('nkMVer').onchange = (e) => { cur.ver = parseInt(e.target.value, 10) || 1; fillVer(); refreshSummary(); scheduleRender(); };
+    const changed = (rebuild) => { scheduleRender(); scheduleSave(); saveSlotLabel(); refreshSummary(); if (rebuild) buildModal(); };
+    document.querySelectorAll('#nkDForm .nk-mv').forEach(b => b.addEventListener('click', () => {
+      const i = +b.dataset.i, j = i + +b.dataset.d; if (j < 0 || j >= d.cards.length) return;
+      [d.cards[i], d.cards[j]] = [d.cards[j], d.cards[i]]; changed(true);
+    }));
+    document.querySelectorAll('#nkDForm .nk-del').forEach(b => b.addEventListener('click', () => {
+      const i = +b.dataset.i, c = d.cards[i]; if (d.cards.length <= 1) return;
+      if ([c.a1, c.a2, c.b1, c.b2, c.title].some(x => (x || '').trim()) && !confirm(`Wedstrijd ${i + 1} (${cardSummary(c)}) verwijderen?`)) return;
+      d.cards.splice(i, 1); changed(true);
+    }));
+    $('nkAdd').onclick = () => {
+      const last = d.cards[d.cards.length - 1] || {}, c = newCard(d.cards.length);
+      Object.assign(c, { cat: last.cat || c.cat, round: last.round || c.round, mode: last.mode || c.mode });
+      d.cards.push(c); changed(true);
+      const f = $('nkDForm'); f.scrollTop = f.scrollHeight;
+    };
     $('nkMCourt').onchange = (e) => { d.court = e.target.value; $('nkMCourtText').hidden = d.court !== 'eigen'; scheduleRender(); scheduleSave(); saveSlotLabel(); buildControls(); };
     $('nkMCourtText').oninput = (e) => { d.courtText = e.target.value; const t = $('nkCourtText'); if (t) t.value = e.target.value; scheduleRender(); scheduleSave(); saveSlotLabel(); };
     $('nkEvent').oninput = (e) => { d.event = e.target.value; scheduleRender(); scheduleSave(); refreshSummary(); };
@@ -541,9 +595,10 @@
     buildModal();
     const first = document.querySelector('#nkDForm .nk-in:not([disabled])'); if (first) first.focus();
   }
-  function closeModal() {
+  function closeModal(save = true) {
     const m = $('nkModal'); if (m) m.hidden = true; modalOpen = false; document.body.classList.remove('nk-modal-open');
-    flushSave(); refreshSummary();
+    if (save) flushSave();
+    refreshSummary();
   }
   function mirror() {   // the live preview inside the pop-up
     const pv = $('nkModalPreview'); if (!modalOpen || !pv) return;
@@ -558,7 +613,49 @@
     if (isH2h()) return ['KNLTB_NK-tennis_head-to-head', slug(d.players[0].name), slug(d.players[1].name)].filter(Boolean).join('_').slice(0, 110);
     const court = d.court === 'eigen' ? slug(d.courtText) : d.court === 'geen' ? '' : (COURTS[d.court] ? slug(COURTS[d.court][3]) : '');
     const kind = active(d).length && active(d).every(c => c.mode === 'titel') ? 'playoffs' : 'programma';
-    return ['KNLTB_NK-tennis', kind, court, 'deel' + ((SLOT_DEFS[cur.slot - 1] || [0, cur.slot])[1])].filter(Boolean).join('_');
+    return ['KNLTB_NK-tennis', kind, court, 'deel' + ((SLOT_DEFS[cur.slot - 1] || [0, cur.slot])[1]), curVer() > 1 ? 'versie' + curVer() : ''].filter(Boolean).join('_');
+  }
+  // programma_<Dag>_<Baan>_<N>.png, e.g. programma_Donderdag_Court1_2.png (no day or no court: that part is left out)
+  const pascal = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').split(/[^A-Za-z0-9]+/).filter(Boolean).map(w => w[0].toUpperCase() + w.slice(1)).join('');
+  function batchBase(d) {
+    const court = d.court === 'geen' ? '' : d.court === 'eigen' ? pascal(d.courtText) : (COURTS[d.court] ? pascal(COURTS[d.court][3]) : '');
+    return ['programma', pascal(d.day), court].filter(Boolean).join('_');
+  }
+  // minimal store-only zip writer (PNG/JPG are compressed already)
+  const crcTable = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  const crc32 = (u8) => { let c = 0xFFFFFFFF; for (let i = 0; i < u8.length; i++) c = crcTable[(c ^ u8[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+  function makeZip(files) {
+    const enc8 = new TextEncoder(); const parts = []; const central = []; let offset = 0;
+    files.forEach(f => {
+      const name = enc8.encode(f.name), crc = crc32(f.data), size = f.data.length;
+      const lh = new DataView(new ArrayBuffer(30)); lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true); lh.setUint16(8, 0, true);
+      lh.setUint16(10, 0, true); lh.setUint16(12, 0x21, true); lh.setUint32(14, crc, true); lh.setUint32(18, size, true); lh.setUint32(22, size, true); lh.setUint16(26, name.length, true); lh.setUint16(28, 0, true);
+      parts.push(new Uint8Array(lh.buffer), name, f.data);
+      const ch = new DataView(new ArrayBuffer(46)); ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0x0800, true); ch.setUint16(10, 0, true);
+      ch.setUint16(12, 0, true); ch.setUint16(14, 0x21, true); ch.setUint32(16, crc, true); ch.setUint32(20, size, true); ch.setUint32(24, size, true); ch.setUint16(28, name.length, true); ch.setUint32(42, offset, true);
+      central.push(new Uint8Array(ch.buffer), name);
+      offset += 30 + name.length + size;
+    });
+    const csize = central.reduce((s, p) => s + p.length, 0);
+    const end = new DataView(new ArrayBuffer(22)); end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true); end.setUint32(12, csize, true); end.setUint32(16, offset, true);
+    return new Blob([...parts, ...central, new Uint8Array(end.buffer)], { type: 'application/zip' });
+  }
+  async function exportAll() {
+    flushSave();
+    const d = cur.data; if (!d || isH2h()) return;
+    const n = verCount(d), base = batchBase(d), fmt = exportFmt === 'jpeg' && d.bg === 'scherm' ? 'jpeg' : 'png', files = [];
+    for (let v = 1; v <= n; v++) {
+      status(`Versie ${v} van ${n} maken…`);
+      const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+      await renderTo(cv.getContext('2d'), d, v);
+      const blob = await new Promise(res => cv.toBlob(res, fmt === 'jpeg' ? 'image/jpeg' : 'image/png', 0.95));
+      files.push({ name: `${base}_${v}.${fmt === 'jpeg' ? 'jpg' : 'png'}`, data: new Uint8Array(await blob.arrayBuffer()) });
+    }
+    const zip = makeZip(files), zname = `${base}.zip`;
+    const a = document.createElement('a'); a.href = URL.createObjectURL(zip); a.download = zname; document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+    try { const r = await fetch('/api/export?name=' + enc(zname), { method: 'PUT', headers: { 'Content-Type': 'application/zip' }, body: zip }); const j = r.ok ? await r.json() : null; status(j ? `✓ ${n} versies gedownload en op de server: ${j.path}` : `✓ ${n} versies gedownload`); }
+    catch (e) { status(`✓ ${n} versies gedownload (opslaan op de server mislukte)`); }
   }
   async function exportImage() {
     flushSave();
@@ -577,8 +674,10 @@
   window.NK = {
     NAMES: { programma: 'NK Tennis · Programma', h2h: 'NK Tennis · Head to head' },
     open(kind) {
+      flushSave();                      // first write the current item under ITS OWN key; only then switch kind and slot
+      cur.loaded = false; cur.data = null;
       cur.kind = kind === 'h2h' ? 'h2h' : 'programma'; cur.slot = 1;
-      closeModal();
+      closeModal(false);
       $('nkTitle2').textContent = window.NK.NAMES[cur.kind];
       $('nkControls').innerHTML = '';
       loadItem();
