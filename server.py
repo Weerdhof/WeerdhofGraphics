@@ -932,6 +932,10 @@ def cors_allowed(origin):
     return any(fnmatch.fnmatchcase(origin.lower(), o.lower()) for o in CORS_ORIGINS)
 
 
+# The browser of the renderer is closed after this many seconds without work (THUMB_IDLE_SECONDS=0 keeps it open).
+THUMB_IDLE_SECONDS = float(os.environ.get("THUMB_IDLE_SECONDS", 120)) or None
+
+
 class ThumbRenderer:
     MAX_PENDING = 6
 
@@ -989,7 +993,14 @@ class ThumbRenderer:
     def _run(self):
         pw = browser = page = None
         while True:
-            job = self.jobs.get()
+            try:
+                job = self.jobs.get(timeout=THUMB_IDLE_SECONDS if page is not None else None)
+            except queue.Empty:
+                # nothing to render for a while: give the memory back (Chromium with the app open takes 500+ MB);
+                # the next request starts it again, which costs a few seconds
+                self._close(pw, browser)
+                pw = browser = page = None
+                continue
             try:
                 if page is None:
                     try:
