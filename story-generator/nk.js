@@ -28,6 +28,13 @@
     labX: [642, 1288], valX: [674, 1320], statBase: [805, 851.5, 898], statSize: 34.8, labSx: 1.139, valSx: 1.118,
     labMax: 296, valMax: 232, photoBottom: 697, photoH: 470, titleCx: 958, titleBase: 135, titleSize: 91, titleSx: 0.936, titleMax: 1240,
   };
+  // Doubles: four cards in one image. Index = slot of the single layout (0 left, 1 right) + 2 for the partner, so the left pair is 0 and 2,
+  // the right pair is 1 and 3. The cards are the same artwork at 0.644 (375 x 496) between the title and the logo.
+  const DUO = { s: 0.644, x: [120, 1036, 509, 1425], top: 317, vs: [888, 497, 144, 135] };
+  // A ready-made player card (1920x1080 PNG with the card at the middle position, or the card alone at 582 x 770)
+  const LIBCARD = { x: 680, y: 179, w: 582, h: 770 };
+  const KNOWN_NAMES = { amadatusadmiraal: 'Amadatus Admiraal', juliandesousa: 'Julian Desousa', juliusbult: 'Julius Bult', lizzydegreef: 'Lizzy de Greef', lotteduijs: 'Lotte Duijs',
+    pippabosman: 'Pippa Bosman', safienboulonois: 'Safien Boulonois', sammyguinau: 'Sammy Guinau', tomegberink: 'Tom Egberink', wardaaitelbachir: 'Warda Ait El Bachir' };
   const STAT_KEYS = ['age', 'rank', 'result'];
   const SCALE = { bold: 0.945, light: 0.897, title: 0.885 };   // horizontal squeeze of Barlow Condensed to match Proxima Nova ExCn
 
@@ -147,10 +154,16 @@
   // ---------- Head to head ----------
   function defaultsH2h() {
     const pl = (name, age, rank, result) => ({ name, age, rank, result, hasPhoto: false, cut: false, z: 1, x: 0, y: 0 });
-    return { v: 1, kind: 'h2h', head: 'VOLGENDE WEDSTRIJD', round: 'KWARTFINALE', bg: 'transparent', autoCut: true,
+    return { v: 1, kind: 'h2h', format: 'enkel', head: 'VOLGENDE WEDSTRIJD', round: 'KWARTFINALE', bg: 'transparent', autoCut: true,
       labels: { age: 'Leeftijd:', rank: 'KNLTB-Ranglijst:', result: 'Resultaat NK 2025:' },
       players: [pl('Ben Ernie', '57 jaar', '#4', '2e'), pl('Col Bert', '57 jaar', '#1', '1e')] };
   }
+  const isDuo = (d) => d.format === 'dubbel';
+  const blankPlayer = () => ({ name: '', age: '', rank: '', result: '', hasPhoto: false, cut: false, z: 1, x: 0, y: 0 });
+  function ensurePlayers(d) { while (d.players.length < (isDuo(d) ? 4 : 2)) d.players.push(blankPlayer()); }
+  // the slots in the order they are filled in: [index in d.players, label]
+  const h2hSlots = (d) => (isDuo(d) ? [[0, 'Links 1'], [2, 'Links 2'], [1, 'Rechts 1'], [3, 'Rechts 2']] : [[0, 'Links'], [1, 'Rechts']]);
+  const playerName = (p) => (p.lib && libName(p.lib)) || (p.name || '').trim();
   const h2hTitle = (d) => [d.head, d.round].map(s => (s || '').trim()).filter(Boolean).join(' - ').toUpperCase();
   // the two-part title of the PSD: translucent white letters with a white edge and a blue shadow
   function drawH2hTitle(ctx, str) {
@@ -183,23 +196,38 @@
     }
     ctx.restore();
   }
+  // one card, drawn in the coordinates of slot `slot` (0 left, 1 right) of the single layout
+  async function drawH2hCard(ctx, d, p, img, slot) {
+    if (p.lib) {                                   // a ready-made card from the library
+      const im = await libImg(p.lib);
+      if (im) ctx.drawImage(im, H2H.cardX[slot], H2H.cardTop, LIBCARD.w, LIBCARD.h);
+      return;
+    }
+    drawH2hPhoto(ctx, p, img, slot);
+    ctx.fillStyle = H2H.barColor; ctx.fillRect(H2H.barX[slot], H2H.barTop, H2H.barW, H2H.barH);
+    drawText(ctx, (p.name || '').trim(), H2H.nameCx[slot], H2H.nameBase, { size: H2H.nameSize, weight: 700, sx: H2H.nameSx, align: 'center', maxW: H2H.nameMax, shadow: { c: 'rgba(0,31,141,.9)', b: 14, x: 0, y: 3 } });
+    STAT_KEYS.forEach((k, r) => {
+      const v = (p[k] || '').trim(); if (!v) return;
+      drawText(ctx, (d.labels[k] || '').trim(), H2H.labX[slot], H2H.statBase[r], { size: H2H.statSize, weight: 300, sx: H2H.labSx, align: 'right', maxW: H2H.labMax });
+      drawText(ctx, v, H2H.valX[slot], H2H.statBase[r], { size: H2H.statSize, weight: 500, sx: H2H.valSx, align: 'left', maxW: H2H.valMax });
+    });
+  }
   async function renderH2h(ctx, d) {
     await fontsReady;
     ctx.clearRect(0, 0, W, H);
     if (d.bg === 'scherm') { const bg = await loadImg(ART.bg[0]); if (bg) ctx.drawImage(bg, 0, 0, W, H); }
-    const under = await loadImg(H2H.under[0]); if (under) ctx.drawImage(under, H2H.under[1], H2H.under[2]);
-    d.players.forEach((p, i) => drawH2hPhoto(ctx, p, cur.photos[i], i));
-    for (let i = 0; i < 2; i++) {
-      const p = d.players[i];
-      ctx.fillStyle = H2H.barColor; ctx.fillRect(H2H.barX[i], H2H.barTop, H2H.barW, H2H.barH);
-      drawText(ctx, (p.name || '').trim(), H2H.nameCx[i], H2H.nameBase, { size: H2H.nameSize, weight: 700, sx: H2H.nameSx, align: 'center', maxW: H2H.nameMax, shadow: { c: 'rgba(0,31,141,.9)', b: 14, x: 0, y: 3 } });
-      STAT_KEYS.forEach((k, r) => {
-        const v = (p[k] || '').trim(); if (!v) return;
-        drawText(ctx, (d.labels[k] || '').trim(), H2H.labX[i], H2H.statBase[r], { size: H2H.statSize, weight: 300, sx: H2H.labSx, align: 'right', maxW: H2H.labMax });
-        drawText(ctx, v, H2H.valX[i], H2H.statBase[r], { size: H2H.statSize, weight: 500, sx: H2H.valSx, align: 'left', maxW: H2H.valMax });
-      });
+    const duo = isDuo(d) && d.players.length >= 4, n = duo ? 4 : 2;
+    const under = await loadImg(H2H.under[0]);
+    if (!duo && under) ctx.drawImage(under, H2H.under[1], H2H.under[2]);
+    for (let i = 0; i < n; i++) {
+      const slot = i % 2, x = duo ? DUO.x[i] : H2H.cardX[i], y = duo ? DUO.top : H2H.cardTop, sc = duo ? DUO.s : 1;
+      ctx.save();
+      ctx.translate(x, y); ctx.scale(sc, sc); ctx.translate(-H2H.cardX[slot], -H2H.cardTop);
+      if (duo && under) ctx.drawImage(under, slot * (H2H.cardX[1] - H2H.cardX[0]), 0, H2H.cardW, 770, H2H.cardX[slot], H2H.cardTop, H2H.cardW, 770);   // the card background (glow and frame)
+      await drawH2hCard(ctx, d, d.players[i], cur.photos[i], slot);
+      ctx.restore();
     }
-    const vs = await loadImg(H2H.vs[0]); if (vs) ctx.drawImage(vs, H2H.vs[1], H2H.vs[2]);
+    const vs = await loadImg(H2H.vs[0]); if (vs) { if (duo) ctx.drawImage(vs, DUO.vs[0], DUO.vs[1], DUO.vs[2], DUO.vs[3]); else ctx.drawImage(vs, H2H.vs[1], H2H.vs[2]); }
     const lg = await loadImg(H2H.logo[0]); if (lg) ctx.drawImage(lg, H2H.logo[1], H2H.logo[2]);
     drawH2hTitle(ctx, h2hTitle(d));
   }
@@ -209,7 +237,7 @@
   // two storage places per court (e.g. the first and the second programme of a court); a new one starts on its own court
   const SLOT_DEFS = [['centrecourt', 1], ['centrecourt', 2], ['court1', 1], ['court1', 2], ['rolstoelarena', 1], ['rolstoelarena', 2]];
   const SLOTS = SLOT_DEFS.length, H2H_SLOTS = 4;
-  const cur = { kind: 'programma', slot: 1, data: null, loaded: false, photos: [null, null], ver: 1, hold: null };
+  const cur = { kind: 'programma', slot: 1, data: null, loaded: false, photos: [null, null, null, null], ver: 1, hold: null };
   const curVer = () => (cur.data && !isH2h() ? Math.min(Math.max(1, cur.ver | 0), verCount(cur.data)) : 1);
   const isH2h = () => cur.kind === 'h2h';
   let renderTimer = 0, saveTimer = 0, lastSaved = '';
@@ -253,7 +281,7 @@
   window.addEventListener('pagehide', () => { if (saveable() && snapshot() !== lastSaved) fetch('/api/item?key=' + enc(keyOf()), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: snapshot(), keepalive: true }).catch(() => {}); });
 
   async function loadItem() {
-    cur.loaded = false; cur.data = null; cur.photos = [null, null]; lastSaved = ''; cur.hold = null; cur.ver = 1; setSave('loading');
+    cur.loaded = false; cur.data = null; cur.photos = [null, null, null, null]; lastSaved = ''; cur.hold = null; cur.ver = 1; setSave('loading');
     const k = keyOf(); let data = null;
     try { const r = await fetch('/api/item?key=' + enc(k), { cache: 'no-store' }); if (r.ok) { const j = await r.json(); if (j && j.data) data = j.data; } } catch (e) { /* offline: start fresh */ }
     if (k !== keyOf()) return;
@@ -264,8 +292,13 @@
       const base = defaultsH2h();
       cur.data = Object.assign(base, data || {});
       cur.data.labels = Object.assign(base.labels, (data && data.labels) || {});
-      cur.data.players = base.players.map((b, i) => Object.assign(b, ((data && data.players) || [])[i] || {}));
+      const saved = (data && data.players) || [];
+      cur.data.players = Array.from({ length: Math.max(base.players.length, Math.min(saved.length, 4)) }, (_, i) => Object.assign(base.players[i] || blankPlayer(), saved[i] || {}));
+      if (cur.data.format !== 'dubbel') cur.data.format = 'enkel';
+      ensurePlayers(cur.data);
       cur.data.kind = 'h2h';
+      if (!LIB.loaded) await loadLib();
+      if (k !== keyOf()) return;
       cur.loaded = true; lastSaved = data ? snapshot() : ''; setSave(data ? 'saved' : 'idle');
       buildControls(); scheduleRender(); if (modalOpen) buildModal();
       cur.data.players.forEach((pl, i) => { if (pl.hasPhoto) loadPhoto(i, k); });
@@ -280,6 +313,62 @@
     cur.loaded = true; lastSaved = data ? snapshot() : ''; setSave(data ? 'saved' : 'idle');
     buildControls(); scheduleRender(); if (modalOpen) buildModal();
   }
+
+  // ---------- Player library (head to head) ----------
+  // Ready-made player cards, stored on the server (item nk:lib:index + one picture per card), shared by all head to head slots.
+  const LIB = { list: [], loaded: false, imgs: new Map() };
+  const LIB_INDEX = 'nk:lib:index';
+  const libName = (id) => { const e = LIB.list.find(x => x.id === id); return e ? e.name : ''; };
+  const libSorted = () => LIB.list.slice().sort((a, b) => a.name.localeCompare(b.name, 'nl'));
+  async function loadLib() {
+    try { const r = await fetch('/api/item?key=' + enc(LIB_INDEX), { cache: 'no-store' }); if (r.ok) { const j = await r.json(); LIB.list = (j && j.data && Array.isArray(j.data.players)) ? j.data.players : []; } } catch (e) { /* offline */ }
+    LIB.loaded = true;
+  }
+  const saveLib = () => fetch('/api/item?key=' + enc(LIB_INDEX), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: 'nk-lib', v: 1, data: { players: LIB.list } }) }).catch(() => {});
+  function libImg(id) {
+    if (!LIB.imgs.has(id)) LIB.imgs.set(id, fetch('/api/photo?key=' + enc('nk:lib:' + id), { cache: 'no-store' }).then(r => (r.ok ? r.blob() : null)).then(b => (b ? blobToImg(b) : null)).catch(() => null));
+    return LIB.imgs.get(id);
+  }
+  const libId = (fileName) => { const base = String(fileName || '').replace(/\.\w+$/, '').toLowerCase(); const m = base.match(/speler[_-]([^_-]+)$/); return (m ? m[1] : base).replace(/[^a-z0-9]/g, '') || 'speler'; };
+  const guessName = (id) => KNOWN_NAMES[id] || (id.charAt(0).toUpperCase() + id.slice(1));
+  // the card out of the file: a 1920x1080 picture with the card at the middle position, or a card of 582 x 770
+  function cropCard(img) {
+    const iw = img.naturalWidth, ih = img.naturalHeight, out = document.createElement('canvas'); out.width = LIBCARD.w; out.height = LIBCARD.h;
+    const o = out.getContext('2d'); let warn = '';
+    if (iw === 1920 && ih === 1080) {
+      const full = document.createElement('canvas'); full.width = iw; full.height = ih; const f = full.getContext('2d'); f.drawImage(img, 0, 0);
+      const a = f.getImageData(0, 0, iw, ih).data; let stray = 0;
+      for (let y = 0; y < ih; y++) for (let x = 0; x < iw; x++) { if (x >= LIBCARD.x && x < LIBCARD.x + LIBCARD.w && y >= LIBCARD.y && y < LIBCARD.y + LIBCARD.h) continue; if (a[(y * iw + x) * 4 + 3] > 24) stray++; }
+      if (stray > 300) warn = 'er staat iets buiten de kaart (' + stray + ' pixels): dat valt weg, controleer de kaart';
+      o.drawImage(img, LIBCARD.x, LIBCARD.y, LIBCARD.w, LIBCARD.h, 0, 0, LIBCARD.w, LIBCARD.h);
+    } else if (Math.abs(iw / ih - LIBCARD.w / LIBCARD.h) < 0.02) {
+      o.drawImage(img, 0, 0, LIBCARD.w, LIBCARD.h);
+    } else throw new Error(`formaat ${iw}×${ih} niet herkend (verwacht 1920×1080 of 582×770)`);
+    return { canvas: out, warn };
+  }
+  async function libAdd(files) {
+    const msgs = []; let added = 0;
+    for (const f of files) {
+      try {
+        const img = await blobToImg(f), { canvas: cv, warn } = cropCard(img), id = libId(f.name);
+        const blob = await new Promise(res => cv.toBlob(res, 'image/png'));
+        const r = await fetch('/api/photo?key=' + enc('nk:lib:' + id), { method: 'PUT', headers: { 'Content-Type': 'image/png' }, body: blob });
+        if (!r.ok) throw new Error('opslaan mislukt (HTTP ' + r.status + ')');
+        LIB.imgs.delete(id);
+        const ex = LIB.list.find(x => x.id === id); if (ex) ex.name = ex.name || guessName(id); else LIB.list.push({ id, name: guessName(id) });
+        added++; msgs.push(`${f.name}: ${ex ? 'vervangen' : 'toegevoegd'}${warn ? ' - let op: ' + warn : ''}`);
+      } catch (e) { msgs.push(`${f.name}: mislukt (${e.message})`); }
+    }
+    await saveLib(); scheduleRender();
+    return { added, msgs };
+  }
+  function libRemove(id) {
+    LIB.list = LIB.list.filter(x => x.id !== id); LIB.imgs.delete(id);
+    fetch('/api/photo?key=' + enc('nk:lib:' + id), { method: 'DELETE' }).catch(() => {});
+    if (cur.data && cur.data.players) cur.data.players.forEach(p => { if (p.lib === id) p.lib = ''; });
+    saveLib(); scheduleRender(); scheduleSave();
+  }
+  const libSelect = (i, p) => `<select class="nk-libsel" data-i="${i}"><option value="">Zelf invullen (foto en gegevens)</option>${libSorted().map(x => `<option value="${esc(x.id)}"${p.lib === x.id ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}${p.lib && !libName(p.lib) ? `<option value="${esc(p.lib)}" selected>(niet meer in de bibliotheek)</option>` : ''}</select>`;
 
   // ---------- Player photos (head to head) ----------
   const blobToImg = (blob) => new Promise((res, rej) => { const u = URL.createObjectURL(blob), im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error('afbeelding niet te lezen')); im.src = u; });
@@ -372,17 +461,35 @@
     if (!r.ok) { setSave('error'); return; }
     cur.hold = null; lastSaved = ''; buildControls(); scheduleSave();
   }
-  const h2hSummary = (d) => d.players.map((p, i) => `<div class="nk-sumrow"><b>${i + 1}</b><span><em>${esc((p.name || '').trim() || '—')}</em><small>${esc([p.age, p.rank, p.result].filter(x => x && x.trim()).join(' · ') || '—')} · ${p.hasPhoto ? 'foto ✓' : 'nog geen foto'}</small></span></div>`).join('');
+  const h2hSummary = (d) => h2hSlots(d).map(([i, label]) => { const p = d.players[i]; return `<div class="nk-sumrow"><b>${esc(label.replace(/^(\w)\w* ?/, '$1') || label[0])}</b><span><em>${esc(playerName(p) || '—')}</em><small>${p.lib ? 'kaart uit de bibliotheek' : esc([p.age, p.rank, p.result].filter(x => x && x.trim()).join(' · ') || '—') + ' · ' + (p.hasPhoto ? 'foto ✓' : 'nog geen foto')}</small></span></div>`; }).join('');
+  // the round in the title ("KWARTFINALE"): quick-pick buttons next to the free text field, and a click on the title in the picture
+  const roundChips = (d) => `<div class="nk-chips" data-rounds>${ROUNDS.concat(['']).map(r => `<button type="button" class="nk-chip${(d.round || '').trim().toUpperCase() === r ? ' active' : ''}" data-r="${esc(r)}">${r ? esc(r.charAt(0) + r.slice(1).toLowerCase()) : 'Geen'}</button>`).join('')}</div>`;
+  function setRound(v) {
+    const d = cur.data; if (!d) return;
+    d.round = v;
+    ['nkRoundP', 'nkHRound'].forEach(id => { const el = $(id); if (el && el.value !== v) el.value = v; });
+    document.querySelectorAll('[data-rounds]').forEach(box => box.querySelectorAll('.nk-chip').forEach(c => c.classList.toggle('active', (v || '').trim().toUpperCase() === c.dataset.r)));
+    scheduleRender(); scheduleSave();
+  }
+  function bindRoundChips() { document.querySelectorAll('[data-rounds] .nk-chip').forEach(b => { b.onclick = () => setRound(b.dataset.r); }); }
+  function pickLib(i, id) {
+    const d = cur.data; if (!d) return;
+    d.players[i].lib = id || '';
+    scheduleRender(); scheduleSave(); refreshSummary();
+    buildControlsH2h(); if (modalOpen) buildModalH2h();
+  }
   function buildControlsH2h() {
     const box = $('nkControls'); if (!box || !cur.data) return;
     const d = cur.data;
     box.innerHTML = holdHtml() + `<div class="panel-step"><div class="panel-step-title"><span class="step-num">1</span> Wedstrijd</div>
       <div class="field"><label for="nkSlot">Opslagplek</label>${sel(Array.from({ length: H2H_SLOTS }, (_, i) => [String(i + 1), 'Head to head ' + (i + 1)]), String(cur.slot), 'id="nkSlot"')}</div>
       <div class="field"><label for="nkHeadP">Kop</label><input type="text" id="nkHeadP" value="${esc(d.head)}"></div>
-      <div class="field"><label for="nkRoundP">Ronde</label><input type="text" id="nkRoundP" list="nkRounds" value="${esc(d.round)}" placeholder="KWARTFINALE"></div>
-      <datalist id="nkRounds">${ROUNDS.map(c => `<option value="${esc(c)}"></option>`).join('')}</datalist></div>
+      <div class="field"><label for="nkRoundP">Ronde</label><input type="text" id="nkRoundP" list="nkRounds" value="${esc(d.round)}" placeholder="KWARTFINALE">${roundChips(d)}</div>
+      <datalist id="nkRounds">${ROUNDS.map(c => `<option value="${esc(c)}"></option>`).join('')}</datalist>
+      <div class="field"><label>Soort</label><div class="mode-tabs mode-tabs-compact" id="nkFormat"><button type="button" class="mode-tab${isDuo(d) ? '' : ' active'}" data-f="enkel">Enkel (1 tegen 1)</button><button type="button" class="mode-tab${isDuo(d) ? ' active' : ''}" data-f="dubbel">Dubbel (2 tegen 2)</button></div></div></div>
       <div class="panel-step"><div class="panel-step-title"><span class="step-num">2</span> Spelers</div>
-      <button class="btn btn-primary nk-open" id="nkOpenForm" type="button">✎ Spelers invullen</button>
+      ${h2hSlots(d).map(([i, label]) => `<div class="field"><label>${esc(label)}</label>${libSelect(i, d.players[i])}</div>`).join('')}
+      <button class="btn btn-primary nk-open" id="nkOpenForm" type="button">✎ Zelf invullen en bibliotheek beheren</button>
       <div class="nk-sumlist" id="nkSumList">${h2hSummary(d)}</div></div>
       <div class="panel-step"><div class="panel-step-title"><span class="step-num">3</span> Opmaak</div>
       <div class="field"><label>Achtergrond</label><div class="mode-tabs mode-tabs-compact" id="nkBg"><button type="button" class="mode-tab${d.bg === 'transparent' ? ' active' : ''}" data-b="transparent">Transparant (overlay)</button><button type="button" class="mode-tab${d.bg === 'scherm' ? ' active' : ''}" data-b="scherm">Blauw scherm</button></div></div></div>
@@ -395,9 +502,12 @@
     const set = (patch, rebuild) => { Object.assign(d, patch); scheduleRender(); scheduleSave(); if (rebuild) buildControlsH2h(); };
     on('nkSlot', 'change', (e) => { flushSave().then(() => { cur.slot = parseInt(e.target.value, 10); loadItem(); }); });
     on('nkHeadP', 'input', (e) => { d.head = e.target.value; const t = $('nkHHead'); if (t) t.value = e.target.value; scheduleRender(); scheduleSave(); });
-    on('nkRoundP', 'input', (e) => { d.round = e.target.value; const t = $('nkHRound'); if (t) t.value = e.target.value; scheduleRender(); scheduleSave(); });
+    on('nkRoundP', 'input', (e) => setRound(e.target.value));
+    bindRoundChips();
     on('nkOpenForm', 'click', openModal);
     on('nkHoldFix', 'click', holdFix); on('nkHoldOther', 'click', () => { const s = $('nkSlot'); if (s) s.focus(); });
+    document.querySelectorAll('#nkFormat [data-f]').forEach(b => b.addEventListener('click', () => { d.format = b.dataset.f; ensurePlayers(d); scheduleRender(); scheduleSave(); buildControlsH2h(); if (modalOpen) buildModal(); }));
+    document.querySelectorAll('#nkControls .nk-libsel').forEach(el => el.addEventListener('change', () => pickLib(+el.dataset.i, el.value)));
     document.querySelectorAll('#nkBg [data-b]').forEach(b => b.addEventListener('click', () => set({ bg: b.dataset.b }, true)));
     document.querySelectorAll('#nkFmt [data-f]').forEach(b => b.addEventListener('click', () => { exportFmt = b.dataset.f; if (exportFmt === 'jpeg' && d.bg !== 'scherm') set({ bg: 'scherm' }, true); else buildControlsH2h(); }));
     on('nkExport', 'click', exportImage);
@@ -488,10 +598,14 @@
           <button class="btn btn-link" id="nkCopyCat" type="button">↧ Categorie en ronde van de eerste aangevinkte wedstrijd naar alle wedstrijden</button>
           <p class="hint">Een dubbel met twee spelers komt op drie regels (speler, &amp;, speler). Lange namen worden vanzelf smaller. Esc sluit dit venster.</p>`;
   const rng = (i, k, min, max, step, v, label) => `<label class="nk-rng"><span>${label}</span><input type="range" class="nk-pr" data-i="${i}" data-k="${k}" min="${min}" max="${max}" step="${step}" value="${v}"></label>`;
-  function playerHtml(d, p, i) {
+  function playerHtml(d, p, i, label) {
     const im = cur.photos[i];
+    if (p.lib) return `<section class="nk-mcard" data-i="${i}"><header><b>${esc(label)}</b></header>
+      <div class="nk-row"><label>Speler uit de bibliotheek</label>${libSelect(i, p)}</div>
+      <div class="nk-row"><small class="nk-pmsg">Deze speler is een kaart uit de bibliotheek (naam, gegevens en foto zitten erin). Kies "Zelf invullen" om het handmatig te doen.</small></div></section>`;
     return `<section class="nk-mcard" data-i="${i}">
-      <header><b>Speler ${i + 1}</b></header>
+      <header><b>${esc(label)}</b></header>
+      <div class="nk-row"><label>Speler uit de bibliotheek</label>${libSelect(i, p)}</div>
       <div class="nk-row"><label>Naam</label><input type="text" class="nk-pi" data-i="${i}" data-k="name" value="${esc(p.name)}" placeholder="Voor- en achternaam"></div>
       ${STAT_KEYS.map(k => `<div class="nk-row"><label>${esc((d.labels[k] || '').replace(/:$/, ''))}</label><input type="text" class="nk-pi" data-i="${i}" data-k="${k}" value="${esc(p[k])}" placeholder="${{ age: '57 jaar', rank: '#4', result: '2e' }[k]}"></div>`).join('')}
       <div class="nk-row"><label>Foto</label>
@@ -503,10 +617,13 @@
     </section>`;
   }
   const sideH2hHtml = (d) => `<div class="field"><label>Kop (bovenaan)</label><input type="text" id="nkHHead" value="${esc(d.head)}"></div>
-          <div class="field"><label>Ronde</label><input type="text" id="nkHRound" list="nkRounds" value="${esc(d.round)}" placeholder="KWARTFINALE"></div>
+          <div class="field"><label>Ronde</label><input type="text" id="nkHRound" list="nkRounds" value="${esc(d.round)}" placeholder="KWARTFINALE">${roundChips(d)}</div>
           <div class="field"><label>Teksten voor de cijfers</label>${STAT_KEYS.map(k => `<input type="text" class="nk-lab" data-k="${k}" value="${esc(d.labels[k])}" style="margin-bottom:6px">`).join('')}</div>
           <label class="hnl-check"><input type="checkbox" id="nkHAuto"${d.autoCut !== false ? ' checked' : ''}> Achtergrond van een foto automatisch verwijderen</label>
           <button class="btn btn-link" id="nkHSwap" type="button">⇄ Spelers wisselen</button>
+          <div class="field"><label>Spelersbibliotheek (${LIB.list.length})</label><label class="btn nk-file">Kaarten toevoegen…<input type="file" id="nkLibAdd" accept="image/png" multiple hidden></label>
+            <small class="nk-pmsg" id="nkLibMsg"></small>
+            <div class="nk-liblist">${libSorted().map(x => `<div class="nk-librow" data-id="${esc(x.id)}"><input type="text" class="nk-libname" value="${esc(x.name)}"><button type="button" class="nk-libdel" title="Verwijder uit de bibliotheek">✕</button></div>`).join('') || '<small class="nk-pmsg">Nog geen kaarten. Kies de PNG\'s van je spelers (1920×1080 met de kaart in het midden, of alleen de kaart van 582×770). De naam volgt uit de bestandsnaam en is hier aan te passen.</small>'}</div></div>
           <p class="hint">Een foto met transparante achtergrond (PNG) wordt zoals hij is gebruikt. Bij een gewone foto haalt de editor de achtergrond weg; de eerste keer duurt dat even. Esc sluit dit venster.</p>`;
   function buildModal() {
     if (isH2h()) return buildModalH2h();
@@ -527,19 +644,36 @@
     const scroll = form.scrollTop;
     $('nkDTitle').textContent = 'Spelers invullen'; form.dataset.n = '2';
     $('nkSideBody').innerHTML = sideH2hHtml(d);
-    form.innerHTML = d.players.map((p, i) => playerHtml(d, p, i)).join('');
+    form.innerHTML = h2hSlots(d).map(([i, label]) => playerHtml(d, d.players[i], i, label)).join('');
     form.scrollTop = scroll;
     const upd = () => { scheduleRender(); scheduleSave(); refreshSummary(); };
+    form.querySelectorAll('.nk-libsel').forEach(el => el.addEventListener('change', () => pickLib(+el.dataset.i, el.value)));
+    $('nkLibAdd').onchange = async (e) => {
+      const files = Array.from(e.target.files || []); if (!files.length) return;
+      $('nkLibMsg').textContent = `${files.length} kaart(en) verwerken…`;
+      const r = await libAdd(files); buildControlsH2h(); buildModalH2h();
+      const m = $('nkLibMsg'); if (m) m.innerHTML = r.msgs.map(esc).join('<br>');
+    };
+    document.querySelectorAll('#nkSideBody .nk-libname').forEach(el => el.onchange = () => { const id = el.closest('.nk-librow').dataset.id, e = LIB.list.find(x => x.id === id); if (e && el.value.trim()) { e.name = el.value.trim(); saveLib(); refreshSummary(); buildControlsH2h(); } });
+    document.querySelectorAll('#nkSideBody .nk-libdel').forEach(el => el.onclick = () => {
+      const id = el.closest('.nk-librow').dataset.id; if (!confirm(`${libName(id)} uit de bibliotheek verwijderen?`)) return;
+      libRemove(id); buildControlsH2h(); buildModalH2h();
+    });
     form.querySelectorAll('.nk-pi').forEach(el => el.addEventListener('input', () => { d.players[+el.dataset.i][el.dataset.k] = el.value; upd(); }));
     form.querySelectorAll('.nk-pr').forEach(el => el.addEventListener('input', () => { d.players[+el.dataset.i][el.dataset.k] = parseFloat(el.value); upd(); }));
     form.querySelectorAll('.nk-pf').forEach(el => el.addEventListener('change', () => { const f = el.files && el.files[0]; if (f) setPhoto(+el.dataset.i, f); }));
     form.querySelectorAll('.nk-prm').forEach(el => el.addEventListener('click', () => removePhoto(+el.dataset.i)));
     $('nkHHead').oninput = (e) => { d.head = e.target.value; const t = $('nkHeadP'); if (t) t.value = e.target.value; upd(); };
-    $('nkHRound').oninput = (e) => { d.round = e.target.value; const t = $('nkRoundP'); if (t) t.value = e.target.value; upd(); };
+    $('nkHRound').oninput = (e) => { setRound(e.target.value); refreshSummary(); };
+    bindRoundChips();
     document.querySelectorAll('#nkSideBody .nk-lab').forEach(el => el.oninput = () => { d.labels[el.dataset.k] = el.value; upd(); });
     document.querySelectorAll('#nkSideBody .nk-lab').forEach(el => el.onchange = () => buildModal());
     $('nkHAuto').onchange = (e) => { d.autoCut = e.target.checked; scheduleSave(); };
-    $('nkHSwap').onclick = () => { d.players.reverse(); cur.photos.reverse(); swapPhotos(); upd(); buildModal(); };
+    $('nkHSwap').onclick = () => {   // left and right change sides (in a double both partners go along)
+      const perm = isDuo(d) ? [1, 0, 3, 2] : [1, 0], np = d.players.slice(), nph = cur.photos.slice();
+      perm.forEach((from, to) => { np[to] = d.players[from]; nph[to] = cur.photos[from]; });
+      d.players.splice(0, np.length, ...np); cur.photos = nph; swapPhotos(); upd(); buildControlsH2h(); buildModal();
+    };
     mirror();
   }
   // the photos live on the server under the player index, so after a swap both are written again
@@ -610,7 +744,7 @@
   const status = (t) => { const el = $('nkStatus'); if (el) { el.textContent = t; el.hidden = !t; } };
   function fileName() {
     const d = cur.data;
-    if (isH2h()) return ['KNLTB_NK-tennis_head-to-head', slug(d.players[0].name), slug(d.players[1].name)].filter(Boolean).join('_').slice(0, 110);
+    if (isH2h()) return ['KNLTB_NK-tennis_head-to-head', isDuo(d) ? 'dubbel' : '', ...h2hSlots(d).map(([i]) => i).sort((a, b) => a - b).map(i => slug(playerName(d.players[i])))].filter(Boolean).join('_').slice(0, 140);
     const court = d.court === 'eigen' ? slug(d.courtText) : d.court === 'geen' ? '' : (COURTS[d.court] ? slug(COURTS[d.court][3]) : '');
     const kind = active(d).length && active(d).every(c => c.mode === 'titel') ? 'playoffs' : 'programma';
     return ['KNLTB_NK-tennis', kind, court, 'deel' + ((SLOT_DEFS[cur.slot - 1] || [0, cur.slot])[1]), curVer() > 1 ? 'versie' + curVer() : ''].filter(Boolean).join('_');
@@ -669,6 +803,18 @@
     try { const r = await fetch('/api/export?name=' + enc(name), { method: 'PUT', headers: { 'Content-Type': blob.type }, body: blob }); const j = r.ok ? await r.json() : null; status(j ? `✓ Gedownload en op de server: ${j.path}` : '✓ Gedownload'); }
     catch (e) { status('✓ Gedownload (opslaan op de server mislukte)'); }
   }
+
+  // click on the title in the picture: jump to the field where the round is typed
+  (function bindTitleClick() {
+    const target = (e) => { const t = e.target; return t && t.id && (t.id === 'nkCanvas' || t.id === 'nkModalPreview') ? t : null; };
+    const inTitle = (cv, e) => { const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) * W / r.width, y = (e.clientY - r.top) * H / r.height; return isH2h() && y > 25 && y < 160 && Math.abs(x - H2H.titleCx) < H2H.titleMax / 2; };
+    document.addEventListener('mousemove', (e) => { const cv = target(e); if (cv) cv.style.cursor = inTitle(cv, e) ? 'text' : ''; });
+    document.addEventListener('click', (e) => {
+      const cv = target(e); if (!cv || !inTitle(cv, e)) return;
+      const el = $(cv.id === 'nkModalPreview' ? 'nkHRound' : 'nkRoundP'); if (!el) return;
+      el.scrollIntoView({ block: 'center', behavior: 'smooth' }); el.focus(); el.select();
+    });
+  })();
 
   // ---------- Public API (used by the home menu in script.js) ----------
   window.NK = {
