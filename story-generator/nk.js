@@ -172,7 +172,7 @@
     const natural = ctx.measureText(str).width * H2H.titleSx, sx = H2H.titleSx * Math.min(1, H2H.titleMax / natural), w = ctx.measureText(str).width * sx;
     ctx.translate(H2H.titleCx - w / 2, base); ctx.scale(sx, 1);
     ctx.shadowColor = 'rgba(0,31,141,.85)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 3;
-    ctx.fillStyle = 'rgba(255,255,255,.16)'; ctx.fillText(str, 0, 0);
+    ctx.fillStyle = 'rgba(72,80,135,.62)'; ctx.fillText(str, 0, 0);   // blue and a little see-through; the PSD's near-clear white fill (.16) vanishes in vMix
     ctx.shadowColor = 'transparent'; ctx.lineWidth = 1.5 / sx; ctx.lineJoin = 'round'; ctx.strokeStyle = '#fff'; ctx.strokeText(str, 0, 0);
     ctx.restore();
   }
